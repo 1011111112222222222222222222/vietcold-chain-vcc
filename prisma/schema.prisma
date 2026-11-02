@@ -1,0 +1,133 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  company      String?
+  taxId        String?
+  phone        String?
+  country      String?   @default("Vietnam")
+  address      String?
+  role         String    @default("CUSTOMER") // "ADMIN" or "CUSTOMER"
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  orders       Order[]
+
+  @@map("users")
+}
+
+model Product {
+  id                  String      @id
+  slug                String      @unique
+  category            String      // "freeze-dried" | "infrastructure"
+  titleVi             String
+  titleEn             String
+  subtitleVi          String?
+  subtitleEn          String?
+  badgeVi             String?
+  badgeEn             String?
+  shortDescVi         String
+  shortDescEn         String
+  fullDescVi          String?     @db.Text
+  fullDescEn          String?     @db.Text
+  images              String[]    // Array of image paths
+  specs               Json?       // JSON object for B2B specs
+  moq                 String?
+  shelfLife           String?
+  temperature         String?
+  packaging           String?
+  isRetail            Boolean     @default(false)
+  retailPrice         Float?
+  retailOriginalPrice Float?
+  retailStock         Int?        @default(100)
+  retailWeight        String?
+  isActive            Boolean     @default(true)
+  isFeatured          Boolean     @default(false)
+  sortOrder           Int         @default(0)
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+
+  orderItems          OrderItem[]
+
+  @@map("products")
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  orderNumber     String      @unique
+  orderType       String      @default("B2B_RFQ") // "B2B_RFQ" | "B2C_RETAIL"
+  status          String      @default("pending") // "pending" | "contacting" | "quoted" | "closed" | "completed" | "cancelled"
+  
+  // Customer info
+  customerName    String
+  customerEmail   String
+  customerPhone   String
+  customerCompany String?
+  customerTaxId   String?
+  customerCountry String?     @default("Vietnam")
+  address         String?
+  incoterms       String?     // "FOB", "CIF", "EXW", etc.
+  notes           String?     @db.Text
+  salesNotes      String?     @db.Text
+
+  // Financials (if retail)
+  subtotal        Float       @default(0)
+  shippingFee     Float       @default(0)
+  discount        Float       @default(0)
+  total           Float       @default(0)
+  paymentMethod   String?     // "rfq", "cod", "vietqr", "shopee"
+  paymentStatus   String      @default("unpaid") // "unpaid", "paid", "refunded"
+
+  userId          String?
+  user            User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  items           OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id             String   @id @default(cuid())
+  orderId        String
+  order          Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  productId      String?
+  product        Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  productTitleVi String
+  productTitleEn String
+  optionLabel    String?
+  packaging      String?  // "bulk", "oem", "sample"
+  unit           String?  // "kg", "gói", "thùng"
+  quantity       Int      @default(1)
+  price          Float    @default(0)
+  customNotes    String?
+
+  @@map("order_items")
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  company   String?
+  subject   String?
+  message   String   @db.Text
+  status    String   @default("unread") // "unread", "read", "responded"
+  createdAt DateTime @default(now())
+
+  @@map("contact_messages")
+}
