@@ -44,8 +44,8 @@ export default function AboutPage() {
           </h1>
           <p className="text-sm sm:text-base text-vcc-slate-300 max-w-2xl leading-relaxed">
             {language === 'vi'
-              ? 'Đơn vị sản xuất chuyên sâu về nông sản sấy thăng hoa xuất khẩu và vận hành chuỗi cung ứng lạnh công nghiệp tại Việt Nam.'
-              : 'Specialized manufacturer of export-standard freeze-dried produce and industrial cold chain logistics in Vietnam.'}
+              ? 'Đơn vị sản xuất nông sản sấy thăng hoa xuất khẩu và cung cấp hạ tầng chuỗi cung ứng lạnh công nghiệp tại Việt Nam.'
+              : 'Producer of export-standard freeze-dried agricultural goods and industrial cold chain infrastructure in Vietnam.'}
           </p>
         </div>
       </div>
@@ -56,22 +56,22 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-4">
             <span className="text-xs font-bold text-vcc-orange-700 uppercase tracking-widest block">
-              {language === 'vi' ? 'Sứ mệnh & Năng lực cốt lõi' : 'Mission & Core Competencies'}
+              {language === 'vi' ? 'Năng lực cốt lõi' : 'Core Competencies'}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-vcc-slate-900">
               {language === 'vi' 
-                ? 'Nâng Cao Giá Trị Nông Sản Việt Bằng Công Nghệ Sấy Thăng Hoa' 
-                : 'Elevating Vietnamese Agriculture Through Precision Freeze-Drying'}
+                ? 'Chế Biến Nông Sản Sấy Thăng Hoa & Tự Chủ Hạ Tầng Chuỗi Lạnh' 
+                : 'Precision Freeze-Drying & Integrated Cold Chain Infrastructure'}
             </h2>
             <p className="text-sm text-vcc-slate-600 leading-relaxed">
               {language === 'vi'
-                ? 'Vietcold Chain (VCC) giải quyết bài toán hao hụt sau thu hoạch và nâng cao giá trị thặng dư của các loại trái cây nhiệt đới đặc sản như sầu riêng Ri6, xoài Cát Chu, thanh long ruột đỏ bằng công nghệ sấy thăng hoa chân không ở nhiệt độ âm sâu.'
-                : 'Vietcold Chain resolves post-harvest loss and captures high value-added export margins for tropical fruits like Ri6 durian, Cat Chu mango, and red-flesh dragon fruit through ultra-low vacuum freeze-drying.'}
+                ? 'Vietcold Chain (VCC) ứng dụng công nghệ sấy thăng hoa chân không ở nhiệt độ âm sâu (-40°C) để chế biến các loại nông sản nhiệt đới như sầu riêng Ri6, xoài Cát Chu, thanh long ruột đỏ và chuối Cavendish. Phương pháp sấy thăng hoa giúp bảo tồn nguyên vẹn cấu trúc tế bào, hương vị và các hoạt chất sinh học tự nhiên.'
+                : 'Vietcold Chain (VCC) utilizes low-temperature (-40°C) vacuum freeze-drying to process tropical produce including Ri6 durian, Cat Chu mango, red dragon fruit, and Cavendish bananas, fully preserving natural cellular integrity, nutrients, and aroma.'}
             </p>
             <p className="text-sm text-vcc-slate-600 leading-relaxed">
               {language === 'vi'
-                ? 'Nhờ sở hữu trung tâm kho lạnh 15.000m² tại Khu Công Nghiệp Hiệp Phước (Nhà Bè, TP.HCM), chúng tôi chủ động 100% trong việc cấp đông, bảo quản nguyên liệu và duy trì nhiệt độ khép kín trước khi giao hàng vào container lạnh xuất khẩu.'
-                : 'Backed by our own 15,000m² cold storage facility at Hiep Phuoc IP in Ho Chi Minh City, we maintain complete control over raw material cryo-freezing, low-temp storage, and reefer container dispatch.'}
+                ? 'Với hệ thống kho lạnh công nghiệp quy mô 15.000m² tại Cụm Công nghiệp Hải Sơn (Đức Hòa, Long An), chúng tôi duy trì quy trình khép kín: tiếp nhận nguyên liệu, sơ chế phòng sạch Class 100.000, cấp đông sâu, sấy thăng hoa chân không và bảo quản lạnh trước khi bốc dỡ lên container xuất khẩu.'
+                : 'Backed by a 15,000m² industrial cold storage facility at Hai Son Industrial Cluster (Duc Hoa, Long An), we manage an uninterrupted cold chain: raw produce intake, Class 100k cleanroom prep, rapid freezing, vacuum freeze-drying, and cold warehousing prior to reefer export dispatch.'}
             </p>
           </div>
 
@@ -82,12 +82,12 @@ export default function AboutPage() {
               </div>
               <div className="space-y-1">
                 <h3 className="text-sm font-bold text-vcc-slate-900">
-                  {language === 'vi' ? 'Định vị Thương mại Quốc tế' : 'International Trade Footprint'}
+                  {language === 'vi' ? 'Thị Trường & Kênh Phân Phối' : 'Market & Commercial Channels'}
                 </h3>
                 <p className="text-xs text-vcc-slate-600 leading-relaxed">
                   {language === 'vi'
-                    ? 'Cung cấp sản phẩm cho các nhà nhập khẩu, chuỗi siêu thị và đối tác gia công đóng gói OEM/ODM tại Hoa Kỳ, Châu Âu, Nhật Bản và Trung Đông.'
-                    : 'Supplying international importers, supermarket chains, and private-label OEM partners across the Americas, Europe, and Asia.'}
+                    ? 'Cung cấp sản phẩm theo hình thức sỉ thùng carton (Bulk) hoặc gia công đóng gói nhãn riêng (OEM/ODM) cho đối tác phân phối tại Mỹ, Châu Âu, Nhật Bản và Trung Đông.'
+                    : 'Supplying bulk export cartons and custom private-label (OEM/ODM) packaging for distributors across the Americas, Europe, Japan, and the Middle East.'}
                 </p>
               </div>
             </div>
@@ -98,12 +98,12 @@ export default function AboutPage() {
               </div>
               <div className="space-y-1">
                 <h3 className="text-sm font-bold text-vcc-slate-900">
-                  {language === 'vi' ? 'Tiêu chuẩn Kiểm định Khắt khe' : 'Stringent Quality Verification'}
+                  {language === 'vi' ? 'Tiêu Chuẩn Kiểm Định Chất Lượng' : 'Quality Standards & Compliance'}
                 </h3>
                 <p className="text-xs text-vcc-slate-600 leading-relaxed">
                   {language === 'vi'
-                    ? 'Sở hữu đầy đủ chứng chỉ FDA (Hoa Kỳ), HACCP, ISO 22000 và HALAL. Từng lô hàng đều có bảng phân tích thành phần COA độc lập.'
-                    : 'Fully accredited with FDA, HACCP, ISO 22000, and HALAL. Every export container is supported by third-party laboratory Certificate of Analysis (COA).'}
+                    ? 'Đạt chứng nhận FDA (Mỹ), HACCP Codex, ISO 22000:2018 và HALAL. Từng lô hàng đều được kiểm nghiệm độc lập và cung cấp chứng thư phân tích (COA).'
+                    : 'Certified under FDA, HACCP Codex, ISO 22000:2018, and HALAL. Every export shipment is verified with an independent Certificate of Analysis (COA).'}
                 </p>
               </div>
             </div>
@@ -114,12 +114,12 @@ export default function AboutPage() {
               </div>
               <div className="space-y-1">
                 <h3 className="text-sm font-bold text-vcc-slate-900">
-                  {language === 'vi' ? 'Hạ tầng Nhà máy Tập trung' : 'Centralized Processing Facility'}
+                  {language === 'vi' ? 'Vị Trí & Kết Nối Logistics' : 'Strategic Location & Logistics'}
                 </h3>
                 <p className="text-xs text-vcc-slate-600 leading-relaxed">
                   {language === 'vi'
-                    ? 'Khuôn viên nhà máy và kho lạnh tọa lạc tại KCN Hiệp Phước, cách cảng biển quốc tế Cát Lái và SP-PSA chưa đầy 30 phút di chuyển.'
-                    : 'Located at Hiep Phuoc IP, within 30 minutes of Cat Lai and deep-water container terminals.'}
+                    ? 'Nhà máy và kho lưu trữ tọa lạc tại Cụm Công nghiệp Hải Sơn (Long An), kết nối trực tiếp các tuyến vận tải đến Cảng Cát Lái và cụm Cảng Hiệp Phước.'
+                    : 'Located at Hai Son Industrial Cluster (Long An), providing direct logistics connectivity to Cat Lai and Hiep Phuoc container ports.'}
                 </p>
               </div>
             </div>
@@ -130,17 +130,17 @@ export default function AboutPage() {
         <div className="p-8 sm:p-12 rounded-2xl bg-vcc-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
             <h3 className="text-xl sm:text-2xl font-bold">
-              {language === 'vi' ? 'Khảo Sát Thực Tế Nhà Máy & Kho Lạnh VCC' : 'Schedule an On-Site Factory Tour'}
+              {language === 'vi' ? 'Khảo Sát Thực Tế Nhà Máy & Kho Lạnh' : 'Factory & Cold Storage Visit'}
             </h3>
             <p className="text-xs sm:text-sm text-vcc-slate-400 leading-relaxed">
               {language === 'vi'
-                ? 'Chúng tôi sẵn sàng đón tiếp các phái đoàn thu mua, đại diện thương mại quốc tế đến tham quan buồng sấy chân không, phòng sạch và kho bảo quản.'
-                : 'We welcome commercial buyers and international procurement delegations to audit our cleanrooms, vacuum chambers, and warehouse operations.'}
+                ? 'Chúng tôi tiếp đón các đại diện thu mua và đối tác thương mại đến khảo sát buồng sấy chân không, phòng sạch sơ chế và kho bảo quản lạnh.'
+                : 'We welcome commercial buyers and procurement auditors to inspect our cleanrooms, vacuum freeze-drying lines, and cold storage facilities.'}
             </p>
           </div>
           <Link href="/contact" className="shrink-0">
             <Button variant="primary" size="lg">
-              <span>{language === 'vi' ? 'Đặt lịch hẹn khảo sát' : 'Schedule a Visit'}</span>
+              <span>{language === 'vi' ? 'Đặt lịch khảo sát' : 'Schedule a Visit'}</span>
               <ArrowRight className="w-4 h-4 ml-1.5" />
             </Button>
           </Link>

@@ -123,13 +123,13 @@ export function QuickRfqSection() {
                 </span>
                 <h3 className="text-xl sm:text-2xl font-black text-slate-900">
                   {language === 'vi' 
-                    ? 'Yêu cầu Báo giá đã được Tiếp nhận thành công' 
-                    : 'Your RFQ has been Successfully Received'}
+                    ? 'Tiếp Nhận Yêu Cầu Báo Giá Thành Công' 
+                    : 'RFQ Successfully Received'}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
                   {language === 'vi'
-                    ? `Cảm ơn đối tác ${formData.company || formData.name}. Bộ phận kinh doanh quốc tế của Vietcold Chain sẽ gửi bảng giá chi tiết kèm chứng thư COA trong vòng 24 - 48 giờ làm việc.`
-                    : `Thank you, ${formData.company || formData.name}. Our export team will contact you within 24 - 48 hours with technical specifications and commercial terms.`}
+                    ? `Hệ thống đã ghi nhận yêu cầu của ${formData.company || formData.name}. Bộ phận kinh doanh sẽ gửi bảng giá chi tiết kèm COA trong 24 - 48 giờ làm việc.`
+                    : `Inquiry from ${formData.company || formData.name} has been recorded. Our trade division will send the formal quotation and COA within 24 - 48 business hours.`}
                 </p>
               </div>
 

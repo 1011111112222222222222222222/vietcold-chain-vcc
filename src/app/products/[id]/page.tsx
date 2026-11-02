@@ -330,7 +330,7 @@ export default function ProductDetailPage() {
                     className="h-11 px-4 rounded-xl bg-slate-900 hover:bg-vcc-orange-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors shadow-sm"
                   >
                     <Package className="w-4 h-4 text-orange-400" />
-                    <span>{language === 'vi' ? 'Điền Form Đặt Sỉ' : 'Bulk Order Form'}</span>
+                    <span>{language === 'vi' ? 'Yêu cầu báo giá sỉ' : 'Request Wholesale Quote'}</span>
                   </button>
                 </div>
               </div>
@@ -353,8 +353,8 @@ export default function ProductDetailPage() {
               <ShieldCheck className="w-4 h-4 text-vcc-orange-600 shrink-0 mt-0.5" />
               <p className="leading-relaxed">
                 {language === 'vi'
-                  ? 'Quy trình giao dịch không yêu cầu thanh toán trực tuyến. Sau khi nhận được yêu cầu, chuyên viên kinh doanh của Vietcold Chain sẽ gửi bảng báo giá chính thức theo các điều kiện thương mại quốc tế (FOB/CIF/EXW) và gửi mẫu thử đến địa chỉ của quý khách.'
-                  : 'No upfront payment is required. Upon receiving your inquiry, our international export division will formulate a formal commercial quote under your specified Incoterms (FOB/CIF/EXW) and dispatch laboratory sample sets.'}
+                  ? 'Không yêu cầu thanh toán trực tuyến. Sau khi tiếp nhận thông tin, bộ phận kinh doanh sẽ gửi bảng báo giá chính thức theo điều kiện Incoterms (FOB/CIF/EXW) và cung cấp mẫu thử theo địa chỉ đăng ký.'
+                  : 'No online payment required. Upon receiving your inquiry, our trade division will provide a formal quotation under your specified Incoterms (FOB/CIF/EXW) and coordinate sample delivery.'}
               </p>
             </div>
 

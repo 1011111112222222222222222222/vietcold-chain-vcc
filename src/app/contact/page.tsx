@@ -45,7 +45,7 @@ export default function ContactPage() {
           </h1>
           <p className="text-sm sm:text-base text-vcc-slate-300 max-w-xl">
             {language === 'vi'
-              ? 'Bộ phận kinh doanh xuất khẩu và tư vấn kỹ thuật kho lạnh sẵn sàng hỗ trợ quý đối tác 24/7.'
+              ? 'Bộ phận kinh doanh xuất khẩu và kỹ thuật kho lạnh hỗ trợ tiếp nhận thông tin và xử lý yêu cầu báo giá.'
               : 'Our international trade representatives and cold storage engineers are at your disposal.'}
           </p>
         </div>
@@ -62,8 +62,8 @@ export default function ContactPage() {
               </h2>
               <p className="text-xs sm:text-sm text-vcc-slate-600 leading-relaxed">
                 {language === 'vi'
-                  ? 'Quý đối tác có thể liên hệ trực tiếp qua hotline hoặc gửi email yêu cầu bảng giá thương mại và hẹn lịch khảo sát thực địa.'
-                  : 'Get in touch directly via telephone, WhatsApp or request a site visit to our manufacturing facility.'}
+                  ? 'Liên hệ trực tiếp qua hotline hoặc gửi email để nhận bảng giá thương mại và đặt lịch khảo sát nhà máy.'
+                  : 'Contact us directly via telephone or email to request commercial quotation and schedule a facility visit.'}
               </p>
             </div>
 

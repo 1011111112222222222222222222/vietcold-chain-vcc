@@ -46,8 +46,8 @@ export default function InfrastructurePage() {
           </h1>
           <p className="text-sm sm:text-base text-vcc-slate-300 max-w-2xl leading-relaxed">
             {language === 'vi'
-              ? 'Tọa lạc tại Khu Công Nghiệp Hiệp Phước (Nhà Bè, TP.HCM), liền kề các cụm cảng biển quốc tế. Vietcold Chain cung cấp giải pháp lưu trữ nhiệt độ âm sâu từ -25°C đến +15°C, hệ thống quản lý WMS tự động và dây chuyền sấy thăng hoa xuất khẩu.'
-              : 'Located in Hiep Phuoc Industrial Park adjacent to deep-water seaports. VCC offers ultra-low temperature storage from -25°C to +15°C, automated WMS management, and export freeze-drying lines.'}
+              ? 'Tọa lạc tại Cụm Công nghiệp Hải Sơn (Đức Hòa, Long An) và kết nối cụm cảng quốc tế Hiệp Phước. Vietcold Chain cung cấp giải pháp lưu trữ dải nhiệt từ -25°C đến +15°C, hệ thống quản lý kho WMS tự động và dây chuyền sấy thăng hoa chân không xuất khẩu.'
+              : 'Located at Hai Son Industrial Cluster with direct access to deep-water seaports. VCC offers temperature-controlled storage from -25°C to +15°C, automated WMS warehouse management, and export freeze-drying lines.'}
           </p>
         </div>
       </div>
@@ -123,7 +123,7 @@ export default function InfrastructurePage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center lg:flex-row-reverse">
           <div className="space-y-4 order-2 lg:order-1">
             <span className="text-xs font-bold text-vcc-orange-700 uppercase tracking-widest block">
-              {language === 'vi' ? 'Kiểm soát vi sinh tuyệt đối' : 'Microbial Cleanroom Control'}
+              {language === 'vi' ? 'Kiểm soát vi sinh phòng sạch' : 'Microbial Cleanroom Control'}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-vcc-slate-900">
               {language === 'vi' 
@@ -179,8 +179,8 @@ export default function InfrastructurePage() {
             </h2>
             <p className="text-sm text-vcc-slate-600 leading-relaxed">
               {language === 'vi'
-                ? 'Khu vực bốc dỡ hàng xuất khẩu được trang bị 12 cửa dock bạt bơm hơi (Inflatable Dock Seals). Khi xe container lùi vào, đệm khí tự động ôm khít thành thùng xe, triệt tiêu hoàn toàn nguy cơ sốc nhiệt và đọng ẩm cho hàng hóa sấy thăng hoa.'
-                : '12 container loading bays equipped with inflatable dock shelters. Containers dock flush with the facility, eliminating temperature shock and condensation during international maritime dispatch.'}
+                ? 'Khu vực bốc dỡ hàng xuất khẩu được trang bị 12 cửa dock bạt bơm hơi (Inflatable Dock Seals). Khi xe container lùi vào, đệm khí tự động ôm sát thành xe, ngăn chặn hiện tượng sốc nhiệt và đọng ẩm cho hàng hóa sấy thăng hoa.'
+                : '12 container loading bays equipped with inflatable dock shelters. Containers dock flush with the facility, preventing thermal shock and moisture condensation during export loading.'}
             </p>
             <div className="pt-2">
               <button

@@ -89,7 +89,7 @@ export function CertificationsSection() {
 
               <div className="pt-3 border-t border-slate-100 flex items-center justify-center gap-1.5 text-xs font-semibold text-emerald-600">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>Đã thẩm định 2026</span>
+                <span>{language === 'vi' ? 'Hiệu lực kiểm định 2026' : 'Audited & Valid 2026'}</span>
               </div>
             </div>
           ))}

@@ -40,7 +40,7 @@ export function MetricsBar() {
       unit: language === 'vi' ? 'Giờ' : 'Hours',
       prefix: '',
       label: t.metric4_label,
-      tag: language === 'vi' ? 'Báo giá xuất khẩu' : 'B2B RFQ Turnaround',
+      tag: language === 'vi' ? 'Phản hồi báo giá' : 'RFQ Turnaround',
       icon: ClockCheck,
     },
   ];

@@ -439,10 +439,10 @@ export default function AdminPortalPage() {
                   className="h-9 px-3 rounded-lg border border-vcc-slate-200 text-xs bg-white text-vcc-slate-800"
                 >
                   <option value="all">Tất cả trạng thái</option>
-                  <option value="pending">Chờ Sales liên hệ</option>
-                  <option value="contacting">Sales đang liên hệ</option>
+                  <option value="pending">Chờ tiếp nhận</option>
+                  <option value="contacting">Đang xử lý</option>
                   <option value="quoted">Đã gửi báo giá</option>
-                  <option value="closed">Đã chốt đơn &amp; Hẹn giao</option>
+                  <option value="closed">Đã xác nhận đơn</option>
                   <option value="completed">Hoàn tất</option>
                   <option value="cancelled">Đã hủy</option>
                 </select>
@@ -512,10 +512,10 @@ export default function AdminPortalPage() {
                         </td>
                         <td className="px-4 py-3">
                           <Badge status={order.status}>
-                            {order.status === 'pending' ? 'Chờ Sales liên hệ' :
-                             order.status === 'contacting' ? 'Sales đang liên hệ' :
+                            {order.status === 'pending' ? 'Chờ tiếp nhận' :
+                             order.status === 'contacting' ? 'Đang xử lý' :
                              order.status === 'quoted' ? 'Đã gửi báo giá' :
-                             order.status === 'closed' ? 'Đã chốt đơn' :
+                             order.status === 'closed' ? 'Đã xác nhận đơn' :
                              order.status === 'completed' ? 'Hoàn tất' : 'Đã hủy'}
                           </Badge>
                         </td>
@@ -733,10 +733,10 @@ export default function AdminPortalPage() {
                   onChange={(e) => setEditStatus(e.target.value as RfqStatus)}
                   className="w-full h-10 px-3 rounded-lg border border-vcc-slate-300 bg-white text-xs font-semibold text-vcc-slate-900"
                 >
-                  <option value="pending">Chờ Sales liên hệ</option>
-                  <option value="contacting">Sales đang liên hệ</option>
+                  <option value="pending">Chờ tiếp nhận</option>
+                  <option value="contacting">Đang xử lý</option>
                   <option value="quoted">Đã gửi báo giá</option>
-                  <option value="closed">Đã chốt đơn &amp; Hẹn giao</option>
+                  <option value="closed">Đã xác nhận đơn</option>
                   <option value="completed">Hoàn tất</option>
                   <option value="cancelled">Đã hủy</option>
                 </select>

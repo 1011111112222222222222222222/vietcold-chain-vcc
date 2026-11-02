@@ -186,7 +186,7 @@ export function Footer() {
             <ul className="space-y-2 text-xs">
               <li>
                 <Link href="/about" className="hover:text-vcc-orange-400 transition-colors">
-                  {language === 'vi' ? 'Năng lực nhà máy & Giới thiệu VCC' : 'Company & Facility Profile'}
+                  {language === 'vi' ? 'Hồ sơ năng lực nhà máy' : 'Company & Facility Profile'}
                 </Link>
               </li>
               <li>
@@ -196,17 +196,17 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/rfq" className="hover:text-vcc-orange-400 transition-colors">
-                  {language === 'vi' ? 'Quy trình gửi báo giá & Đặt hàng' : 'Order & Quotation Process'}
+                  {language === 'vi' ? 'Gửi yêu cầu báo giá B2B' : 'B2B Quotation Request'}
                 </Link>
               </li>
               <li>
                 <Link href="/account" className="hover:text-vcc-orange-400 transition-colors">
-                  {language === 'vi' ? 'Đơn hàng & Tài khoản của bạn' : 'My Orders & Account'}
+                  {language === 'vi' ? 'Lịch sử đơn hàng & Báo giá' : 'Orders & Quotation History'}
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-vcc-orange-400 transition-colors">
-                  {language === 'vi' ? 'Liên hệ & Khảo sát nhà máy' : 'Contact & Factory Tour'}
+                  {language === 'vi' ? 'Liên hệ & Đặt lịch khảo sát' : 'Contact & Factory Tour'}
                 </Link>
               </li>
             </ul>

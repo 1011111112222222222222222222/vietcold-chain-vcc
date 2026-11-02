@@ -31,12 +31,12 @@ export function HeroSection() {
     setMounted(true);
   }, []);
 
-  // 11 complete scenes with clean sentence capitalization
+  // 11 scenes showcasing facilities and products
   const scenes = [
     {
       id: 'scene-0',
       title: { vi: 'Kho lạnh công nghiệp 15.000m²', en: '15,000m² industrial cold storage' },
-      subtitle: { vi: 'Dải nhiệt -25°C đến +15°C, chuẩn ISO 22000', en: 'Temp -25°C to +15°C, ISO 22000' },
+      subtitle: { vi: 'Dải nhiệt -25°C đến +15°C, quản lý tự động WMS', en: 'Temp -25°C to +15°C, automated WMS' },
       img: '/assets/images/facilities/facility_cold_storage_01.webp',
       badge: language === 'vi' ? 'Kho lạnh' : 'Cold storage',
       link: '/infrastructure',
@@ -45,8 +45,8 @@ export function HeroSection() {
     },
     {
       id: 'scene-1',
-      title: { vi: '12 cửa xuất container reefer', en: '12 sealed reefer docks' },
-      subtitle: { vi: 'Đệm bạt bơm hơi kín khí, dock leveler thủy lực', en: 'Inflatable dock seals & hydraulic levelers' },
+      title: { vi: '12 cửa xuất container lạnh khép kín', en: '12 sealed reefer docks' },
+      subtitle: { vi: 'Đệm bạt bơm hơi kín khí, sàn nâng thủy lực', en: 'Inflatable dock seals & hydraulic levelers' },
       img: '/assets/images/facilities/facility_loading_dock_01.webp',
       badge: language === 'vi' ? 'Hạ tầng' : 'Dock bay',
       link: '/infrastructure',
@@ -55,8 +55,8 @@ export function HeroSection() {
     },
     {
       id: 'scene-2',
-      title: { vi: 'Kệ pallet drive-in tải trọng nặng', en: '20,000 pallet heavy racking' },
-      subtitle: { vi: 'Sức chứa 20.000 vị trí pallet tiêu chuẩn', en: 'High-bay selective & drive-in system' },
+      title: { vi: 'Hệ thống giá kệ pallet tiêu chuẩn', en: '20,000 pallet heavy racking' },
+      subtitle: { vi: 'Sức chứa 20.000 vị trí pallet, chuẩn ISO', en: 'High-bay selective & drive-in system' },
       img: '/assets/images/facilities/facility_cold_storage_02.webp',
       badge: language === 'vi' ? 'Hạ tầng' : 'Racking',
       link: '/infrastructure',
@@ -65,8 +65,8 @@ export function HeroSection() {
     },
     {
       id: 'scene-3',
-      title: { vi: 'Phòng sạch sơ chế HACCP', en: 'HACCP cleanroom slicing' },
-      subtitle: { vi: 'Cấp sạch Class 100.000 áp dương kiểm soát vi sinh', en: 'Class 100k positive pressure cleanroom' },
+      title: { vi: 'Phòng sạch sơ chế chuẩn HACCP', en: 'HACCP cleanroom slicing' },
+      subtitle: { vi: 'Môi trường áp dương Class 100.000 kiểm soát vi sinh', en: 'Class 100k positive pressure cleanroom' },
       img: '/assets/images/facilities/facility_cleanroom_01.webp',
       badge: language === 'vi' ? 'Sơ chế' : 'Prep room',
       link: '/infrastructure',
@@ -75,8 +75,8 @@ export function HeroSection() {
     },
     {
       id: 'scene-4',
-      title: { vi: 'Trung tâm logistics cảng Hiệp Phước', en: 'Hiệp Phước seaport cold hub' },
-      subtitle: { vi: 'Liền kề cảng quốc tế SPCT, vận chuyển xuyên biên giới', en: 'Adjacent to SPCT Port, seamless B2B export' },
+      title: { vi: 'Kết nối logistics cảng quốc tế', en: 'Seaport cold logistics hub' },
+      subtitle: { vi: 'Kết nối trực tiếp Cảng Hiệp Phước và Cát Lái', en: 'Adjacent to international container terminals' },
       img: '/assets/images/hero/hero_home_desktop.webp',
       badge: language === 'vi' ? 'Logistics' : 'Logistics',
       link: '/infrastructure',
@@ -85,7 +85,7 @@ export function HeroSection() {
     },
     {
       id: 'scene-5',
-      title: { vi: 'Dây chuyền thăng hoa chân không', en: 'Industrial vacuum freeze dryers' },
+      title: { vi: 'Dây chuyền sấy thăng hoa chân không', en: 'Industrial vacuum freeze dryers' },
       subtitle: { vi: 'Buồng âm sâu 20 Pa, công nghệ thăng hoa chuẩn FDA', en: 'Deep cryogenic 20 Pa sublimation chambers' },
       img: '/assets/images/hero/hero_about_banner.webp',
       badge: language === 'vi' ? 'Công nghệ' : 'Technology',
@@ -96,7 +96,7 @@ export function HeroSection() {
     {
       id: 'scene-6',
       title: { vi: 'Sầu riêng Ri6 sấy thăng hoa', en: 'Freeze-dried Ri6 durian' },
-      subtitle: { vi: 'Độ ẩm < 4.5%, nguyên múi giòn rụm thơm béo', en: 'Moisture < 4.5%, 100% pure crispy chunks' },
+      subtitle: { vi: 'Độ ẩm < 4.5%, nguyên múi giòn xốp, không chiên dầu', en: 'Moisture < 4.5%, 100% pure crispy chunks' },
       img: '/assets/images/products/product_durian_pic1.webp',
       badge: language === 'vi' ? 'Nông sản' : 'Agri food',
       link: '/products/durian-fd',
@@ -105,8 +105,8 @@ export function HeroSection() {
     },
     {
       id: 'scene-7',
-      title: { vi: 'Xoài cát chu sấy lát giòn', en: 'Freeze-dried mango slices' },
-      subtitle: { vi: 'Lát cắt 7mm đồng nhất, giữ trọn vị ngọt tự nhiên', en: 'Uniform 7mm crispy slices, zero additives' },
+      title: { vi: 'Xoài Cát Chu sấy cắt lát', en: 'Freeze-dried mango slices' },
+      subtitle: { vi: 'Lát cắt 7mm đồng nhất, độ ẩm < 5.0%, giàu Vitamin C', en: 'Uniform 7mm crispy slices, zero additives' },
       img: '/assets/images/products/product_mango_pic1.webp',
       badge: language === 'vi' ? 'Nông sản' : 'Agri food',
       link: '/products/mango-fd',
@@ -115,8 +115,8 @@ export function HeroSection() {
     },
     {
       id: 'scene-8',
-      title: { vi: 'Thanh long đỏ sấy lát', en: 'Freeze-dried red dragonfruit' },
-      subtitle: { vi: 'Giữ trọn sắc tố Betacyanin tự nhiên và hạt giòn', en: 'Preserves Betacyanin pigments & natural crunch' },
+      title: { vi: 'Thanh long đỏ sấy cắt lát', en: 'Freeze-dried red dragonfruit' },
+      subtitle: { vi: 'Giữ sắc tố Betacyanin tự nhiên và hạt giòn, độ ẩm < 4.8%', en: 'Preserves Betacyanin pigments & natural crunch' },
       img: '/assets/images/products/product_dragonfruit_pic1.webp',
       badge: language === 'vi' ? 'Nông sản' : 'Agri food',
       link: '/products/dragonfruit-fd',
@@ -126,7 +126,7 @@ export function HeroSection() {
     {
       id: 'scene-9',
       title: { vi: 'Viên sữa chua sấy probiotics', en: 'Probiotic yogurt cubes' },
-      subtitle: { vi: '> 1 tỷ lợi khuẩn sống trong mỗi 100g, giòn tan', en: '> 1 Billion Active CFU per 100g serving' },
+      subtitle: { vi: 'Bảo tồn trên 1 tỷ CFU lợi khuẩn sống trong mỗi 100g', en: '> 1 Billion Active CFU per 100g serving' },
       img: '/assets/images/products/product_yogurt_cube_pic1.webp',
       badge: language === 'vi' ? 'Chế biến sâu' : 'Deep processed',
       link: '/products/yogurt-cube-fd',
@@ -135,8 +135,8 @@ export function HeroSection() {
     },
     {
       id: 'scene-10',
-      title: { vi: 'Chuối sấy thăng hoa lát giòn', en: 'Freeze-dried banana crisps' },
-      subtitle: { vi: '100% tự nhiên không dầu chiên, ngọt thanh xốp nhẹ', en: '100% clean non-fried snack, healthy energy' },
+      title: { vi: 'Chuối Cavendish sấy cắt lát', en: 'Freeze-dried banana crisps' },
+      subtitle: { vi: 'Không chiên dầu, độ ẩm < 4.0%, giàu Kali tự nhiên', en: 'Non-fried, moisture < 4.0%, natural energy' },
       img: '/assets/images/products/product_banana_pic1.webp',
       badge: language === 'vi' ? 'Nông sản' : 'Agri food',
       link: '/products/banana-fd',
@@ -163,7 +163,7 @@ export function HeroSection() {
         <div className="text-center max-w-5xl mx-auto mb-5 sm:mb-7 pt-2 space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-600 text-xs font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>{language === 'vi' ? 'HỆ THỐNG DÂY CHUYỀN VẬN HÀNH THỰC TẾ 3D' : '3D OPERATIONAL SHOWCASE'}</span>
+            <span>{language === 'vi' ? 'NĂNG LỰC SẢN XUẤT & DANH MỤC HẠ TẦNG' : 'FACILITIES & PRODUCT PORTFOLIO'}</span>
           </div>
           <h2 className="font-display font-bold tracking-tight text-slate-900 text-3xl sm:text-4xl md:text-5xl lg:text-[44px] xl:text-[48px] leading-tight">
             {language === 'vi' ? (

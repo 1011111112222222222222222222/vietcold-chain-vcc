@@ -39,8 +39,8 @@ export function Header() {
     { href: '/', label: t.home },
     { 
       href: '/products', 
-      label: language === 'vi' ? 'Sản phẩm & Bán hàng' : 'Products & Sales',
-      badge: language === 'vi' ? 'Sỉ & Lẻ' : 'All',
+      label: t.products,
+      badge: language === 'vi' ? 'Sỉ & Lẻ' : 'B2B/B2C',
     },
     { href: '/infrastructure', label: t.infrastructure },
     { href: '/about', label: t.about },

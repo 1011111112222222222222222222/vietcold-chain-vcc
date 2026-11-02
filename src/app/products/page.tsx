@@ -205,16 +205,16 @@ export default function UnifiedProductsShopPage() {
 
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold">
               <Truck className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Mua Lẻ Giao Tận Nơi • Đặt Sỉ Container &amp; OEM Toàn Cầu</span>
+              <span>Giao hàng tận nơi • Cung ứng sỉ &amp; OEM theo yêu cầu</span>
             </span>
           </div>
 
           <div className="max-w-3xl space-y-3">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
-              Sản Phẩm Nông Sản Sấy &amp; Cửa Hàng Trực Tuyến
+              Danh Mục Sản Phẩm &amp; Kênh Đặt Hàng Trực Tuyến
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
-              Nông sản sấy thăng hoa chân không ở -40°C bảo toàn 98% dinh dưỡng tự nhiên. Phục vụ cả <strong>khách hàng mua lẻ dùng thử</strong> và <strong>đối tác doanh nghiệp đặt số lượng lớn (B2B Bulk &amp; OEM)</strong>.
+              Nông sản sấy thăng hoa chân không ở nhiệt độ âm sâu (-40°C), giữ nguyên dưỡng chất và hương vị tự nhiên. Đáp ứng nhu cầu mua lẻ trải nghiệm và đơn hàng thương mại xuất khẩu số lượng lớn (B2B Bulk &amp; OEM).
             </p>
           </div>
 
@@ -224,13 +224,10 @@ export default function UnifiedProductsShopPage() {
             <button
               type="button"
               onClick={() => handleOpenBulkOrder('Sầu Riêng Sấy Thăng Hoa Nguyên Múi', 'durian-fd')}
-              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-black text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-orange-950/40 transition-all transform hover:-translate-y-0.5"
+              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-orange-950/40 transition-all transform hover:-translate-y-0.5"
             >
               <Package className="w-5 h-5 text-amber-200" />
-              <span>ĐẶT HÀNG SỐ LƯỢNG LỚN (GIÁ SỈ)</span>
-              <span className="text-[10px] bg-white/20 px-2 py-0.5 rounded-full uppercase tracking-wider font-bold">
-                Ưu tiên
-              </span>
+              <span>YÊU CẦU BÁO GIÁ SỈ (B2B &amp; OEM)</span>
             </button>
 
             {/* Secondary Button: GIỎ HÀNG BÁN LẺ */}
@@ -280,7 +277,7 @@ export default function UnifiedProductsShopPage() {
               }`}
             >
               <ShoppingBag className="w-3.5 h-3.5" />
-              <span>Bán lẻ ăn liền (50g, 100g...)</span>
+              <span>Đóng gói bán lẻ (50g, 100g...)</span>
             </button>
 
             <button
@@ -293,7 +290,7 @@ export default function UnifiedProductsShopPage() {
               }`}
             >
               <Package className="w-3.5 h-3.5" />
-              <span>Bán sỉ &amp; Xuất khẩu (Thùng 10kg)</span>
+              <span>Nông sản sỉ xuất khẩu (Bulk)</span>
             </button>
 
             <button

@@ -134,13 +134,13 @@ export function BulkOrderModal({
           <div className="space-y-1 pr-6">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-500/20 border border-orange-400/30 text-orange-300 text-[11px] font-semibold">
               <Sparkles className="w-3 h-3 text-orange-400" />
-              <span>Chính Sách Báo Giá Sỉ & Xuất Khẩu B2B</span>
+              <span>Yêu Cầu Báo Giá Sỉ &amp; OEM</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-              Đăng Ký Đặt Hàng Số Lượng Lớn
+              Đăng Ký Báo Giá Số Lượng Lớn
             </h2>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Áp dụng cho doanh nghiệp xuất khẩu, chuỗi phân phối sỉ hoặc gia công bao bì nhãn riêng OEM/ODM.
+              Áp dụng cho đơn hàng sỉ (Bulk), xuất khẩu theo container hoặc gia công đóng gói nhãn riêng (OEM/ODM).
             </p>
           </div>
 
@@ -165,10 +165,10 @@ export function BulkOrderModal({
                   Mã Yêu Cầu: #{successOrder.orderNumber}
                 </span>
                 <h3 className="text-xl font-bold text-slate-900">
-                  Gửi Yêu Cầu Đặt Sỉ Thành Công!
+                  Tiếp Nhận Yêu Cầu Báo Giá Thành Công
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                  Thông tin yêu cầu đã được lưu vào hệ thống cơ sở dữ liệu Vietcold Chain. Trưởng bộ phận kinh doanh &amp; xuất khẩu sẽ kiểm tra báo giá và gọi điện tư vấn trực tiếp cho bạn qua số điện thoại <strong>{formData.phone}</strong> trong vòng 24 giờ.
+                  Thông tin đã được lưu vào hệ thống. Bộ phận kinh doanh sẽ liên hệ qua số điện thoại <strong>{formData.phone}</strong> và gửi bảng giá chi tiết trong vòng 24 - 48 giờ làm việc.
                 </p>
               </div>
 
@@ -189,7 +189,7 @@ export function BulkOrderModal({
 
               <div className="pt-2">
                 <Button variant="primary" size="md" onClick={handleResetAndClose} className="px-8">
-                  Đã hiểu &amp; Đóng cửa sổ
+                  Đóng cửa sổ
                 </Button>
               </div>
             </div>

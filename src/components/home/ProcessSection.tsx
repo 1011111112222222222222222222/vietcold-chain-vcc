@@ -15,28 +15,28 @@ export function ProcessSection() {
       title: t.step1_title,
       desc: t.step1_desc,
       icon: ClipboardList,
-      tag: 'Website Inquiry',
+      tag: language === 'vi' ? 'Tiếp nhận RFQ' : 'Inquiry Intake',
     },
     {
       num: '02',
       title: t.step2_title,
       desc: t.step2_desc,
       icon: MessageSquareText,
-      tag: 'Within 24-48h',
+      tag: language === 'vi' ? 'Phản hồi 24-48h' : '24-48h Response',
     },
     {
       num: '03',
       title: t.step3_title,
       desc: t.step3_desc,
       icon: FileCheck2,
-      tag: 'Incoterms SLA',
+      tag: language === 'vi' ? 'Hợp đồng & OEM' : 'Contract & OEM',
     },
     {
       num: '04',
       title: t.step4_title,
       desc: t.step4_desc,
       icon: Ship,
-      tag: 'Full Reefer Chain',
+      tag: language === 'vi' ? 'Giao nhận container' : 'Reefer Dispatch',
     },
   ];
 

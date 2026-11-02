@@ -63,10 +63,10 @@ export default function AccountPage() {
 
   const getStatusLabel = (status: RfqOrder['status']) => {
     switch (status) {
-      case 'pending': return language === 'vi' ? 'Chờ Sales liên hệ' : 'Awaiting Sales Contact';
-      case 'contacting': return language === 'vi' ? 'Sales đang liên hệ' : 'Sales In Communication';
+      case 'pending': return language === 'vi' ? 'Chờ tiếp nhận' : 'Awaiting Review';
+      case 'contacting': return language === 'vi' ? 'Đang xử lý' : 'In Progress';
       case 'quoted': return language === 'vi' ? 'Đã gửi báo giá' : 'Quotation Dispatched';
-      case 'closed': return language === 'vi' ? 'Đã chốt đơn & Hẹn giao' : 'Contract Finalized';
+      case 'closed': return language === 'vi' ? 'Đã xác nhận đơn' : 'Order Confirmed';
       case 'completed': return language === 'vi' ? 'Hoàn tất' : 'Completed';
       case 'cancelled': return language === 'vi' ? 'Đã hủy' : 'Cancelled';
     }
@@ -79,7 +79,7 @@ export default function AccountPage() {
       <div className="bg-vcc-slate-900 text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
           <span className="text-xs text-vcc-orange-400 font-bold uppercase tracking-wider block">
-            {language === 'vi' ? 'Thành Viên & Khách Hàng' : 'Member & Customer Area'}
+            {language === 'vi' ? 'Khu Vực Khách Hàng' : 'Customer Portal'}
           </span>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             {t.title}

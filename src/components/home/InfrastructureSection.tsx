@@ -123,7 +123,7 @@ export function InfrastructureSection() {
               type="button"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-orange-50 border border-slate-200 hover:border-orange-300 text-slate-800 hover:text-orange-600 font-semibold text-sm shadow-sm transition-all group"
             >
-              <span>{language === 'vi' ? 'Xem chi tiết thông số kho lạnh & phòng sạch' : 'Explore Full Cold Chain Specifications'}</span>
+              <span>{language === 'vi' ? 'Xem chi tiết thông số hạ tầng' : 'View Infrastructure Specifications'}</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
           </Link>

@@ -220,13 +220,13 @@ export default function RfqCheckoutPage() {
               </span>
               <h2 className="text-xl sm:text-2xl font-extrabold text-vcc-slate-900">
                 {language === 'vi' 
-                  ? 'Yêu Cầu Báo Giá Đã Vào Hàng Đợi Ưu Tiên' 
-                  : 'RFQ Successfully Queued For Review'}
+                  ? 'Tiếp Nhận Yêu Cầu Báo Giá Thành Công' 
+                  : 'RFQ Successfully Received'}
               </h2>
               <p className="text-xs sm:text-sm text-vcc-slate-600 max-w-lg mx-auto leading-relaxed">
                 {language === 'vi'
-                  ? `Hệ thống đã tự động gửi email xác nhận đến ${formData.email}. Chuyên viên thương mại phụ trách khu vực của Vietcold Chain sẽ gửi bảng giá FOB/CIF chi tiết và liên hệ trực tiếp trong vòng 24 - 48 giờ.`
-                  : `A confirmation receipt was sent to ${formData.email}. Our international export manager will compile your formal quotation and connect within 24 - 48 business hours.`}
+                  ? `Thông tin đã được ghi nhận và gửi xác nhận đến ${formData.email}. Bộ phận kinh doanh sẽ phản hồi bảng giá chi tiết kèm COA trong vòng 24 - 48 giờ làm việc.`
+                  : `Inquiry recorded and confirmation dispatched to ${formData.email}. Our trade team will respond with formal quotation and COA within 24 - 48 business hours.`}
               </p>
             </div>
 
