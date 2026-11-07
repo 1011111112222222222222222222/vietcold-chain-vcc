@@ -5,7 +5,7 @@ export const DICTIONARY = {
     // Navigation
     nav: {
       home: 'Trang chủ',
-      products: 'Sản phẩm & Dịch vụ',
+      products: 'Sản phẩm',
       infrastructure: 'Hạ tầng chuỗi lạnh',
       about: 'Về chúng tôi',
       contact: 'Liên hệ',
@@ -199,7 +199,7 @@ export const DICTIONARY = {
     // Navigation
     nav: {
       home: 'Home',
-      products: 'Products & Services',
+      products: 'Products',
       infrastructure: 'Cold Chain Infrastructure',
       about: 'About Us',
       contact: 'Contact',

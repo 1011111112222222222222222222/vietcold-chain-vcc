@@ -2,29 +2,16 @@
 
 import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useAppStore } from '@/lib/store';
-import { 
-  ArrowRight, 
-  ShieldCheck, 
-  Snowflake
-} from 'lucide-react';
+import { Snowflake } from 'lucide-react';
 
 export function CompanyOverviewBanner() {
   const { language } = useAppStore();
 
-  const handleScrollToShowcase = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    const elem = document.getElementById('hero-showcase-section');
-    if (elem) {
-      elem.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <section className="relative w-full min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] flex items-center overflow-hidden bg-white">
+    <section className="relative w-full min-h-[580px] sm:min-h-[640px] lg:min-h-[680px] flex items-center overflow-hidden bg-white">
       
-      {/* 1. ẢNH NỀN TOÀN CẢNH TRÌNH CHIẾU VỚI LỚP PHỦ MỜ TRẮNG VỪA PHẢI */}
+      {/* 1. ẢNH NỀN TOÀN CẢNH TRÌNH CHIẾU NGUYÊN BẢN SẮC NÉT */}
       <div className="absolute inset-0 z-0">
         <Image
           src="/assets/images/hero/company_panoramic.webp"
@@ -32,46 +19,46 @@ export function CompanyOverviewBanner() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center contrast-[1.03] brightness-[0.98]"
+          className="object-cover object-center contrast-[1.02] brightness-100"
         />
         
-        {/* Lớp phủ mờ tự nhiên vừa phải: chữ dễ đọc mà phong cảnh nhà máy vẫn rõ nét, không bị chói trắng */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/60 md:via-white/35 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-transparent to-white/70" />
-        
-        {/* Lớp chuyển màu nhẹ nhàng xuống dưới */}
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white via-white/40 to-transparent pointer-events-none" />
+        {/* LỚP GRADIENT MỀM (CÁCH 1): 
+            - Trên Mobile: Gradient từ trên xuống (to-b) đảm bảo toàn bộ văn bản dễ đọc, không bị vân nền bãi xe làm rối mắt
+            - Trên Desktop: Gradient từ trái sang phải (to-r) tan biến mượt mà, phô diễn 100% nhà máy bên phải mà KHÔNG có viền hộp che chắn */}
+        <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/85 to-white/50 sm:bg-gradient-to-r sm:from-white sm:via-white/95 sm:via-35% sm:to-transparent w-full lg:w-[62%] pointer-events-none" />
       </div>
 
-      {/* 2. TỆP CHỮ ĐÈ TRỰC TIẾP LÊN NỀN ẢNH VỚI THEME TRẮNG & CAM */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
-        <div className="max-w-3xl space-y-6">
+      {/* 2. KHỐI NỘI DUNG TỰ NHIÊN TRÊN NỀN GRADIENT (KHÔNG CÒN HỘP TRẮNG CHE ẢNH) */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+        <div className="max-w-[500px] lg:max-w-[530px] space-y-5 sm:space-y-6 lg:space-y-7">
           
-          {/* Nhãn thể loại (Category tag với icon lá / hoa tuyết màu cam) */}
-          <div className="inline-flex items-center gap-2 text-orange-600 font-bold text-xs sm:text-sm tracking-wide bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-orange-200 shadow-xs w-fit">
-            <Snowflake className="w-4 h-4 text-orange-600" />
+          {/* Nhãn thể loại (Category tag) */}
+          <div className="inline-flex items-center gap-2 text-orange-600 font-bold text-xs sm:text-sm tracking-wide bg-orange-50/95 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-orange-200/90 w-fit shadow-xs">
+            <Snowflake className="w-4 h-4 text-orange-600 shrink-0" />
             <span className="uppercase tracking-wider">
               {language === 'vi' ? 'Nông Sản Sấy Thăng Hoa & Chuỗi Kho Lạnh' : 'Freeze-Dried Produce & Cold Chain'}
             </span>
           </div>
 
-          {/* Tiêu đề trình chiếu lớn, sắc nét, tông chữ đen/slate và cam */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-black tracking-tight text-slate-950 leading-[1.15] drop-shadow-[0_1px_3px_rgba(255,255,255,0.8)]">
+          {/* Tiêu đề chính sắc nét, giãn dòng chuẩn tiếng Việt không bị dính dấu (~ ở chữ Chuỗi không đè Nông) */}
+          <h1 className="text-[25px] sm:text-3xl lg:text-[42px] font-black text-slate-950 leading-[1.32] tracking-tight">
             {language === 'vi' ? (
               <>
-                Nông Sản Sấy Thăng Hoa &amp; <br />
-                <span className="text-orange-600">Chuỗi Kho Lạnh</span> Khép Kín
+                <span className="block mb-1 sm:mb-1.5 sm:whitespace-nowrap">Nông Sản Sấy Thăng Hoa &amp;</span>
+                <span className="block sm:whitespace-nowrap">
+                  <span className="text-orange-600">Chuỗi Kho Lạnh</span> Khép Kín
+                </span>
               </>
             ) : (
               <>
-                Premium Quality <br />
-                <span className="text-orange-600">Freeze-Dried Produce</span>
+                <span className="block mb-1 sm:mb-1.5 sm:whitespace-nowrap">Premium Quality</span>
+                <span className="text-orange-600 block sm:whitespace-nowrap">Freeze-Dried Produce</span>
               </>
             )}
           </h1>
 
-          {/* Đoạn mô tả súc tích đè trực tiếp trên nền mờ trắng */}
-          <p className="text-sm sm:text-base text-slate-800 font-semibold leading-relaxed max-w-xl drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
+          {/* Đoạn mô tả súc tích, độ tương phản cao, dễ đọc */}
+          <p className="text-sm sm:text-base lg:text-[16px] text-slate-750 font-normal leading-relaxed">
             {language === 'vi' ? (
               <>
                 Tổ hợp chế biến nông sản bằng công nghệ sấy thăng hoa chân không ở nhiệt độ âm sâu (-40°C), kết hợp hệ thống kho lạnh công nghiệp 15.000m² tại Long An và TP.HCM. Cơ sở sản xuất và sản phẩm đạt tiêu chuẩn chứng nhận <strong className="text-slate-950 font-bold">FDA, ISO 22000, HACCP và HALAL</strong>.
@@ -83,51 +70,22 @@ export function CompanyOverviewBanner() {
             )}
           </p>
 
-          {/* Cặp nút bấm dạng viên thuốc bo tròn kèm icon mũi tên tròn */}
-          <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-            
-            {/* Nút 1: Cam thương hiệu có vòng tròn trắng mũi tên */}
-            <Link
-              href="/products"
-              className="group inline-flex items-center justify-between sm:justify-start gap-4 pl-6 pr-2 py-2 rounded-full bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-orange-500/25 hover:scale-105 active:scale-95 transition-all"
-            >
-              <span>{language === 'vi' ? 'Xem Danh Mục Sản Phẩm' : 'Explore Products'}</span>
-              <span className="w-8 h-8 rounded-full bg-white text-orange-600 flex items-center justify-center group-hover:translate-x-0.5 transition-transform shadow-xs shrink-0">
-                <ArrowRight className="w-4 h-4" />
-              </span>
-            </Link>
-
-            {/* Nút 2: Trắng sang trọng có vòng tròn cam mũi tên */}
-            <a
-              href="#hero-showcase-section"
-              onClick={handleScrollToShowcase}
-              className="group inline-flex items-center justify-between sm:justify-start gap-4 pl-6 pr-2 py-2 rounded-full bg-white hover:bg-slate-50 text-slate-900 font-bold text-xs sm:text-sm border border-slate-300 shadow-sm hover:scale-105 active:scale-95 transition-all"
-            >
-              <span>{language === 'vi' ? 'Xem Năng Lực Vận Hành' : 'View Operations'}</span>
-              <span className="w-8 h-8 rounded-full bg-orange-600 text-white flex items-center justify-center group-hover:translate-x-0.5 transition-transform shadow-xs shrink-0">
-                <ArrowRight className="w-4 h-4" />
-              </span>
-            </a>
-
-          </div>
-
-        </div>
-      </div>
-
-      {/* 3. KHỐI HUY HIỆU GÓC DƯỚI PHẢI (THEME TRẮNG FROSTED) */}
-      <div className="hidden lg:block absolute bottom-0 right-8 xl:right-16 z-20">
-        <div className="bg-white/90 backdrop-blur-md text-slate-900 rounded-t-3xl px-7 py-4.5 border-t border-x border-slate-200/80 shadow-xl flex items-center gap-4">
-          <div className="w-10 h-10 rounded-full bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-600 shrink-0">
-            <ShieldCheck className="w-5 h-5" />
-          </div>
-          <div>
-            <div className="text-sm font-bold text-slate-900 tracking-tight">
-              {language === 'vi' ? 'Tiêu Chuẩn Kiểm Chuẩn Quốc Tế' : 'Certified International Compliance'}
+          {/* Hàng thông số then chốt (Key Specs Chips) */}
+          <div className="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-semibold text-slate-800">
+            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 backdrop-blur-sm border border-slate-200/90 shadow-xs">
+              <span className="w-2.5 h-2.5 rounded-full bg-orange-500 shrink-0" />
+              <span>{language === 'vi' ? 'Nhiệt độ sấy -40°C' : 'Cryogenic -40°C'}</span>
             </div>
-            <div className="text-xs text-slate-500 font-medium">
-              {language === 'vi' ? 'FDA • ISO 22000 • HACCP • HALAL' : 'FDA • ISO 22000 • HACCP • HALAL'}
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/95 backdrop-blur-sm border border-slate-200/90 shadow-xs">
+              <span className="w-2.5 h-2.5 rounded-full bg-orange-500 shrink-0" />
+              <span>{language === 'vi' ? 'Quy mô kho 15.000m²' : '15,000m² Facility'}</span>
+            </div>
+            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 backdrop-blur-sm border border-slate-200/90 shadow-xs">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0" />
+              <span>{language === 'vi' ? 'Độ ẩm chuẩn < 5%' : 'Moisture < 5%'}</span>
             </div>
           </div>
+
         </div>
       </div>
 

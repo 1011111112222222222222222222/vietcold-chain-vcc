@@ -13,7 +13,6 @@ import {
   Menu, 
   X, 
   Globe, 
-  ShieldCheck,
   ChevronRight
 } from 'lucide-react';
 import { Button } from '../ui/Button';
@@ -37,11 +36,7 @@ export function Header() {
 
   const navLinks = [
     { href: '/', label: t.home },
-    { 
-      href: '/products', 
-      label: t.products,
-      badge: language === 'vi' ? 'Sỉ & Lẻ' : 'B2B/B2C',
-    },
+    { href: '/products', label: t.products },
     { href: '/infrastructure', label: t.infrastructure },
     { href: '/about', label: t.about },
     { href: '/contact', label: t.contact },
@@ -55,29 +50,58 @@ export function Header() {
           : 'bg-white border-vcc-slate-100'
       }`}
     >
-      {/* Top utility sub-bar */}
-      <div className="hidden lg:block bg-vcc-slate-50 border-b border-vcc-slate-100 py-1.5 text-xs text-vcc-slate-600">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5 text-emerald-700 font-medium">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              {language === 'vi' ? 'Nhà máy đạt chuẩn FDA • HACCP • ISO 22000 • HALAL' : 'Certified Facility: FDA • HACCP • ISO 22000 • HALAL'}
-            </span>
-            <span className="text-vcc-slate-300">|</span>
-            <span>{language === 'vi' ? 'Cụm CN Hải Sơn, Long An • TP. Hồ Chí Minh' : 'Hai Son Industrial Cluster, Long An'}</span>
-          </div>
+      {/* Main navigation bar */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20">
+          {/* Logo */}
+          <Link href="/" className="flex items-center shrink-0 focus:outline-none">
+            <Image
+              src="/assets/images/branding/logo_vcc_header.webp"
+              alt="Vietcold Chain (VCC)"
+              width={180}
+              height={44}
+              priority
+              className="h-9 sm:h-10 w-auto object-contain"
+            />
+          </Link>
 
-          <div className="flex items-center gap-5">
+          {/* Desktop Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-6">
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`whitespace-nowrap relative text-sm font-medium transition-colors py-2 flex items-center gap-1.5 ${
+                    isActive 
+                      ? 'text-vcc-orange-600 font-semibold' 
+                      : 'text-vcc-slate-700 hover:text-vcc-slate-950'
+                  }`}
+                >
+                  <span>{link.label}</span>
+                  {isActive && (
+                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-vcc-orange-600 rounded-full" />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Right Action Buttons */}
+          <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0">
+            {/* Hotline */}
             <a 
               href="tel:0968508816" 
-              className="flex items-center gap-1.5 text-vcc-slate-700 hover:text-vcc-orange-600 font-medium transition-colors"
+              className="hidden xl:flex items-center gap-1.5 text-xs text-vcc-slate-700 hover:text-vcc-orange-600 font-medium transition-colors whitespace-nowrap"
+              title={t.hotlineLabel}
             >
-              <PhoneCall className="w-3 h-3 text-vcc-orange-600" />
-              <span>{t.hotlineLabel}</span>
+              <PhoneCall className="w-3.5 h-3.5 text-vcc-orange-600" />
               <strong className="text-vcc-slate-900">{t.hotlineNumber}</strong>
             </a>
 
-            <div className="flex items-center gap-1 border-l border-vcc-slate-200 pl-4">
+            {/* Language Switcher */}
+            <div className="flex items-center gap-1 text-xs border-l border-vcc-slate-200 pl-3 whitespace-nowrap">
               <Globe className="w-3.5 h-3.5 text-vcc-slate-500" />
               <button
                 type="button"
@@ -99,69 +123,23 @@ export function Header() {
                 EN
               </button>
             </div>
-          </div>
-        </div>
-      </div>
 
-      {/* Main navigation bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <Link href="/" className="flex items-center shrink-0 focus:outline-none">
-            <Image
-              src="/assets/images/branding/logo_vcc_header.webp"
-              alt="Vietcold Chain (VCC)"
-              width={210}
-              height={50}
-              priority
-              className="h-11 w-auto object-contain"
-            />
-          </Link>
-
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-6">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`relative text-sm font-medium transition-colors py-2 flex items-center gap-1.5 ${
-                    isActive 
-                      ? 'text-vcc-orange-600 font-semibold' 
-                      : 'text-vcc-slate-700 hover:text-vcc-slate-950'
-                  }`}
-                >
-                  <span>{link.label}</span>
-                  {link.badge && (
-                    <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-orange-500 text-white shadow-xs whitespace-nowrap leading-none shrink-0">
-                      {link.badge}
-                    </span>
-                  )}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-vcc-orange-600 rounded-full" />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Right Action Buttons */}
-          <div className="hidden lg:flex items-center gap-3">
             {/* Account Link */}
             <Link 
               href="/account"
-              className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-vcc-slate-700 hover:text-vcc-slate-950 rounded-lg hover:bg-vcc-slate-100 transition-colors"
+              className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-vcc-slate-700 hover:text-vcc-slate-950 rounded-lg hover:bg-vcc-slate-100 transition-colors whitespace-nowrap"
             >
               <User className="w-4 h-4 text-vcc-slate-500" />
-              <span>{currentUser ? currentUser.company || currentUser.name : t.account}</span>
+              <span className="max-w-[120px] truncate">
+                {currentUser ? currentUser.name || currentUser.company : t.account}
+              </span>
             </Link>
 
             {/* RFQ Quote Basket Button */}
             <button
               type="button"
               onClick={() => toggleDrawer(true)}
-              className="relative inline-flex items-center gap-2 h-11 px-4 rounded-lg bg-vcc-slate-900 hover:bg-vcc-slate-800 text-white text-xs font-medium transition-colors shadow-sm"
+              className="relative inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-vcc-slate-900 hover:bg-vcc-slate-800 text-white text-xs font-medium transition-colors shadow-sm whitespace-nowrap"
               aria-label={t.quoteBasket}
             >
               <ShoppingBag className="w-4 h-4 text-vcc-orange-400" />
@@ -230,14 +208,7 @@ export function Header() {
                       : 'text-vcc-slate-800 hover:bg-vcc-slate-50'
                   }`}
                 >
-                  <div className="flex items-center gap-2">
-                    <span>{link.label}</span>
-                    {link.badge && (
-                      <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase bg-orange-500 text-white whitespace-nowrap leading-none shrink-0">
-                        {link.badge}
-                      </span>
-                    )}
-                  </div>
+                  <span>{link.label}</span>
                   <ChevronRight className="w-4 h-4 text-vcc-slate-400" />
                 </Link>
               );
