@@ -247,17 +247,7 @@ export const useAppStore = create<AppState>()(
       })),
 
       // Auth
-      currentUser: {
-        id: 'usr_b2b_demo',
-        email: 'partner@globalfoods.com',
-        name: 'Trần Văn Hưng',
-        company: 'Global Agri Food Partners',
-        taxId: '0315892341',
-        phone: '0903 888 999',
-        country: 'Việt Nam',
-        address: 'Tầng 12, Tòa nhà Bitexco, Q.1, TP.HCM',
-        isAdmin: false,
-      },
+      currentUser: null,
       loginUser: (email, pass) => {
         if (!email) return false;
         if (email.toLowerCase().includes('admin')) {

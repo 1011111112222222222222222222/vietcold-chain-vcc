@@ -37,8 +37,8 @@ export default function ManagerPortalPage() {
   // Authentication State
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [currentUser, setCurrentUser] = useState<{ name: string; email: string; role: string } | null>(null);
-  const [email, setEmail] = useState('manager@vietcoldchain.vn');
-  const [password, setPassword] = useState('manager123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
 
