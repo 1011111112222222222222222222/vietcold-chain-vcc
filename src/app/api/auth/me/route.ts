@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '@/server/auth';
-import { UserService } from '@/server/services/user.service';
+import { AdminAccountService } from '@/server/services/admin-account.service';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,7 +11,7 @@ export async function GET() {
       return NextResponse.json({ authenticated: false, user: null }, { status: 401 });
     }
 
-    const user = await UserService.getUserById(session.userId);
+    const user = await AdminAccountService.getById(session.userId);
     if (!user) {
       return NextResponse.json({ authenticated: false, user: null }, { status: 401 });
     }

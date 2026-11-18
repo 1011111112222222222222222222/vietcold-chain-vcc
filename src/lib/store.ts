@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { Language } from './i18n';
 import { Product, INITIAL_PRODUCTS } from './products-data';
+import { SiteCmsContent, DEFAULT_CMS_CONTENT } from './cms-content';
 
 export interface RfqCartItem {
   productId: string;
@@ -71,9 +72,15 @@ interface AppState {
 
   // Products
   products: Product[];
+  setProducts: (products: Product[]) => void;
   addProduct: (product: Product) => void;
   updateProduct: (product: Product) => void;
   deleteProduct: (id: string) => void;
+
+  // CMS Content (All Website Text)
+  cmsContent: SiteCmsContent;
+  updateCmsContent: (updates: Partial<SiteCmsContent>) => void;
+  resetCmsContent: () => void;
 
   // Orders / RFQ
   orders: RfqOrder[];
@@ -125,6 +132,7 @@ export const useAppStore = create<AppState>()(
 
       // Products
       products: INITIAL_PRODUCTS,
+      setProducts: (products) => set({ products }),
       addProduct: (product) => set((state) => ({
         products: [product, ...state.products],
       })),
@@ -134,6 +142,13 @@ export const useAppStore = create<AppState>()(
       deleteProduct: (id) => set((state) => ({
         products: state.products.filter((p) => p.id !== id),
       })),
+
+      // CMS Content
+      cmsContent: DEFAULT_CMS_CONTENT,
+      updateCmsContent: (updates) => set((state) => ({
+        cmsContent: { ...state.cmsContent, ...updates }
+      })),
+      resetCmsContent: () => set({ cmsContent: DEFAULT_CMS_CONTENT }),
 
       // Orders
       orders: [
@@ -250,20 +265,6 @@ export const useAppStore = create<AppState>()(
       currentUser: null,
       loginUser: (email, pass) => {
         if (!email) return false;
-        if (email.toLowerCase().includes('admin')) {
-          set({
-            currentUser: {
-              id: 'usr_admin',
-              email: 'admin@vietcoldchain.vn',
-              name: 'VCC Admin Operator',
-              company: 'Vietcold Chain Co., Ltd',
-              phone: '0968.508.816',
-              country: 'Việt Nam',
-              isAdmin: true,
-            }
-          });
-          return true;
-        }
         set({
           currentUser: {
             id: 'usr_' + Date.now(),
@@ -290,10 +291,11 @@ export const useAppStore = create<AppState>()(
       logoutUser: () => set({ currentUser: null }),
     }),
     {
-      name: 'vcc-platform-store',
+      name: 'vcc-platform-store-v4',
       partialize: (state) => ({
         language: state.language,
         cart: state.cart,
+        cmsContent: state.cmsContent,
         orders: state.orders,
         currentUser: state.currentUser,
       }),

@@ -87,7 +87,7 @@ Mục tiêu đảm bảo hệ thống không bị crash, không bị tràn số 
 | **TC-BVA-TEL-04** | `"+1 (555) 234-5678"` | Formatted String | Số điện thoại Mỹ có ngoặc & gạch | Chấp nhận hợp lệ hoặc tự chuẩn hóa thành số liên tục | High | **PASS** |
 | **TC-BVA-TEL-05** | `"123456789012345"` (15 số) | `Max` chuẩn E.164 | Độ dài tối đa quốc tế | Chấp nhận hợp lệ | High | **PASS** |
 | **TC-BVA-TEL-06** | `"1234567890123456"` (16 số) | `Max + 1` | Vượt quá giới hạn viễn thông | Cảnh báo độ dài không hợp lệ | Medium | **PASS** |
-| **TC-BVA-TEL-07** | `"Phone0968508816"` | Chứa chữ cái | Nhập chữ vào ô số điện thoại | Báo lỗi chỉ chấp nhận ký tự số và dấu `+`, `-`, `()` | High | **PASS** |
+| **TC-BVA-TEL-07** | `"Phone0963543039"` | Chứa chữ cái | Nhập chữ vào ô số điện thoại | Báo lỗi chỉ chấp nhận ký tự số và dấu `+`, `-`, `()` | High | **PASS** |
 
 ---
 

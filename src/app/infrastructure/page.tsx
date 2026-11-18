@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 
 export default function InfrastructurePage() {
-  const { language, addToCart } = useAppStore();
+  const { language, addToCart, cmsContent } = useAppStore();
 
   return (
     <div className="bg-white min-h-screen pb-24">
@@ -41,13 +41,13 @@ export default function InfrastructurePage() {
           </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
             {language === 'vi' 
-              ? 'Hệ Thống Kho Lạnh 15.000m² & Phòng Sạch Chế Biến Khép Kín' 
-              : '15,000m² Cold Storage & Closed-Loop Cleanroom Processing'}
+              ? (cmsContent?.infraTitleVi || 'Hệ Thống Kho Lạnh 15.000m² & Phòng Sạch Chế Biến Khép Kín') 
+              : (cmsContent?.infraTitleEn || '15,000m² Cold Storage & Closed-Loop Cleanroom Processing')}
           </h1>
           <p className="text-sm sm:text-base text-vcc-slate-300 max-w-2xl leading-relaxed">
             {language === 'vi'
-              ? 'Tọa lạc tại Cụm Công nghiệp Hải Sơn (Đức Hòa, Long An) và kết nối cụm cảng quốc tế Hiệp Phước. Vietcold Chain cung cấp giải pháp lưu trữ dải nhiệt từ -25°C đến +15°C, hệ thống quản lý kho WMS tự động và dây chuyền sấy thăng hoa chân không xuất khẩu.'
-              : 'Located at Hai Son Industrial Cluster with direct access to deep-water seaports. VCC offers temperature-controlled storage from -25°C to +15°C, automated WMS warehouse management, and export freeze-drying lines.'}
+              ? (cmsContent?.infraDescVi || 'Tọa lạc tại Cụm Công nghiệp Hải Sơn Đức Hòa Đông (Xã Mỹ Hạnh, Tỉnh Tây Ninh) và kết nối cụm cảng quốc tế Hiệp Phước. Vietcold Chain cung cấp giải pháp lưu trữ dải nhiệt từ -25°C đến +15°C, hệ thống quản lý kho WMS tự động và dây chuyền sấy thăng hoa chân không xuất khẩu.')
+              : (cmsContent?.infraDescEn || 'Located at Hai Son Duc Hoa Dong Industrial Cluster (My Hanh Commune, Tay Ninh Province) with direct access to deep-water seaports. VCC offers temperature-controlled storage from -25°C to +15°C, automated WMS warehouse management, and export freeze-drying lines.')}
           </p>
         </div>
       </div>
@@ -183,19 +183,13 @@ export default function InfrastructurePage() {
                 : '12 container loading bays equipped with inflatable dock shelters. Containers dock flush with the facility, preventing thermal shock and moisture condensation during export loading.'}
             </p>
             <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => addToCart({
-                  productId: 'cold-storage-facility',
-                  quantity: 50,
-                  packaging: 'bulk',
-                  unit: 'pallet'
-                })}
+              <Link
+                href="/contact"
                 className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-vcc-orange-600 hover:bg-vcc-orange-700 text-white text-xs font-bold shadow-sm"
               >
-                <span>{language === 'vi' ? 'Thêm dịch vụ kho lạnh vào RFQ' : 'Add Cold Storage to RFQ'}</span>
+                <span>{language === 'vi' ? 'Liên hệ tư vấn thuê kho lạnh' : 'Contact for Cold Storage Inquiry'}</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </Link>
             </div>
           </div>
         </div>

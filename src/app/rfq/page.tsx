@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useAppStore, RfqOrder } from '@/lib/store';
+import { INITIAL_PRODUCTS } from '@/lib/products-data';
 import { DICTIONARY } from '@/lib/i18n';
 import { Button } from '@/components/ui/Button';
 import { 
@@ -21,12 +22,15 @@ import {
   ArrowRight,
   RefreshCw
 } from 'lucide-react';
+import { verifyFormAntiSpam } from '@/lib/anti-spam';
 
 export default function RfqCheckoutPage() {
   const router = useRouter();
   const { cart, products, updateCartItem, removeFromCart, clearCart, submitRfq, language, currentUser } = useAppStore();
   const t = DICTIONARY[language].rfq;
 
+  const [formLoadedAt] = useState<number>(() => Date.now());
+  const [spamError, setSpamError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: currentUser?.name || '',
     company: currentUser?.company || '',
@@ -79,10 +83,23 @@ export default function RfqCheckoutPage() {
       return;
     }
 
-    // 2. Debounce
+    // 2. Anti-spam checks (Form fill speed < 1.2s, disposable email, spam links)
+    setSpamError(null);
+    const spamCheck = verifyFormAntiSpam({
+      honeypot: formData.company_fax_number,
+      formLoadedAt,
+      email: formData.email,
+      texts: [formData.name, formData.company, formData.portOrAddress, formData.notes],
+    });
+    if (!spamCheck.allowed) {
+      setSpamError(spamCheck.message || 'Yêu cầu bị từ chối bởi bộ lọc chống spam.');
+      return;
+    }
+
+    // 3. Debounce
     if (debounceLocked || isLoading) return;
 
-    // 3. Rate limiting
+    // 4. Rate limiting
     if (!checkRateLimit()) {
       setRateLimitExceeded(true);
       return;
@@ -102,6 +119,7 @@ export default function RfqCheckoutPage() {
         incoterms: formData.incoterm || undefined,
         notes: formData.notes || undefined,
         honeypot: formData.company_fax_number || undefined,
+        formLoadedAt,
         items: cart.map((item) => {
           const prod = products.find((p) => p.id === item.productId);
           return {
@@ -193,8 +211,8 @@ export default function RfqCheckoutPage() {
               </p>
               <p className="text-amber-800">
                 {language === 'vi'
-                  ? 'Bạn đã gửi 3 yêu cầu trong 10 phút vừa qua. Vui lòng thử lại sau hoặc liên hệ Hotline: 0968.508.816.'
-                  : 'You have submitted 3 requests in the last 10 minutes. Please wait before retrying or call +84 968.508.816.'}
+                  ? 'Bạn đã gửi 3 yêu cầu trong 10 phút vừa qua. Vui lòng thử lại sau hoặc liên hệ Hotline: 0963.543.039.'
+                  : 'You have submitted 3 requests in the last 10 minutes. Please wait before retrying or call +84 963.543.039.'}
               </p>
               <button
                 type="button"
@@ -246,15 +264,15 @@ export default function RfqCheckoutPage() {
             </div>
 
             <div className="pt-2 flex flex-col sm:flex-row justify-center gap-3">
-              <Link href="/account">
+              <Link href="/products">
                 <Button variant="primary" size="md">
-                  <span>{language === 'vi' ? 'Theo dõi trạng thái đơn trong Tài khoản' : 'Track Status in Account'}</span>
+                  <span>{language === 'vi' ? 'Tiếp tục khám phá sản phẩm' : 'Explore More Products'}</span>
                   <ArrowRight className="w-4 h-4 ml-1" />
                 </Button>
               </Link>
-              <Link href="/products">
+              <Link href="/">
                 <Button variant="secondary" size="md">
-                  <span>{language === 'vi' ? 'Xem thêm sản phẩm' : 'Explore More Products'}</span>
+                  <span>{language === 'vi' ? 'Về trang chủ' : 'Back to Home'}</span>
                 </Button>
               </Link>
             </div>
@@ -292,7 +310,8 @@ export default function RfqCheckoutPage() {
 
               <div className="space-y-3">
                 {cart.map((item) => {
-                  const product = products.find(p => p.id === item.productId);
+                  const product = products.find(p => p.id === item.productId)
+                    || INITIAL_PRODUCTS.find(p => p.id === item.productId);
                   if (!product) return null;
 
                   return (
@@ -303,8 +322,8 @@ export default function RfqCheckoutPage() {
                       <div className="flex gap-3">
                         <div className="w-14 h-14 rounded-lg overflow-hidden bg-vcc-slate-100 relative shrink-0">
                           <Image
-                            src={product.images.main}
-                            alt={product.title[language]}
+                            src={product.images?.main || '/assets/images/products/product_durian_pic1.webp'}
+                            alt={product.title?.[language] || product.title?.vi || 'Product'}
                             fill
                             sizes="56px"
                             className="object-cover"
@@ -312,10 +331,10 @@ export default function RfqCheckoutPage() {
                         </div>
                         <div className="flex-1 min-w-0">
                           <h4 className="text-xs font-bold text-vcc-slate-900 truncate">
-                            {product.title[language]}
+                            {product.title?.[language] || product.title?.vi || item.productId}
                           </h4>
                           <span className="text-[11px] text-vcc-slate-500 block mt-0.5">
-                            Độ ẩm: {product.moisture} • MOQ: {product.moq}
+                            Độ ẩm: {product.moisture || '-'} • MOQ: {product.moq || '500 kg'}
                           </span>
                           <span className="inline-block mt-1 text-[10px] uppercase font-bold text-vcc-orange-700 bg-orange-50 px-1.5 py-0.5 rounded">
                             {item.packaging === 'bulk' ? 'Bulk Export' : item.packaging === 'oem' ? 'OEM Private Label' : 'Sample'}
@@ -393,7 +412,15 @@ export default function RfqCheckoutPage() {
                     className="hidden"
                     tabIndex={-1}
                     autoComplete="off"
+                    aria-hidden="true"
                   />
+
+                  {spamError && (
+                    <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2">
+                      <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                      <span>{spamError}</span>
+                    </div>
+                  )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>

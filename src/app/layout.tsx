@@ -1,18 +1,11 @@
 import type { Metadata } from 'next';
-import { Inter, Playfair_Display, Montserrat } from 'next/font/google';
-const playfair = Playfair_Display({ subsets: ['latin', 'vietnamese'], variable: '--font-playfair' });
-const montserrat = Montserrat({ subsets: ['latin', 'vietnamese'], variable: '--font-montserrat' });
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { MobileBottomBar } from '@/components/layout/MobileBottomBar';
 import { RfqDrawer } from '@/components/rfq/RfqDrawer';
-
-const inter = Inter({ 
-  subsets: ['latin', 'vietnamese'],
-  display: 'swap',
-  variable: '--font-inter',
-});
+import { FloatingContactWidget } from '@/components/layout/FloatingContactWidget';
+import { ContentSyncProvider } from '@/components/providers/ContentSyncProvider';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://vietcoldchain.vn'),
@@ -72,24 +65,28 @@ export default function RootLayout({
     name: 'Vietcold Chain (VCC)',
     url: 'https://vietcoldchain.vn',
     logo: 'https://vietcoldchain.vn/assets/images/branding/logo_vcc_header.webp',
+    sameAs: [
+      'https://www.facebook.com/vietcoldchain.vn',
+      'https://www.tiktok.com/@vietcoldchain',
+    ],
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+84-968-508-816',
+      telephone: '+84-963-543-039',
       contactType: 'sales',
-      areaServed: ['VN', 'US', 'EU', 'JP', 'ME'],
-      availableLanguage: ['Vietnamese', 'English'],
+      areaServed: ['VN', 'US', 'EU', 'JP', 'ME', 'CN'],
+      availableLanguage: ['Vietnamese', 'English', 'Chinese'],
     },
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Nhà Bè',
-      addressRegion: 'TP. Hồ Chí Minh',
+      addressLocality: 'Xã Mỹ Hạnh',
+      addressRegion: 'Tỉnh Tây Ninh',
       addressCountry: 'VN',
-      streetAddress: 'Khu Công Nghiệp Hiệp Phước',
+      streetAddress: 'Lô K1-K2-K3, Đường số 10, Cụm Công nghiệp Hải Sơn Đức Hòa Đông',
     },
   };
 
   return (
-    <html lang="vi" className={`${inter.variable} ${playfair.variable} ${montserrat.variable}`}>
+    <html lang="vi">
       <head>
         <script
           type="application/ld+json"
@@ -97,13 +94,16 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-white text-vcc-slate-900 antialiased overflow-x-clip">
-        <Header />
-        <main className="flex-1">
-          {children}
-        </main>
-        <Footer />
-        <RfqDrawer />
-        <MobileBottomBar />
+        <ContentSyncProvider>
+          <Header />
+          <main className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <RfqDrawer />
+          <FloatingContactWidget />
+          <MobileBottomBar />
+        </ContentSyncProvider>
       </body>
     </html>
   );

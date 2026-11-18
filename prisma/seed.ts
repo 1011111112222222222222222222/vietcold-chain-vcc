@@ -1,5 +1,4 @@
 import { PrismaClient } from '@prisma/client';
-import * as bcrypt from 'bcryptjs';
 import { INITIAL_PRODUCTS } from '../src/lib/products-data';
 import { RETAIL_PRODUCTS } from '../src/lib/retail-products';
 
@@ -8,67 +7,7 @@ const prisma = new PrismaClient();
 async function main() {
   console.log('🌱 Starting database seeding on PostgreSQL...');
 
-  // 1. Seed Admin, Manager & Sale Users
-  const adminPasswordHash = await bcrypt.hash('admin123', 10);
-  const managerPasswordHash = await bcrypt.hash('manager123', 10);
-  const salePasswordHash = await bcrypt.hash('sale123', 10);
-
-  const adminUser = await prisma.user.upsert({
-    where: { email: 'admin@vietcoldchain.vn' },
-    update: {
-      passwordHash: adminPasswordHash,
-      role: 'ADMIN',
-      name: 'VCC Administrator',
-    },
-    create: {
-      email: 'admin@vietcoldchain.vn',
-      passwordHash: adminPasswordHash,
-      name: 'VCC Administrator',
-      role: 'ADMIN',
-      company: 'Vietcold Chain JSC',
-      phone: '0968.508.816',
-      country: 'Vietnam',
-    },
-  });
-  console.log('✅ Seeded Admin User:', adminUser.email);
-
-  const managerUser = await prisma.user.upsert({
-    where: { email: 'manager@vietcoldchain.vn' },
-    update: {
-      passwordHash: managerPasswordHash,
-      role: 'MANAGER',
-      name: 'Trần Văn Quản Lý',
-    },
-    create: {
-      email: 'manager@vietcoldchain.vn',
-      passwordHash: managerPasswordHash,
-      name: 'Trần Văn Quản Lý',
-      role: 'MANAGER',
-      company: 'Vietcold Chain JSC',
-      phone: '0968.508.816',
-      country: 'Vietnam',
-    },
-  });
-  console.log('✅ Seeded Manager User:', managerUser.email);
-
-  const saleUser = await prisma.user.upsert({
-    where: { email: 'sale@vietcoldchain.vn' },
-    update: {
-      passwordHash: salePasswordHash,
-      role: 'SALE',
-      name: 'Nguyễn Thị Thuý (Sales Export)',
-    },
-    create: {
-      email: 'sale@vietcoldchain.vn',
-      passwordHash: salePasswordHash,
-      name: 'Nguyễn Thị Thuý (Sales Export)',
-      role: 'SALE',
-      company: 'Vietcold Chain JSC',
-      phone: '0912.345.678',
-      country: 'Vietnam',
-    },
-  });
-  console.log('✅ Seeded Sales User:', saleUser.email);
+  // Staff/admin accounts are NOT seeded here. Use: npm run admin:create (encrypted admin_accounts table)
 
   // 2. Seed B2B Catalog Products
   for (const p of INITIAL_PRODUCTS) {

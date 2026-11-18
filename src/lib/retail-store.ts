@@ -55,7 +55,15 @@ interface RetailStoreState {
       city: string;
       note?: string;
     },
-    paymentMethod: 'cod' | 'vietqr' | 'shopee'
+    paymentMethod: 'cod' | 'vietqr' | 'shopee',
+    customShippingFee?: number,
+    resolvedItems?: Array<{
+      productId: string;
+      title: string;
+      optionLabel: string;
+      price: number;
+      quantity: number;
+    }>
   ) => RetailOrder;
 }
 
@@ -131,22 +139,25 @@ export const useRetailStore = create<RetailStoreState>()(
         return { success: false, message: 'Mã ưu đãi không hợp lệ hoặc đã hết hạn.' };
       },
 
-      placeOrder: (customer, paymentMethod) => {
+      placeOrder: (customer, paymentMethod, customShippingFee, resolvedItems) => {
         const state = get();
-        const itemsWithDetails = state.cart.map((cartItem) => {
-          const product = RETAIL_PRODUCTS.find((p) => p.id === cartItem.productId);
-          const option = product?.options[cartItem.optionIndex] || product?.options[0];
-          return {
-            productId: cartItem.productId,
-            title: product?.name.vi || 'Nông sản sấy VCC',
-            optionLabel: option?.label || '',
-            price: option?.price || 0,
-            quantity: cartItem.quantity,
-          };
-        });
+        const itemsWithDetails =
+          resolvedItems && resolvedItems.length > 0
+            ? resolvedItems
+            : state.cart.map((cartItem) => {
+                const product = RETAIL_PRODUCTS.find((p) => p.id === cartItem.productId);
+                const option = product?.options[cartItem.optionIndex] || product?.options[0];
+                return {
+                  productId: cartItem.productId,
+                  title: product?.name.vi || 'Nông sản sấy VCC',
+                  optionLabel: option?.label || '',
+                  price: option?.price || 0,
+                  quantity: cartItem.quantity,
+                };
+              });
 
         const subtotal = itemsWithDetails.reduce((sum, item) => sum + item.price * item.quantity, 0);
-        const shippingFee = subtotal >= 200000 ? 0 : 25000;
+        const shippingFee = customShippingFee !== undefined ? customShippingFee : (subtotal >= 200000 ? 0 : 25000);
         
         let discount = 0;
         if (state.discountAmount < 1 && state.discountAmount > 0) {

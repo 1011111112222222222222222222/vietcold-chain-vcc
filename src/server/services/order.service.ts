@@ -29,6 +29,20 @@ export class OrderService {
     }
 
     return prisma.$transaction(async (tx) => {
+      // Only link userId if it exists in the `users` table (staff accounts live in `admin_accounts`)
+      let validUserId: string | null = null;
+      if (userId) {
+        const existingUser = await tx.user.findUnique({ where: { id: userId }, select: { id: true } });
+        if (existingUser) validUserId = existingUser.id;
+      }
+
+      // Only link productId if it exists in the `products` table (custom/CMS items still save titles)
+      const candidateIds = Array.from(new Set(data.items.map((i) => i.productId).filter(Boolean))) as string[];
+      const existingProducts = candidateIds.length
+        ? await tx.product.findMany({ where: { id: { in: candidateIds } }, select: { id: true } })
+        : [];
+      const validProductIds = new Set(existingProducts.map((p) => p.id));
+
       const order = await tx.order.create({
         data: {
           orderNumber,
@@ -43,10 +57,10 @@ export class OrderService {
           address: data.address || null,
           incoterms: data.incoterms || null,
           notes: data.notes || null,
-          userId: userId || null,
+          userId: validUserId,
           items: {
             create: data.items.map((item) => ({
-              productId: item.productId || null,
+              productId: item.productId && validProductIds.has(item.productId) ? item.productId : null,
               productTitleVi: item.productTitleVi,
               productTitleEn: item.productTitleEn,
               quantity: item.quantity,
@@ -72,6 +86,18 @@ export class OrderService {
     const orderNumber = this.generateOrderCode('RET');
 
     return prisma.$transaction(async (tx) => {
+      let validUserId: string | null = null;
+      if (userId) {
+        const existingUser = await tx.user.findUnique({ where: { id: userId }, select: { id: true } });
+        if (existingUser) validUserId = existingUser.id;
+      }
+
+      const candidateIds = Array.from(new Set(data.items.map((i) => i.productId).filter(Boolean))) as string[];
+      const existingProducts = candidateIds.length
+        ? await tx.product.findMany({ where: { id: { in: candidateIds } }, select: { id: true } })
+        : [];
+      const validProductIds = new Set(existingProducts.map((p) => p.id));
+
       const order = await tx.order.create({
         data: {
           orderNumber,
@@ -88,10 +114,10 @@ export class OrderService {
           total: data.total,
           paymentMethod: data.paymentMethod,
           paymentStatus: data.paymentMethod === 'cod' ? 'unpaid' : 'unpaid',
-          userId: userId || null,
+          userId: validUserId,
           items: {
             create: data.items.map((item) => ({
-              productId: item.productId,
+              productId: item.productId && validProductIds.has(item.productId) ? item.productId : null,
               productTitleVi: item.productTitleVi,
               productTitleEn: item.productTitleEn || '',
               optionLabel: item.optionLabel || null,
@@ -178,9 +204,16 @@ export class OrderService {
   /**
    * Update order status & sales notes
    */
-  static async updateOrderStatus(id: string, updates: UpdateOrderStatusInput) {
+  static async updateOrderStatus(idOrNumber: string, updates: UpdateOrderStatusInput) {
+    const found = await prisma.order.findFirst({
+      where: { OR: [{ id: idOrNumber }, { orderNumber: idOrNumber }] },
+      select: { id: true },
+    });
+    if (!found) {
+      throw new Error('ORDER_NOT_FOUND');
+    }
     return prisma.order.update({
-      where: { id },
+      where: { id: found.id },
       data: {
         status: updates.status,
         ...(updates.salesNotes !== undefined ? { salesNotes: updates.salesNotes } : {}),

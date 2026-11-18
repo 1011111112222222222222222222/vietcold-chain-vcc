@@ -58,8 +58,14 @@ export default function AccountPage() {
   };
 
   const userOrders = currentUser 
-    ? orders.filter(o => o.customer.email.toLowerCase() === currentUser.email.toLowerCase() || currentUser.isAdmin)
-    : orders;
+    ? (orders || []).filter(o => {
+        if (!o || !o.customer) return false;
+        if (currentUser.isAdmin) return true;
+        const custEmail = (o.customer.email || '').toLowerCase();
+        const userEmail = (currentUser.email || '').toLowerCase();
+        return custEmail === userEmail;
+      })
+    : (orders || []);
 
   const getStatusLabel = (status: RfqOrder['status']) => {
     switch (status) {
@@ -313,21 +319,26 @@ export default function AccountPage() {
                             {language === 'vi' ? 'Sản phẩm trong đơn hàng:' : 'Ordered Items:'}
                           </span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            {order.items.map((it, idx) => (
-                              <div key={idx} className="p-2.5 rounded-lg bg-vcc-slate-50 border border-vcc-slate-100 text-xs flex justify-between items-center">
-                                <div>
-                                  <span className="font-semibold text-vcc-slate-800 block">
-                                    {it.productTitle[language]}
-                                  </span>
-                                  <span className="text-[11px] text-vcc-slate-500">
-                                    {it.packaging === 'bulk' ? (language === 'vi' ? 'Đóng thùng sỉ' : 'Bulk') : it.packaging === 'oem' ? (language === 'vi' ? 'Gia công OEM' : 'OEM') : (language === 'vi' ? 'Mẫu thử' : 'Sample')}
+                            {(order.items || []).map((it, idx) => {
+                              const title = typeof it.productTitle === 'string'
+                                ? it.productTitle
+                                : (it.productTitle?.[language] || it.productTitle?.vi || it.productId || 'Sản phẩm');
+                              return (
+                                <div key={idx} className="p-2.5 rounded-lg bg-vcc-slate-50 border border-vcc-slate-100 text-xs flex justify-between items-center">
+                                  <div>
+                                    <span className="font-semibold text-vcc-slate-800 block">
+                                      {title}
+                                    </span>
+                                    <span className="text-[11px] text-vcc-slate-500">
+                                      {it.packaging === 'bulk' ? (language === 'vi' ? 'Đóng thùng sỉ' : 'Bulk') : it.packaging === 'oem' ? (language === 'vi' ? 'Gia công OEM' : 'OEM') : (language === 'vi' ? 'Mẫu thử' : 'Sample')}
+                                    </span>
+                                  </div>
+                                  <span className="font-bold text-vcc-slate-900 bg-white px-2 py-0.5 rounded border border-vcc-slate-200">
+                                    {it.quantity} {it.unit}
                                   </span>
                                 </div>
-                                <span className="font-bold text-vcc-slate-900 bg-white px-2 py-0.5 rounded border border-vcc-slate-200">
-                                  {it.quantity} {it.unit}
-                                </span>
-                              </div>
-                            ))}
+                              );
+                            })}
                           </div>
                         </div>
 

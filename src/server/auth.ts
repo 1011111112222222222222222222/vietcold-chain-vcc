@@ -33,10 +33,14 @@ export function verifyToken(token: string): TokenPayload | null {
 }
 
 export async function getSession(): Promise<TokenPayload | null> {
-  const cookieStore = cookies();
-  const token = cookieStore.get(AUTH_COOKIE_NAME)?.value;
-  if (!token) return null;
-  return verifyToken(token);
+  try {
+    const cookieStore = cookies();
+    const token = cookieStore.get(AUTH_COOKIE_NAME)?.value;
+    if (!token) return null;
+    return verifyToken(token);
+  } catch {
+    return null;
+  }
 }
 
 export async function requireAdmin(): Promise<TokenPayload> {

@@ -26,7 +26,7 @@ Quy trình cốt lõi là **No-Payment B2B Inquiry**: Không có cổng thanh to
 3. **Module Giỏ hàng Báo giá & Drawer (RFQ Basket):** Drawer trượt từ phải, Stepper tăng giảm khối lượng, chọn quy cách (Bulk/OEM/Sample), xóa mục, làm rỗng giỏ.
 4. **Module Gửi yêu cầu Báo giá (RFQ Checkout Flow):** Form nhập thông tin đối tác B2B (Incoterms FOB/CIF, cảng nhận), thông báo không thu tiền online, màn hình xác nhận biên nhận mã đơn (VD: `#RFQ-2026-8891`).
 5. **Module Tài khoản Doanh nghiệp (Member Portal):** Đăng nhập, đăng ký hồ sơ công ty (Mã số thuế, địa chỉ), theo dõi lịch sử trạng thái đơn hàng thời gian thực.
-6. **Module Quản trị Hệ thống (Admin Portal - `/admin`):** Xác thực admin (`admin@vietcoldchain.vn` / `admin123`), Dashboard KPI, Quản trị đơn hàng RFQ (cập nhật trạng thái, lưu ghi chú nội bộ của Sales), CRUD sản phẩm song ngữ VI/EN, Quản lý danh bạ khách hàng, Xuất dữ liệu CSV.
+6. **Module Quản trị Hệ thống (Admin Portal - `/admin`):** Xác thực admin (tài khoản cấp riêng qua biến môi trường E2E_ADMIN_EMAIL / E2E_ADMIN_PASSWORD), Dashboard KPI, Quản trị đơn hàng RFQ (cập nhật trạng thái, lưu ghi chú nội bộ của Sales), CRUD sản phẩm song ngữ VI/EN, Quản lý danh bạ khách hàng, Xuất dữ liệu CSV.
 7. **Module Phi chức năng & Bảo mật:** Chống spam click (Debounce 5s), Honeypot ẩn `company_fax_number`, Rate Limit (tối đa 3 đơn / 10 phút), kiểm thử tải 1.000 Concurrent Users.
 
 ### 2.2. Ngoài phạm vi (Out-of-Scope)

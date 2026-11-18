@@ -5,11 +5,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useAppStore } from '@/lib/store';
+import { useRetailStore } from '@/lib/retail-store';
 import { DICTIONARY } from '@/lib/i18n';
 import { 
   PhoneCall, 
   ShoppingBag, 
-  User, 
   Menu, 
   X, 
   Globe, 
@@ -19,12 +19,15 @@ import { Button } from '../ui/Button';
 
 export function Header() {
   const pathname = usePathname();
-  const { language, setLanguage, cart, toggleDrawer, currentUser } = useAppStore();
+  const { language, setLanguage, cmsContent } = useAppStore();
+  const { cart: retailCart, toggleCart } = useRetailStore();
   const t = DICTIONARY[language].nav;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
@@ -32,12 +35,11 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const totalCartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const totalCartCount = retailCart.reduce((sum, item) => sum + item.quantity, 0);
 
   const navLinks = [
     { href: '/', label: t.home },
     { href: '/products', label: t.products },
-    { href: '/infrastructure', label: t.infrastructure },
     { href: '/about', label: t.about },
     { href: '/contact', label: t.contact },
   ];
@@ -92,16 +94,32 @@ export function Header() {
           <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0">
             {/* Hotline */}
             <a 
-              href="tel:0968508816" 
+              href={`tel:${cmsContent?.hotlineCall || '0963543039'}`} 
               className="hidden xl:flex items-center gap-1.5 text-xs text-vcc-slate-700 hover:text-vcc-orange-600 font-medium transition-colors whitespace-nowrap"
-              title={t.hotlineLabel}
+              title={language === 'vi' ? (cmsContent?.hotlineLabelVi || t.hotlineLabel) : (cmsContent?.hotlineLabelEn || t.hotlineLabel)}
             >
               <PhoneCall className="w-3.5 h-3.5 text-vcc-orange-600" />
-              <strong className="text-vcc-slate-900">{t.hotlineNumber}</strong>
+              <strong className="text-vcc-slate-900">{cmsContent?.hotline || t.hotlineNumber}</strong>
             </a>
 
-            {/* Language Switcher */}
-            <div className="flex items-center gap-1 text-xs border-l border-vcc-slate-200 pl-3 whitespace-nowrap">
+            {/* Retail Shopping Cart Button */}
+            <button
+              type="button"
+              onClick={() => toggleCart(true)}
+              className="relative inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-vcc-slate-900 hover:bg-vcc-slate-800 text-white text-xs font-medium transition-colors shadow-sm whitespace-nowrap"
+              aria-label={t.quoteBasket}
+            >
+              <ShoppingBag className="w-4 h-4 text-vcc-orange-400" />
+              <span>{t.basket}</span>
+              {mounted && totalCartCount > 0 && (
+                <span className="flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-vcc-orange-600 text-white text-[11px] font-bold">
+                  {totalCartCount}
+                </span>
+              )}
+            </button>
+
+            {/* Language Switcher (Góc ngoài cùng bên phải) */}
+            <div className="flex items-center gap-1 text-xs border-l border-vcc-slate-200 pl-3 xl:pl-3.5 ml-1 whitespace-nowrap">
               <Globe className="w-3.5 h-3.5 text-vcc-slate-500" />
               <button
                 type="button"
@@ -123,33 +141,6 @@ export function Header() {
                 EN
               </button>
             </div>
-
-            {/* Account Link */}
-            <Link 
-              href="/account"
-              className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-vcc-slate-700 hover:text-vcc-slate-950 rounded-lg hover:bg-vcc-slate-100 transition-colors whitespace-nowrap"
-            >
-              <User className="w-4 h-4 text-vcc-slate-500" />
-              <span className="max-w-[120px] truncate">
-                {currentUser ? currentUser.name || currentUser.company : t.account}
-              </span>
-            </Link>
-
-            {/* RFQ Quote Basket Button */}
-            <button
-              type="button"
-              onClick={() => toggleDrawer(true)}
-              className="relative inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-vcc-slate-900 hover:bg-vcc-slate-800 text-white text-xs font-medium transition-colors shadow-sm whitespace-nowrap"
-              aria-label={t.quoteBasket}
-            >
-              <ShoppingBag className="w-4 h-4 text-vcc-orange-400" />
-              <span>{t.basket}</span>
-              {cart.length > 0 && (
-                <span className="flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-vcc-orange-600 text-white text-[11px] font-bold">
-                  {cart.length}
-                </span>
-              )}
-            </button>
           </div>
 
           {/* Mobile Right Controls */}
@@ -166,14 +157,14 @@ export function Header() {
             {/* Mobile Basket trigger */}
             <button
               type="button"
-              onClick={() => toggleDrawer(true)}
+              onClick={() => toggleCart(true)}
               className="relative p-2.5 rounded-lg text-vcc-slate-800 bg-vcc-slate-100 hover:bg-vcc-slate-200"
               aria-label={t.quoteBasket}
             >
               <ShoppingBag className="w-5 h-5 text-vcc-orange-600" />
-              {cart.length > 0 && (
+              {mounted && totalCartCount > 0 && (
                 <span className="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 rounded-full bg-vcc-orange-600 text-white text-[10px] font-bold">
-                  {cart.length}
+                  {totalCartCount}
                 </span>
               )}
             </button>
@@ -216,21 +207,15 @@ export function Header() {
           </nav>
 
           <div className="pt-3 border-t border-vcc-slate-100 flex flex-col gap-2">
-            <Link
-              href="/account"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2 px-3 py-2 text-sm text-vcc-slate-700 hover:bg-vcc-slate-50 rounded-lg"
-            >
-              <User className="w-4 h-4 text-vcc-slate-500" />
-              <span>{currentUser ? currentUser.company || currentUser.name : t.account}</span>
-            </Link>
-
             <a
-              href="tel:0968508816"
+              href={`tel:${cmsContent?.hotlineCall || '0963543039'}`}
               className="flex items-center justify-center gap-2 h-11 rounded-lg bg-vcc-slate-100 text-vcc-slate-900 font-medium text-sm"
             >
               <PhoneCall className="w-4 h-4 text-vcc-orange-600" />
-              <span>{t.hotlineLabel} {t.hotlineNumber}</span>
+              <span>
+                {language === 'vi' ? (cmsContent?.hotlineLabelVi || t.hotlineLabel) : (cmsContent?.hotlineLabelEn || t.hotlineLabel)}{' '}
+                {cmsContent?.hotline || t.hotlineNumber}
+              </span>
             </a>
           </div>
         </div>

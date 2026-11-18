@@ -11,23 +11,119 @@ import {
   Send, 
   CheckCircle2, 
   MessageSquare,
-  Building
+  Building,
+  AlertTriangle,
+  ShieldCheck
 } from 'lucide-react';
+import { verifyFormAntiSpam, sanitizeTextInput } from '@/lib/anti-spam';
 
 export default function ContactPage() {
-  const { language } = useAppStore();
+  const { language, cmsContent, submitRfq } = useAppStore();
   const [submitted, setSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [formLoadedAt, setFormLoadedAt] = useState<number>(() => Date.now());
   const [formData, setFormData] = useState({
     name: '',
     company: '',
     email: '',
     phone: '',
-    subject: 'Báo giá nông sản sấy thăng hoa xuất khẩu',
+    subject: 'Tư vấn sản phẩm & Hợp tác sỉ / đại lý',
     message: '',
+    website_url: '', // Honeypot field for bot trap
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMessage(null);
+
+    // 1. Frontend Anti-Spam Check (Honeypot + Form Fill Time + Disposable Email + Spam Links)
+    const spamCheck = verifyFormAntiSpam({
+      honeypot: formData.website_url,
+      formLoadedAt,
+      email: formData.email,
+      texts: [formData.name, formData.company, formData.subject, formData.message],
+    });
+    if (!spamCheck.allowed) {
+      setErrorMessage(spamCheck.message || 'Yêu cầu không hợp lệ.');
+      return;
+    }
+
+    const cleanName = sanitizeTextInput(formData.name, 150);
+    const cleanCompany = sanitizeTextInput(formData.company, 200);
+    const cleanEmail = formData.email.trim().toLowerCase();
+    const cleanPhone = sanitizeTextInput(formData.phone, 25);
+    const cleanSubject = sanitizeTextInput(formData.subject, 200);
+    const cleanMessage = sanitizeTextInput(formData.message, 2000);
+
+    setIsSending(true);
+
+    try {
+      const res = await fetch('/api/rfq', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: cleanName,
+          customerEmail: cleanEmail,
+          customerPhone: cleanPhone,
+          customerCompany: cleanCompany || undefined,
+          customerCountry: 'Vietnam',
+          address: cleanSubject,
+          incoterms: 'CONTACT',
+          notes: `[LIÊN HỆ / SỈ] Chủ đề: ${cleanSubject}. Nội dung: ${cleanMessage}`,
+          honeypot: formData.website_url || undefined,
+          formLoadedAt,
+          items: [
+            {
+              productId: 'contact-inquiry',
+              productTitleVi: cleanSubject,
+              productTitleEn: cleanSubject,
+              quantity: 1,
+              unit: 'yêu cầu',
+              packaging: 'bulk',
+              customNotes: cleanMessage,
+            },
+          ],
+        }),
+      });
+
+      const data = await res.json().catch(() => null);
+      if (res.status === 429 || (data && !data.success)) {
+        setErrorMessage(
+          data?.message ||
+            'Bạn đã gửi tối đa 3 lần liên hệ trong 1 giờ. Vui lòng thử lại sau hoặc gọi Hotline 0963.543.039.'
+        );
+        setIsSending(false);
+        return;
+      }
+    } catch (err) {
+      console.warn('Could not sync contact inquiry to DB:', err);
+    }
+
+    submitRfq(
+      {
+        name: cleanName,
+        company: cleanCompany || cleanName,
+        email: cleanEmail,
+        phone: cleanPhone,
+        country: 'Việt Nam',
+        portOrAddress: cleanSubject,
+        incoterm: 'CONTACT',
+        notes: cleanMessage,
+      },
+      [
+        {
+          productId: 'contact-inquiry',
+          productTitle: { vi: cleanSubject, en: cleanSubject },
+          quantity: 1,
+          unit: 'yêu cầu',
+          packaging: 'bulk',
+          customNotes: cleanMessage,
+        },
+      ]
+    );
+
+    setIsSending(false);
     setSubmitted(true);
   };
 
@@ -76,8 +172,8 @@ export default function ContactPage() {
                   </strong>
                   <span>
                     {language === 'vi' 
-                      ? 'Lô K1-K2-K3 Đường số 10 Cụm Công nghiệp Hải Sơn, Đức Hòa, Long An, Việt Nam' 
-                      : 'Lot K1-K2-K3, Road 10, Hai Son Industrial Cluster, Duc Hoa, Long An, Vietnam'}
+                      ? (cmsContent?.companyAddressVi || 'Lô K1-K2-K3, Đường số 10, Cụm Công nghiệp Hải Sơn Đức Hòa Đông, Xã Mỹ Hạnh, Tỉnh Tây Ninh, Việt Nam') 
+                      : (cmsContent?.companyAddressEn || 'Lot K1-K2-K3, Road 10, Hai Son Duc Hoa Dong Industrial Cluster, My Hanh Commune, Tay Ninh Province, Vietnam')}
                   </span>
                 </div>
               </div>
@@ -88,8 +184,8 @@ export default function ContactPage() {
                   <strong className="block text-vcc-slate-900 mb-0.5">
                     {language === 'vi' ? 'Hotline / WhatsApp / WeChat:' : 'Direct Phone / WhatsApp:'}
                   </strong>
-                  <a href="tel:0968508816" className="text-vcc-orange-600 font-bold hover:underline">
-                    0968.508.816
+                  <a href={`tel:${cmsContent?.hotlineCall || '0963543039'}`} className="text-vcc-orange-600 font-bold hover:underline">
+                    {cmsContent?.hotline || '0963.543.039'}
                   </a>
                   <span className="block text-[11px] text-vcc-slate-500 mt-0.5">
                     {language === 'vi' ? 'Hỗ trợ song ngữ Tiếng Việt & Tiếng Anh' : 'Vietnamese & English Supported'}
@@ -103,11 +199,11 @@ export default function ContactPage() {
                   <strong className="block text-vcc-slate-900 mb-0.5">
                     {language === 'vi' ? 'Hòm thư điện tử:' : 'Email Inquiries:'}
                   </strong>
-                  <a href="mailto:hello@vietcoldchain.vn" className="text-vcc-slate-900 font-medium hover:text-vcc-orange-600 block">
-                    hello@vietcoldchain.vn
+                  <a href={`mailto:${cmsContent?.emailContact || 'hello@vietcoldchain.vn'}`} className="text-vcc-slate-900 font-medium hover:text-vcc-orange-600 block">
+                    {cmsContent?.emailContact || 'hello@vietcoldchain.vn'}
                   </a>
-                  <a href="mailto:export@vietcoldchain.vn" className="text-vcc-slate-500 hover:text-vcc-orange-600 block">
-                    export@vietcoldchain.vn
+                  <a href={`mailto:${cmsContent?.emailExport || 'export@vietcoldchain.vn'}`} className="text-vcc-slate-500 hover:text-vcc-orange-600 block">
+                    {cmsContent?.emailExport || 'export@vietcoldchain.vn'}
                   </a>
                 </div>
               </div>
@@ -118,10 +214,38 @@ export default function ContactPage() {
                   <strong className="block text-vcc-slate-900 mb-0.5">
                     {language === 'vi' ? 'Giờ làm việc vận hành:' : 'Operating Hours:'}
                   </strong>
-                  <span>Thứ Hai - Thứ Bảy: 08:00 - 17:30 (GMT+7)</span>
+                  <span>
+                    {language === 'vi' 
+                      ? (cmsContent?.workingHoursVi || 'Thứ Hai - Thứ Bảy: 08:00 - 17:30 (GMT+7)') 
+                      : (cmsContent?.workingHoursEn || 'Monday - Saturday: 08:00 - 17:30 (GMT+7)')}
+                  </span>
                   <span className="block text-[11px] text-emerald-700 font-semibold mt-0.5">
                     Kho lạnh xuất nhập hàng container: Hoạt động 24/7
                   </span>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-xl border border-vcc-slate-200 bg-vcc-slate-50 space-y-2">
+                <strong className="block text-vcc-slate-900">
+                  {language === 'vi' ? 'Kênh truyền thông chính thức:' : 'Official Social Channels:'}
+                </strong>
+                <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+                  <a
+                    href={cmsContent?.facebookUrl || 'https://www.facebook.com/vietcoldchain.vn'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1877F2] hover:opacity-90 text-white text-xs font-bold transition-opacity"
+                  >
+                    <span>Facebook: vietcoldchain.vn</span>
+                  </a>
+                  <a
+                    href={cmsContent?.tiktokUrl || 'https://www.tiktok.com/@vietcoldchain'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors"
+                  >
+                    <span>TikTok: @vietcoldchain</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -152,12 +276,38 @@ export default function ContactPage() {
                       ? 'Cảm ơn quý khách. Đội ngũ phụ trách thị trường của Vietcold Chain sẽ gửi thông tin phản hồi sớm nhất.'
                       : 'Thank you. Our international sales division will reach out shortly.'}
                   </p>
-                  <Button variant="secondary" size="sm" onClick={() => setSubmitted(false)}>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setFormLoadedAt(Date.now());
+                    }}
+                  >
                     {language === 'vi' ? 'Gửi tin nhắn khác' : 'Send another message'}
                   </Button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Honeypot field: hidden from real users, traps automated bots */}
+                  <input
+                    type="text"
+                    name="website_url"
+                    value={formData.website_url}
+                    onChange={(e) => setFormData({ ...formData, website_url: e.target.value })}
+                    className="hidden"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                  />
+
+                  {errorMessage && (
+                    <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2.5">
+                      <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                      <span>{errorMessage}</span>
+                    </div>
+                  )}
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-semibold text-vcc-slate-700 mb-1">
@@ -173,11 +323,10 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-vcc-slate-700 mb-1">
-                        {language === 'vi' ? 'Tên công ty / Doanh nghiệp' : 'Company Name'} *
+                        {language === 'vi' ? 'Tên công ty / Cửa hàng (nếu có)' : 'Company / Store Name (optional)'}
                       </label>
                       <input
                         type="text"
-                        required
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                         className="w-full h-10 px-3 rounded-lg border border-vcc-slate-200 text-xs focus:outline-none focus:border-vcc-orange-500"
@@ -238,9 +387,9 @@ export default function ContactPage() {
                     />
                   </div>
 
-                  <Button type="submit" variant="primary" size="md" className="w-full">
+                  <Button type="submit" variant="primary" size="md" className="w-full" disabled={isSending}>
                     <Send className="w-4 h-4 mr-2" />
-                    <span>{language === 'vi' ? 'Gửi tin nhắn liên hệ' : 'Submit Inquiry'}</span>
+                    <span>{isSending ? 'Đang gửi...' : language === 'vi' ? 'Gửi tin nhắn liên hệ' : 'Submit Inquiry'}</span>
                   </Button>
                 </form>
               )}

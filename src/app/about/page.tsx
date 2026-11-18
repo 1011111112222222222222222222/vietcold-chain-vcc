@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 
 export default function AboutPage() {
-  const { language } = useAppStore();
+  const { language, cmsContent } = useAppStore();
 
   return (
     <div className="bg-white min-h-screen pb-24">
@@ -28,7 +28,7 @@ export default function AboutPage() {
       <div className="relative bg-vcc-slate-900 text-white py-16 lg:py-24 overflow-hidden">
         <div className="absolute inset-0 opacity-25">
           <Image
-            src="/assets/images/hero/hero_about_banner.webp"
+            src={cmsContent?.aboutImage || '/assets/images/hero/hero_about_banner.webp'}
             alt="About Vietcold Chain"
             fill
             priority
@@ -40,12 +40,16 @@ export default function AboutPage() {
             {language === 'vi' ? 'Hồ sơ Năng lực Doanh nghiệp' : 'Corporate Capability Profile'}
           </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-            {language === 'vi' ? 'Về Chúng Tôi – Vietcold Chain (VCC)' : 'About Vietcold Chain (VCC)'}
+            {language === 'vi'
+              ? cmsContent?.aboutTitleVi || 'Về Chúng Tôi – Vietcold Chain (VCC)'
+              : cmsContent?.aboutTitleEn || 'About Vietcold Chain (VCC)'}
           </h1>
           <p className="text-sm sm:text-base text-vcc-slate-300 max-w-2xl leading-relaxed">
             {language === 'vi'
-              ? 'Đơn vị sản xuất nông sản sấy thăng hoa xuất khẩu và cung cấp hạ tầng chuỗi cung ứng lạnh công nghiệp tại Việt Nam.'
-              : 'Producer of export-standard freeze-dried agricultural goods and industrial cold chain infrastructure in Vietnam.'}
+              ? cmsContent?.aboutSubtitleVi ||
+                'Đơn vị sản xuất nông sản sấy thăng hoa xuất khẩu và cung cấp hạ tầng chuỗi cung ứng lạnh công nghiệp tại Việt Nam.'
+              : cmsContent?.aboutSubtitleEn ||
+                'Producer of export-standard freeze-dried agricultural goods and industrial cold chain infrastructure in Vietnam.'}
           </p>
         </div>
       </div>
@@ -65,13 +69,13 @@ export default function AboutPage() {
             </h2>
             <p className="text-sm text-vcc-slate-600 leading-relaxed">
               {language === 'vi'
-                ? 'Vietcold Chain (VCC) ứng dụng công nghệ sấy thăng hoa chân không ở nhiệt độ âm sâu (-40°C) để chế biến các loại nông sản nhiệt đới như sầu riêng Ri6, xoài Cát Chu, thanh long ruột đỏ và chuối Cavendish. Phương pháp sấy thăng hoa giúp bảo tồn nguyên vẹn cấu trúc tế bào, hương vị và các hoạt chất sinh học tự nhiên.'
-                : 'Vietcold Chain (VCC) utilizes low-temperature (-40°C) vacuum freeze-drying to process tropical produce including Ri6 durian, Cat Chu mango, red dragon fruit, and Cavendish bananas, fully preserving natural cellular integrity, nutrients, and aroma.'}
+                ? (cmsContent?.aboutStoryP1Vi || 'Vietcold Chain (VCC) ứng dụng công nghệ sấy thăng hoa chân không ở nhiệt độ âm sâu (-40°C) để chế biến các loại nông sản nhiệt đới như sầu riêng Ri6, xoài Cát Chu, thanh long ruột đỏ và chuối Cavendish. Phương pháp sấy thăng hoa giúp bảo tồn nguyên vẹn cấu trúc tế bào, hương vị và các hoạt chất sinh học tự nhiên.')
+                : (cmsContent?.aboutStoryP1En || 'Vietcold Chain (VCC) utilizes low-temperature (-40°C) vacuum freeze-drying to process tropical produce including Ri6 durian, Cat Chu mango, red dragon fruit, and Cavendish bananas, fully preserving natural cellular integrity, nutrients, and aroma.')}
             </p>
             <p className="text-sm text-vcc-slate-600 leading-relaxed">
               {language === 'vi'
-                ? 'Với hệ thống kho lạnh công nghiệp quy mô 15.000m² tại Cụm Công nghiệp Hải Sơn (Đức Hòa, Long An), chúng tôi duy trì quy trình khép kín: tiếp nhận nguyên liệu, sơ chế phòng sạch Class 100.000, cấp đông sâu, sấy thăng hoa chân không và bảo quản lạnh trước khi bốc dỡ lên container xuất khẩu.'
-                : 'Backed by a 15,000m² industrial cold storage facility at Hai Son Industrial Cluster (Duc Hoa, Long An), we manage an uninterrupted cold chain: raw produce intake, Class 100k cleanroom prep, rapid freezing, vacuum freeze-drying, and cold warehousing prior to reefer export dispatch.'}
+                ? (cmsContent?.aboutStoryP2Vi || 'Với hệ thống kho lạnh công nghiệp quy mô 15.000m² tại Cụm Công nghiệp Hải Sơn Đức Hòa Đông (Xã Mỹ Hạnh, Tỉnh Tây Ninh), chúng tôi duy trì quy trình khép kín: tiếp nhận nguyên liệu, sơ chế phòng sạch Class 100.000, cấp đông sâu, sấy thăng hoa chân không và bảo quản lạnh trước khi bốc dỡ lên container xuất khẩu.')
+                : (cmsContent?.aboutStoryP2En || 'Backed by a 15,000m² industrial cold storage facility at Hai Son Duc Hoa Dong Industrial Cluster (My Hanh Commune, Tay Ninh Province), we manage an uninterrupted cold chain: raw produce intake, Class 100k cleanroom prep, rapid freezing, vacuum freeze-drying, and cold warehousing prior to reefer export dispatch.')}
             </p>
           </div>
 
@@ -118,8 +122,8 @@ export default function AboutPage() {
                 </h3>
                 <p className="text-xs text-vcc-slate-600 leading-relaxed">
                   {language === 'vi'
-                    ? 'Nhà máy và kho lưu trữ tọa lạc tại Cụm Công nghiệp Hải Sơn (Long An), kết nối trực tiếp các tuyến vận tải đến Cảng Cát Lái và cụm Cảng Hiệp Phước.'
-                    : 'Located at Hai Son Industrial Cluster (Long An), providing direct logistics connectivity to Cat Lai and Hiep Phuoc container ports.'}
+                    ? (cmsContent?.aboutLocationVi || 'Nhà máy và kho lưu trữ tọa lạc tại Cụm Công nghiệp Hải Sơn Đức Hòa Đông (Xã Mỹ Hạnh, Tỉnh Tây Ninh), kết nối trực tiếp các tuyến vận tải đến Cảng Cát Lái và cụm Cảng Hiệp Phước.')
+                    : (cmsContent?.aboutLocationEn || 'Located at Hai Son Duc Hoa Dong Industrial Cluster (My Hanh Commune, Tay Ninh Province), providing direct logistics connectivity to Cat Lai and Hiep Phuoc container ports.')}
                 </p>
               </div>
             </div>

@@ -15,7 +15,7 @@ Nhiệm vụ của bạn là đọc kỹ tài liệu **Business Requirements Doc
 ## 2. BỐI CẢNH THƯƠNG HIỆU, PHẠM VI & RÀO CẢN KHÁCH HÀNG
 
 ### 2.1. Phạm vi Thương hiệu (Strict Brand Scope)
-- **Thương hiệu duy nhất:** **Vietcold Chain (VCC)** (Website hiện tại: `vietcoldchain.vn`, Hotline: `0968.508.816`).
+- **Thương hiệu duy nhất:** **Vietcold Chain (VCC)** (Website hiện tại: `vietcoldchain.vn`, Hotline: `0963.543.039`).
 - **Loại bỏ ngoài phạm vi:** Tuyệt đối **KHÔNG** đưa thương hiệu Phan Bach Refrigeration hay mảng bán máy móc rời của bên thứ ba vào giao diện. Toàn bộ nội dung chỉ tập trung 100% vào năng lực nội tại của Vietcold Chain.
 - **Hai trụ cột kinh doanh cốt lõi của VCC:**
   1. **Sản phẩm Nông sản & Thực phẩm Sấy thăng hoa (Freeze-Dried Products) xuất khẩu:** Sầu riêng sấy thăng hoa, Xoài sấy, Thanh long sấy, Chuối sấy, Sữa chua sấy thăng hoa.
@@ -108,7 +108,7 @@ Hãy viết bản đặc tả kỹ thuật và giao diện hoàn chỉnh theo đ
 
 ### PHẦN 3: WIREFRAME & ĐẶC TẢ CHI TIẾT TRANG CHỦ TINH GỌN (HOMEPAGE SPECIFICATION)
 Thiết kế trang chủ theo hướng tinh gọn, tập trung hoàn toàn vào chuyển đổi. Với **mỗi Section từ Header đến Footer**, hãy trình bày rõ: *Mục tiêu UX, Cấu trúc Layout (Grid/Flex/Bento), Nội dung Text mẫu song ngữ (VI/EN) không dùng từ sáo rỗng, Đường dẫn file ảnh chính xác từ mục 3.4, Hiệu ứng tương tác (Micro-interactions) và hành vi khi thu nhỏ về Mobile*:
-- **Header (Sticky Navigation):** Cách bố trí Logo (`logo_vcc_header.webp`), Menu chính, Nút chuyển đổi ngôn ngữ `VI | EN`, Hotline nhanh (`0968.508.816`), và Nút `Giỏ báo giá / Quote Basket (Badge đếm số lượng)`.
+- **Header (Sticky Navigation):** Cách bố trí Logo (`logo_vcc_header.webp`), Menu chính, Nút chuyển đổi ngôn ngữ `VI | EN`, Hotline nhanh (`0963.543.039`), và Nút `Giỏ báo giá / Quote Basket (Badge đếm số lượng)`.
 - **Section 1 - Hero Section (Quy tắc 5 giây):** Bố cục Split hoặc Overlay tinh tế giúp khách hiểu ngay VCC cung cấp Nông sản sấy thăng hoa xuất khẩu & Dịch vụ chuỗi kho lạnh. Có 2 CTA rõ ràng (1 chính màu cam, 1 phụ viền mảnh).
 - **Section 2 - Chỉ số Năng lực Định lượng (Key Metrics Bar):** Thanh ngang hiển thị 4 con số thực tế (Sức chứa kho lạnh, Công suất sấy/tháng, Độ ẩm tiêu chuẩn, Thời gian phản hồi báo giá).
 - **Section 3 - Danh mục Nông sản Sấy thăng hoa (Core Freeze-Dried Catalog):** Thiết kế Bento Grid hoặc Card Grid 4-5 sản phẩm chủ lực (Sầu riêng, Xoài, Thanh long, Sữa chua, Chuối). Trên mỗi Card hiển thị rõ: Ảnh sản phẩm, Độ ẩm, Quy cách đóng gói (Bulk/OEM/Retail), và nút `Thêm vào danh sách báo giá (+ RFQ)`.
@@ -185,7 +185,7 @@ Website hoạt động theo mô hình B2B/B2C Inquiry & Request for Quote (RFQ),
 - **Quản trị viên / Nhân sự vận hành VCC (Admin & Sales):** Quản trị danh mục sản phẩm, tiếp nhận thông báo đơn hàng mới, liên hệ khách hàng để chốt giá/lịch giao và cập nhật trạng thái đơn hàng trên Admin Portal.
 
 ### 5.5. Functional Requirements
-- **FR-01 (Multilingual & Navigation):** Chuyển đổi ngôn ngữ VI/EN xuyên suốt; Header hiển thị rõ Logo VCC, menu phân cấp, hotline `0968.508.816` và giỏ báo giá.
+- **FR-01 (Multilingual & Navigation):** Chuyển đổi ngôn ngữ VI/EN xuyên suốt; Header hiển thị rõ Logo VCC, menu phân cấp, hotline `0963.543.039` và giỏ báo giá.
 - **FR-02 (Product Catalog):** Phân loại danh mục Nông sản sấy và Dịch vụ chuỗi lạnh; trang chi tiết hiển thị gallery ảnh, bảng thông số kỹ thuật B2B, chọn quy cách và nút "Thêm vào danh sách báo giá".
 - **FR-03 (RFQ Basket & Inquiry Flow):** Quản lý danh sách mặt hàng cần báo giá; điền form thông tin đối tác (Họ tên, Công ty, Quốc gia, Email, WhatsApp/WeChat, Địa chỉ/Cảng nhận, Ghi chú); tạo mã đơn ở trạng thái `Chờ Sales liên hệ` và gửi email thông báo tự động.
 - **FR-04 (User Accounts):** Đăng ký/đăng nhập, lưu hồ sơ đối tác B2B, xem lịch sử và tiến độ các đơn RFQ đã gửi.

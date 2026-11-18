@@ -16,8 +16,11 @@ import {
 } from 'lucide-react';
 
 export function Footer() {
-  const { language } = useAppStore();
+  const { language, cmsContent, products } = useAppStore();
   const t = DICTIONARY[language].footer;
+  const mapQuery =
+    cmsContent?.googleMapQuery ||
+    'Lô K1-K2-K3 Đường số 10 Cụm Công nghiệp Hải Sơn Đức Hòa Đông, Xã Mỹ Hạnh, Tỉnh Tây Ninh';
 
   return (
     <footer className="bg-vcc-slate-900 text-vcc-slate-300 border-t border-vcc-slate-800">
@@ -28,7 +31,7 @@ export function Footer() {
           
           {/* Box 1: Teal Email Box */}
           <a
-            href="mailto:hello@vietcoldchain.vn"
+            href={`mailto:${cmsContent?.emailContact || 'hello@vietcoldchain.vn'}`}
             className="group bg-[#3d606b] hover:bg-[#34535d] text-white py-3.5 px-4 flex items-center justify-center gap-2.5 transition-colors border-b md:border-b-0 md:border-r border-white/10"
           >
             <svg className="w-4 h-4 shrink-0 text-white group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -36,13 +39,13 @@ export function Footer() {
               <path d="M22 2 11 13"/>
             </svg>
             <span className="font-medium group-hover:underline underline-offset-2 truncate">
-              hello@vietcoldchain.vn
+              {cmsContent?.emailContact || 'hello@vietcoldchain.vn'}
             </span>
           </a>
 
           {/* Box 2: Orange Hotline Box */}
           <a
-            href="tel:0968508816"
+            href={`tel:${cmsContent?.hotlineCall || '0963543039'}`}
             className="group bg-[#e28225] hover:bg-[#cf741e] text-white py-3.5 px-4 flex items-center justify-center gap-2.5 transition-colors border-b md:border-b-0 md:border-r border-white/10"
           >
             <svg className="w-4 h-4 shrink-0 text-white group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -52,13 +55,13 @@ export function Footer() {
               <path d="M18 2a7 7 0 0 1 7 7" />
             </svg>
             <span className="font-bold tracking-wide group-hover:underline underline-offset-2">
-              0968.508.816
+              {cmsContent?.hotline || '0963.543.039'}
             </span>
           </a>
 
           {/* Box 3: Dark Slate Address Box */}
           <a
-            href="https://maps.google.com/?q=Lô+K1-K2-K3+Đường+số+10+Cụm+Công+nghiệp+Hải+Sơn,+Đức+Hòa,+Long+An"
+            href={`https://maps.google.com/?q=${encodeURIComponent(cmsContent?.googleMapQuery || 'Lô K1-K2-K3 Đường số 10 Cụm Công nghiệp Hải Sơn Đức Hòa Đông, Xã Mỹ Hạnh, Tỉnh Tây Ninh')}`}
             target="_blank"
             rel="noopener noreferrer"
             className="group bg-slate-800 hover:bg-slate-700 text-slate-200 py-3.5 px-4 flex items-center justify-center gap-2.5 transition-colors"
@@ -68,7 +71,9 @@ export function Footer() {
               <circle cx="12" cy="10" r="3" />
             </svg>
             <span className="font-medium group-hover:underline underline-offset-2 truncate">
-              Cụm CN Hải Sơn, Đức Hòa, Long An
+              {language === 'vi' 
+                ? (cmsContent?.addressShortVi || 'Cụm CN Hải Sơn Đức Hòa Đông, Xã Mỹ Hạnh, Tây Ninh') 
+                : (cmsContent?.addressShortEn || 'Hai Son Duc Hoa Dong Cluster, Tay Ninh')}
             </span>
           </a>
 
@@ -77,8 +82,8 @@ export function Footer() {
         {/* 2. COMPACT EMBEDDED GOOGLE MAP */}
         <div className="relative w-full h-48 sm:h-56 bg-slate-950 overflow-hidden">
           <iframe
-            title="Bản đồ vị trí Nhà máy Vietcold Chain - Cụm CN Hải Sơn"
-            src="https://maps.google.com/maps?q=C%E1%BB%A5m%20C%C3%B4ng%20nghi%E1%BB%87p%20H%E1%BA%A3i%20S%C6%A1n%2C%20%C4%90%E1%BB%A9c%20H%C3%B2a%2C%20Long%20An&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            title="Bản đồ vị trí Nhà máy Vietcold Chain"
+            src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
             className="w-full h-full border-0 filter invert-[90%] hue-rotate-180 contrast-125 opacity-75"
             loading="lazy"
             allowFullScreen
@@ -86,7 +91,7 @@ export function Footer() {
           {/* Quick Map Action Floating Badge */}
           <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
             <a
-              href="https://maps.google.com/?q=Lô+K1-K2-K3+Đường+số+10+Cụm+Công+nghiệp+Hải+Sơn,+Đức+Hòa,+Long+An"
+              href={`https://maps.google.com/?q=${encodeURIComponent(mapQuery)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-white text-xs font-semibold shadow-md backdrop-blur-md border border-white/10 active:scale-95 transition-all"
@@ -115,7 +120,9 @@ export function Footer() {
               />
             </Link>
             <p className="text-xs text-vcc-slate-400 leading-relaxed">
-              {t.aboutVcc}
+              {language === 'vi'
+                ? cmsContent?.footerAboutVi || t.aboutVcc
+                : cmsContent?.footerAboutEn || t.aboutVcc}
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-2">
               <span className="inline-flex items-center gap-1 px-2 py-1 rounded bg-vcc-slate-800 text-[11px] font-semibold text-vcc-slate-300 border border-vcc-slate-700">
@@ -131,48 +138,59 @@ export function Footer() {
                 <ShieldCheck className="w-3 h-3 text-vcc-orange-500" /> HALAL
               </span>
             </div>
+            <div className="flex items-center gap-2.5 pt-2">
+              <a
+                href={cmsContent?.facebookUrl || 'https://www.facebook.com/vietcoldchain.vn'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1877F2]/20 hover:bg-[#1877F2] text-white text-xs font-semibold border border-[#1877F2]/40 transition-colors"
+              >
+                <span>Facebook</span>
+                <ExternalLink className="w-3 h-3 opacity-80" />
+              </a>
+              <a
+                href={cmsContent?.tiktokUrl || 'https://www.tiktok.com/@vietcoldchain'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition-colors"
+              >
+                <span>TikTok</span>
+                <ExternalLink className="w-3 h-3 opacity-80" />
+              </a>
+            </div>
           </div>
 
-          {/* Col 2: Core Export Products */}
+          {/* Col 2: Core Export Products (Dynamic from SuperAdmin Product Catalog) */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold text-white uppercase tracking-wider">
               {t.productsGroup}
             </h4>
             <ul className="space-y-2 text-xs">
+              {(products || [])
+                .filter((p) => p.category !== 'cold_chain')
+                .slice(0, 5)
+                .map((prod) => (
+                  <li key={prod.id}>
+                    <Link
+                      href={`/products/${prod.slug || prod.id}`}
+                      className="hover:text-vcc-orange-400 transition-colors flex items-center gap-1.5"
+                    >
+                      <ArrowRight className="w-3 h-3 text-vcc-slate-600 shrink-0" />
+                      <span className="truncate">{prod.title[language] || prod.title.vi}</span>
+                    </Link>
+                  </li>
+                ))}
               <li>
-                <Link href="/products/durian-fd" className="hover:text-vcc-orange-400 transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-vcc-slate-600" />
-                  <span>{language === 'vi' ? 'Sầu riêng sấy thăng hoa' : 'Freeze-Dried Durian'}</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/products/mango-fd" className="hover:text-vcc-orange-400 transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-vcc-slate-600" />
-                  <span>{language === 'vi' ? 'Xoài sấy thăng hoa lát giòn' : 'Freeze-Dried Mango Slices'}</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/products/dragonfruit-fd" className="hover:text-vcc-orange-400 transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-vcc-slate-600" />
-                  <span>{language === 'vi' ? 'Thanh long đỏ sấy thăng hoa' : 'Freeze-Dried Red Dragon Fruit'}</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/products/yogurt-cube-fd" className="hover:text-vcc-orange-400 transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-vcc-slate-600" />
-                  <span>{language === 'vi' ? 'Sữa chua sấy thăng hoa Probiotics' : 'Probiotic Yogurt Cubes'}</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/products/banana-fd" className="hover:text-vcc-orange-400 transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-vcc-slate-600" />
-                  <span>{language === 'vi' ? 'Chuối sấy thăng hoa lát giòn' : 'Crisp Banana Slices'}</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/infrastructure" className="hover:text-vcc-orange-400 transition-colors flex items-center gap-1.5 text-vcc-orange-400/90 font-medium pt-1">
-                  <ArrowRight className="w-3 h-3 text-vcc-orange-500" />
-                  <span>{language === 'vi' ? 'Kho lạnh 15.000m² (-25°C đến +15°C)' : '15,000m² Cold Storage'}</span>
+                <Link
+                  href="/infrastructure"
+                  className="hover:text-vcc-orange-400 transition-colors flex items-center gap-1.5 text-vcc-orange-400/90 font-medium pt-1"
+                >
+                  <ArrowRight className="w-3 h-3 text-vcc-orange-500 shrink-0" />
+                  <span>
+                    {language === 'vi'
+                      ? 'Kho lạnh 15.000m² (-25°C đến +15°C)'
+                      : '15,000m² Cold Storage'}
+                  </span>
                 </Link>
               </li>
             </ul>
@@ -200,11 +218,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/account" className="hover:text-vcc-orange-400 transition-colors">
-                  {language === 'vi' ? 'Lịch sử đơn hàng & Báo giá' : 'Orders & Quotation History'}
-                </Link>
-              </li>
-              <li>
                 <Link href="/contact" className="hover:text-vcc-orange-400 transition-colors">
                   {language === 'vi' ? 'Liên hệ & Đặt lịch khảo sát' : 'Contact & Factory Tour'}
                 </Link>
@@ -220,23 +233,31 @@ export function Footer() {
             <div className="space-y-2.5 text-xs text-vcc-slate-300">
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-vcc-orange-500 shrink-0 mt-0.5" />
-                <span>{t.companyAddress}</span>
+                <span>
+                  {language === 'vi' 
+                    ? (cmsContent?.companyAddressVi || t.companyAddress) 
+                    : (cmsContent?.companyAddressEn || t.companyAddress)}
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-vcc-orange-500 shrink-0" />
-                <a href="tel:0968508816" className="hover:text-white font-medium">
-                  {t.hotline}
+                <a href={`tel:${cmsContent?.hotlineCall || '0963543039'}`} className="hover:text-white font-medium">
+                  {cmsContent?.hotline ? `Hotline / WhatsApp: (+84) ${cmsContent.hotline}` : t.hotline}
                 </a>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-vcc-orange-500 shrink-0" />
-                <a href="mailto:hello@vietcoldchain.vn" className="hover:text-white">
-                  {t.email}
+                <a href={`mailto:${cmsContent?.emailContact || 'hello@vietcoldchain.vn'}`} className="hover:text-white">
+                  Email: {cmsContent?.emailContact || 'hello@vietcoldchain.vn'}
                 </a>
               </div>
               <div className="flex items-center gap-2 text-vcc-slate-400 text-[11px] pt-1">
                 <Clock className="w-3.5 h-3.5 text-vcc-slate-500 shrink-0" />
-                <span>{t.workingHours}</span>
+                <span>
+                  {language === 'vi' 
+                    ? (cmsContent?.workingHoursVi || t.workingHours) 
+                    : (cmsContent?.workingHoursEn || t.workingHours)}
+                </span>
               </div>
             </div>
           </div>
@@ -245,7 +266,7 @@ export function Footer() {
 
         {/* Bottom copyright */}
         <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-vcc-slate-500">
-          <p>{t.copyright}</p>
+          <p>{language === 'vi' ? (cmsContent?.copyrightVi || t.copyright) : (cmsContent?.copyrightEn || t.copyright)}</p>
           <div className="flex items-center gap-6 text-[11px]">
             <Link href="/about" className="hover:text-vcc-slate-400">
               {t.privacy}

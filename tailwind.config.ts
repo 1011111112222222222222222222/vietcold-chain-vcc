@@ -40,9 +40,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        display: ['var(--font-playfair)', 'Georgia', 'serif'],
-        montserrat: ['var(--font-montserrat)', 'sans-serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['Playfair Display', 'Georgia', 'serif'],
+        montserrat: ['Montserrat', 'sans-serif'],
       },
       maxWidth: {
         '8xl': '88rem',

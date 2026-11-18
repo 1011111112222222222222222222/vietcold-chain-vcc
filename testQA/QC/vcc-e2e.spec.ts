@@ -14,7 +14,7 @@ test.describe('VIETCOLD CHAIN (VCC) - E2E AUTOMATION SUITE', () => {
     await expect(logo).toBeVisible();
 
     // Kiểm tra liên kết Hotline
-    const hotline = page.locator('header a[href="tel:0968508816"]').first();
+    const hotline = page.locator('header a[href="tel:0963543039"]').first();
     await expect(hotline).toBeVisible();
 
     // Kiểm tra các chỉ số KPI
@@ -80,7 +80,7 @@ test.describe('VIETCOLD CHAIN (VCC) - E2E AUTOMATION SUITE', () => {
     await page.locator('input[type="text"]:visible').first().fill('Nguyễn Văn QA');
     await page.locator('input[type="text"]:visible').nth(1).fill('Công ty TNHH Phân Phối Toàn Cầu');
     await page.locator('input[type="email"]:visible').fill('qa.buyer@globalfood.com');
-    await page.locator('input[type="tel"]:visible').fill('0968508816');
+    await page.locator('input[type="tel"]:visible').fill('0963543039');
     await page.locator('textarea:visible').first().fill('Báo giá CIF cảng Singapore 500kg đóng thùng carton.');
 
     // Bấm gửi yêu cầu
@@ -101,8 +101,8 @@ test.describe('VIETCOLD CHAIN (VCC) - E2E AUTOMATION SUITE', () => {
     await page.goto(`${BASE_URL}/admin`);
 
     // Đăng nhập
-    await page.fill('input[type="email"]', 'admin@vietcoldchain.vn');
-    await page.fill('input[type="password"]', 'admin123');
+    await page.fill('input[type="email"]', process.env.E2E_ADMIN_EMAIL || '');
+    await page.fill('input[type="password"]', process.env.E2E_ADMIN_PASSWORD || '');
     await page.click('button[type="submit"]:has-text("Đăng nhập")');
 
     // Kiểm tra vào được giao diện Admin

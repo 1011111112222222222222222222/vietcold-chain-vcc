@@ -33,7 +33,7 @@ test.describe('VIETCOLD CHAIN (VCC) - E2E AUTOMATION SUITE', () => {
     await expect(logo).toBeVisible();
 
     // Kiểm tra hotline
-    const hotline = page.locator('header a[href="tel:0968508816"]');
+    const hotline = page.locator('header a[href="tel:0963543039"]');
     await expect(hotline).toBeVisible();
 
     // Kiểm tra 4 chỉ số Metrics
@@ -114,8 +114,8 @@ test.describe('VIETCOLD CHAIN (VCC) - E2E AUTOMATION SUITE', () => {
     await page.goto(`${BASE_URL}/admin`);
 
     // Đăng nhập Admin
-    await page.fill('input[type="email"]', 'admin@vietcoldchain.vn');
-    await page.fill('input[type="password"]', 'admin123');
+    await page.fill('input[type="email"]', process.env.E2E_ADMIN_EMAIL || '');
+    await page.fill('input[type="password"]', process.env.E2E_ADMIN_PASSWORD || '');
     await page.click('button[type="submit"]:has-text("Đăng nhập")');
 
     // Kiểm tra vào được Dashboard Quản trị

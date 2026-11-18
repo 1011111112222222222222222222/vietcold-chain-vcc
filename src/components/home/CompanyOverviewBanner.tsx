@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 
 export function CompanyOverviewBanner() {
-  const { language } = useAppStore();
+  const { language, cmsContent } = useAppStore();
 
   return (
     <section className="relative w-full min-h-[620px] sm:min-h-[660px] lg:min-h-[720px] flex items-center overflow-hidden bg-slate-50">
@@ -19,7 +19,7 @@ export function CompanyOverviewBanner() {
       {/* 1. ẢNH NỀN TOÀN CẢNH TRÌNH CHIẾU SẮC NÉT */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/assets/images/hero/company_panoramic.webp"
+          src={cmsContent?.bannerImage || '/assets/images/hero/company_panoramic.webp'}
           alt="Toàn cảnh nhà máy Vietcold Chain"
           fill
           priority
@@ -44,42 +44,44 @@ export function CompanyOverviewBanner() {
           <div className="inline-flex items-center gap-2 text-orange-600 font-bold text-xs sm:text-sm tracking-wide bg-orange-50/95 backdrop-blur-md px-4 py-2 rounded-full border border-orange-200/90 shadow-xs w-fit">
             <Snowflake className="w-4 h-4 text-orange-600 shrink-0" />
             <span className="uppercase tracking-wider">
-              {language === 'vi' ? 'Nông Sản Sấy Thăng Hoa & Chuỗi Kho Lạnh' : 'Freeze-Dried Produce & Cold Chain'}
+              {language === 'vi' 
+                ? (cmsContent?.bannerTagVi || 'Nhà máy sản xuất nông sản cấp đông và sản phẩm sấy') 
+                : (cmsContent?.bannerTagEn || 'Frozen Produce & Dried Products Processing Plant')}
             </span>
           </div>
 
-          {/* Tiêu đề chính: Dùng flex-col + gap rõ ràng để KHÔNG BAO GIỜ bị dính dấu tiếng Việt (~ của Chuỗi) */}
+          {/* Tiêu đề chính */}
           <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-black tracking-tight text-slate-950">
             {language === 'vi' ? (
               <div className="flex flex-col gap-3 sm:gap-4">
-                <span className="block sm:whitespace-nowrap">Nông Sản Sấy Thăng Hoa &amp;</span>
+                <span className="block sm:whitespace-nowrap">
+                  {cmsContent?.bannerTitleLine1Vi || 'Nông Sản Sấy Thăng Hoa &'}
+                </span>
                 <span className="block sm:whitespace-nowrap">
                   <span className="bg-gradient-to-r from-orange-600 via-amber-600 to-orange-500 bg-clip-text text-transparent">
-                    Chuỗi Kho Lạnh
+                    {cmsContent?.bannerTitleHighlightVi || 'Chuỗi Kho Lạnh'}
                   </span>{' '}
-                  Khép Kín
+                  {cmsContent?.bannerTitleLine2Vi || 'Khép Kín'}
                 </span>
               </div>
             ) : (
               <div className="flex flex-col gap-3 sm:gap-4">
-                <span className="block sm:whitespace-nowrap">Premium Quality</span>
+                <span className="block sm:whitespace-nowrap">
+                  {cmsContent?.bannerTitleLine1En || 'Premium Quality'}
+                </span>
                 <span className="block sm:whitespace-nowrap bg-gradient-to-r from-orange-600 via-amber-600 to-orange-500 bg-clip-text text-transparent">
-                  Freeze-Dried Produce
+                  {cmsContent?.bannerTitleHighlightEn || 'Freeze-Dried Produce'}
                 </span>
               </div>
             )}
           </h1>
 
-          {/* Đoạn mô tả súc tích, độ tương phản cao, dễ đọc */}
+          {/* Đoạn mô tả */}
           <p className="text-sm sm:text-base lg:text-[16px] text-slate-700 font-normal leading-relaxed max-w-xl">
             {language === 'vi' ? (
-              <>
-                Tổ hợp chế biến nông sản bằng công nghệ sấy thăng hoa chân không ở nhiệt độ âm sâu (-40°C), kết hợp hệ thống kho lạnh công nghiệp 15.000m² tại Long An và TP.HCM. Cơ sở sản xuất và sản phẩm đạt tiêu chuẩn chứng nhận <strong className="text-slate-950 font-bold">FDA, ISO 22000, HACCP và HALAL</strong>.
-              </>
+              cmsContent?.bannerDescVi || 'Tổ hợp chế biến nông sản bằng công nghệ sấy thăng hoa chân không ở nhiệt độ âm sâu (-40°C), kết hợp hệ thống kho lạnh công nghiệp 15.000m² tại Tây Ninh và TP.HCM. Cơ sở sản xuất và sản phẩm đạt tiêu chuẩn chứng nhận FDA, ISO 22000, HACCP và HALAL.'
             ) : (
-              <>
-                Industrial processing hub operating -40°C cryogenic vacuum freeze-drying lines alongside a 15,000m² cold storage facility. Fully certified under <strong className="text-slate-950 font-bold">FDA, ISO 22000, HACCP, and HALAL</strong>.
-              </>
+              cmsContent?.bannerDescEn || 'Industrial processing hub operating -40°C cryogenic vacuum freeze-drying lines alongside a 15,000m² cold storage facility. Fully certified under FDA, ISO 22000, HACCP, and HALAL.'
             )}
           </p>
 
@@ -89,7 +91,7 @@ export function CompanyOverviewBanner() {
               href="/products"
               className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150"
             >
-              <span>{language === 'vi' ? 'Khám Phá Sản Phẩm' : 'Explore Products'}</span>
+              <span>{language === 'vi' ? (cmsContent?.bannerCta1Vi || 'Khám Phá Sản Phẩm') : (cmsContent?.bannerCta1En || 'Explore Products')}</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </Link>
 
@@ -98,32 +100,8 @@ export function CompanyOverviewBanner() {
               className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-white/95 hover:bg-white text-slate-800 hover:text-slate-950 font-semibold text-sm border border-slate-200/90 shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 backdrop-blur-sm"
             >
               <Building2 className="w-4 h-4 text-orange-600 shrink-0" />
-              <span>{language === 'vi' ? 'Hạ Tầng 15.000m²' : '15,000m² Facility'}</span>
+              <span>{language === 'vi' ? (cmsContent?.bannerCta2Vi || 'Hạ Tầng 15.000m²') : (cmsContent?.bannerCta2En || '15,000m² Facility')}</span>
             </Link>
-          </div>
-
-          {/* Thẻ thông số kỹ thuật then chốt (Key Spec Cards) đẳng cấp & có điểm nhấn */}
-          <div className="pt-3 border-t border-slate-200/70 grid grid-cols-3 gap-2.5 sm:gap-4 max-w-lg">
-            <div className="p-3 sm:p-3.5 rounded-xl bg-white/90 backdrop-blur-sm border border-slate-200/80 shadow-xs hover:border-orange-300 transition-colors">
-              <div className="text-base sm:text-xl font-black text-orange-600 tracking-tight">-40°C</div>
-              <div className="text-[11px] sm:text-xs font-medium text-slate-600 mt-0.5">
-                {language === 'vi' ? 'Sấy thăng hoa âm sâu' : 'Cryogenic drying'}
-              </div>
-            </div>
-
-            <div className="p-3 sm:p-3.5 rounded-xl bg-white/90 backdrop-blur-sm border border-slate-200/80 shadow-xs hover:border-orange-300 transition-colors">
-              <div className="text-base sm:text-xl font-black text-slate-900 tracking-tight">15.000m²</div>
-              <div className="text-[11px] sm:text-xs font-medium text-slate-600 mt-0.5">
-                {language === 'vi' ? 'Hệ thống kho lạnh' : 'Cold storage hub'}
-              </div>
-            </div>
-
-            <div className="p-3 sm:p-3.5 rounded-xl bg-white/90 backdrop-blur-sm border border-slate-200/80 shadow-xs hover:border-orange-300 transition-colors">
-              <div className="text-base sm:text-xl font-black text-emerald-600 tracking-tight">&lt; 5%</div>
-              <div className="text-[11px] sm:text-xs font-medium text-slate-600 mt-0.5">
-                {language === 'vi' ? 'Độ ẩm chuẩn giòn' : 'Moisture control'}
-              </div>
-            </div>
           </div>
 
         </div>

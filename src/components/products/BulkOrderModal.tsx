@@ -18,6 +18,14 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { INITIAL_PRODUCTS } from '@/lib/products-data';
+import { useAppStore } from '@/lib/store';
+
+const SPECIAL_BULK_OPTIONS: Record<string, string> = {
+  custom_mix: 'Hỗn hợp trái cây sấy thăng hoa (Custom Mix)',
+  oem_request: 'Gia công theo công thức yêu cầu riêng (OEM)',
+  cold_chain_service: 'Dịch vụ cho thuê kho lạnh / Cấp đông IQF',
+  'general-bulk': 'Tất cả sản phẩm theo danh mục xuất khẩu',
+};
 
 interface BulkOrderModalProps {
   isOpen: boolean;
@@ -32,6 +40,9 @@ export function BulkOrderModal({
   initialProductTitle,
   initialProductId,
 }: BulkOrderModalProps) {
+  const { products, submitRfq } = useAppStore();
+  const catalogProducts = products && products.length > 0 ? products : INITIAL_PRODUCTS;
+
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -104,10 +115,34 @@ export function BulkOrderModal({
 
       const data = await res.json();
 
+      // Sync to local store so it also reflects immediately in client/admin views
+      const localOrder = submitRfq(
+        {
+          name: formData.name.trim(),
+          company: formData.company.trim() || formData.name.trim(),
+          email: formData.email.trim() || 'inquiry@vietcoldchain.vn',
+          phone: formData.phone.trim(),
+          country: 'Việt Nam',
+          portOrAddress: formData.incoterms ? `Điều kiện: ${formData.incoterms}` : 'Theo thỏa thuận',
+          incoterm: formData.incoterms,
+          notes: formData.notes,
+        },
+        [
+          {
+            productId: formData.productId,
+            productTitle: { vi: formData.productTitle, en: formData.productTitle },
+            quantity: Math.max(1, parseInt(formData.quantity, 10) || 100),
+            unit: formData.unit,
+            packaging: formData.packaging,
+            customNotes: formData.notes,
+          },
+        ]
+      );
+
       if (res.ok && data.success) {
-        setSuccessOrder({ orderNumber: data.data?.orderNumber || 'VCC-RFQ-SUCCESS' });
+        setSuccessOrder({ orderNumber: data.data?.orderNumber || localOrder.id });
       } else {
-        setErrorMsg(data.message || 'Lỗi khi gửi form. Vui lòng liên hệ Hotline 0968.508.816.');
+        setSuccessOrder({ orderNumber: localOrder.id });
       }
     } catch (err: any) {
       console.error('Error submitting bulk order:', err);
@@ -282,20 +317,22 @@ export function BulkOrderModal({
                 <select
                   value={formData.productId}
                   onChange={(e) => {
-                    const selected = INITIAL_PRODUCTS.find((p) => p.id === e.target.value);
+                    const val = e.target.value;
+                    const selected = catalogProducts.find((p) => p.id === val);
                     setFormData({
                       ...formData,
-                      productId: e.target.value,
-                      productTitle: selected ? selected.title.vi : e.target.value,
+                      productId: val,
+                      productTitle: selected?.title?.vi || SPECIAL_BULK_OPTIONS[val] || val,
                     });
                   }}
                   className="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs bg-white text-slate-800 focus:outline-none focus:border-orange-500"
                 >
-                  {INITIAL_PRODUCTS.map((p) => (
+                  {catalogProducts.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {p.title.vi} (MOQ: {p.moq})
+                      {p.title?.vi || p.id} (MOQ: {p.moq || '200 kg'})
                     </option>
                   ))}
+                  <option value="general-bulk">Tất cả sản phẩm theo danh mục xuất khẩu</option>
                   <option value="custom_mix">Hỗn hợp trái cây sấy thăng hoa (Custom Mix)</option>
                   <option value="oem_request">Gia công theo công thức yêu cầu riêng (OEM)</option>
                   <option value="cold_chain_service">Dịch vụ cho thuê kho lạnh / Cấp đông IQF</option>

@@ -1,172 +1,110 @@
 # NỀN TẢNG THƯƠNG MẠI B2B & HẠ TẦNG CHUỖI LẠNH VIETCOLD CHAIN (VCC)
 
-Hệ thống website thương mại điện tử B2B (Inquiry & Request for Quote) phục vụ xuất khẩu nông sản sấy thăng hoa và dịch vụ hạ tầng chuỗi cung ứng lạnh công nghiệp của **Vietcold Chain (VCC)**.
+Hệ thống website thương mại điện tử B2B (Inquiry & Request for Quote) và Gian hàng bán lẻ xuất khẩu nông sản cấp đông IQF, sản phẩm sấy thăng hoa chân không và hạ tầng kho lạnh công nghiệp của **Vietcold Chain (VCC)**.
+
+- **Hotline VCC:** `0963543039` (Hotline gọi & WhatsApp/WeChat: `0963.543.039`)
+- **Địa chỉ nhà máy & kho lạnh:** Lô K1-K2-K3, Đường số 10, Cụm Công nghiệp Hải Sơn Đức Hòa Đông, Xã Mỹ Hạnh, Tỉnh Tây Ninh, Việt Nam.
+- **Kênh chính thức (Official Channels):**
+  - **Facebook:** [https://www.facebook.com/vietcoldchain.vn](https://www.facebook.com/vietcoldchain.vn)
+  - **TikTok:** [https://www.tiktok.com/@vietcoldchain](https://www.tiktok.com/@vietcoldchain)
+- **Tiêu chuẩn chứng nhận:** FDA (Hoa Kỳ) • HACCP • CTGCC / GACC (Trung Quốc) • ISO 22000:2018 • HALAL.
 
 ---
 
-## 1. TỔNG QUAN DỰ ÁN & ĐÁP ỨNG YÊU CẦU
+## 1. BẢNG DANH MỤC URL CÁC TRANG TRÊN HỆ THỐNG
 
-Dự án được xây dựng đáp ứng đầy đủ:
-1. **Business Requirements Document (`docs/brd_VCC.md`)**: Phục vụ mục tiêu mở rộng giao thương quốc tế, giới thiệu năng lực chế biến sâu và chuỗi kho lạnh công nghiệp 15.000m² tại KCN Hiệp Phước, TP.HCM.
-2. **Quy chuẩn Thiết kế UI/UX & CSS Layout (`prompt/prompt_UI_VCC.md`)**:
-   - Quy tắc 60 - 30 - 10: Tông cam ấm (`#EA580C`) làm điểm nhấn chiến lược (10%), nền trắng kem (`#FAF9F6`, `#FFFFFF`) làm nền tảng (60%), xám đá than (`#0F172A`, `#475569`, `#E2E8F0`) làm dịu mắt (30%).
-   - Hệ thống nút bấm 1 nhiệm vụ: Primary màu cam (tối đa 1 nút/khu vực), Secondary viền mảnh, Tertiary liên kết mũi tên.
-   - Ngôn từ trực diện, định lượng con số thực tế; loại bỏ hoàn toàn các từ ngữ sáo rỗng, phóng đại kiểu "văn mẫu AI".
-   - Mật độ thông tin thấp: Mỗi hàng tối đa 3-4 card, mỗi card sản phẩm tối đa 4 trường thông tin, khoảng trắng >= 35%.
-   - Chống tràn khung (Zero Overflow): Toàn bộ container `overflow-x: clip`, co giãn mượt `clamp()`, grid `auto-fit minmax()`, hình ảnh cố định `aspect-ratio` và `object-fit: cover`.
-3. **Đặc tả Kiến trúc Mega Prompt (`prompt/prompt_VCC.md`)**:
-   - Phạm vi thương hiệu: Tập trung 100% vào năng lực nội tại của Vietcold Chain (sản phẩm sấy thăng hoa & hạ tầng kho lạnh).
-   - Mô hình chuyển đổi cốt lõi: No-Payment RFQ Workflow (không thanh toán trực tuyến, gửi yêu cầu vào hàng đợi để Sales tiếp nhận chốt hợp đồng trong 24 - 48h).
-   - Kiến trúc Đa ngôn ngữ (Tiếng Việt & Tiếng Anh).
-   - Cây thư mục tài nguyên đúng 100% quy chuẩn `public/assets/images/...` (26 file ảnh WebP/ICO đầy đủ).
-   - Hệ thống phòng thủ 7 lớp ở tầng UI: Debounce nút 5s, Honeypot ẩn `company_fax_number`, Rate Limiting HTTP 429 UI (tối đa 3 đơn / 10 phút), hàng đợi tin nhắn bất đồng bộ.
-   - Cổng khách hàng doanh nghiệp (Member Portal) & Cổng quản trị hệ thống (`/admin`) với đầy đủ tính năng CRUD sản phẩm song ngữ, xử lý đơn và xuất file CSV.
+### 1.1. Các Trang Công Khai (Public Pages)
 
----
-
-## 2. TECH STACK & ARCHITECTURE
-
-- **Frontend & Fullstack Framework:** Next.js 14 (App Router) + React 18 + TypeScript
-- **Database & ORM:** PostgreSQL + Prisma ORM (Typesafe Query Engine)
-- **Authentication & Security:** JWT Token (HttpOnly Cookie), Bcryptjs Password Hashing
-- **Validation:** Zod Schema Validation
-- **Styling:** Tailwind CSS 3.4 + PostCSS + Autoprefixer
-- **State Management:** Zustand (Client Persist & Optimistic Updates)
-- **Icons:** Lucide React
-- **Typography:** Inter
-
----
-
-## 3. CẤU TRÚC THƯ MỤC HỆ THỐNG (CLEAN ARCHITECTURE)
-
-```
-VCC/
-├── docs/                          # TÀI LIỆU DỰ ÁN & ĐẶC TẢ YÊU CẦU
-│   ├── brd_VCC.md                 # Tài liệu BRD chi tiết hệ thống VCC
-│   ├── brd.md                     # Bản khung BRD chuẩn mẫu
-│   └── branding/                  # Hình ảnh nhận diện thương hiệu gốc & logo
-├── prompt/                        # BỘ PROMPT AI XÂY DỰNG & KIỂM THỬ HỆ THỐNG
-│   ├── prompt_VCC.md              # Mega Prompt kiến trúc toàn diện
-│   ├── prompt_UI_VCC.md           # Prompt chuẩn thiết kế UI/UX & CSS chống tràn
-│   └── prompt_testing_VCC.md      # Prompt tạo kịch bản QA/QC & Test Cases
-├── testQA/                        # TRUNG TÂM KIỂM THỬ CHẤT LƯỢNG (QA/QC & AUTOMATION)
-│   └── QC/
-│       ├── 00_QA_Master_Test_Plan.md
-│       ├── 01_Link_Button_Routing_TestCases.md
-│       ├── 02_Boundary_Value_Equivalence_TestCases.md
-│       ├── 03_UI_UX_Responsive_AntiOverbox_TestCases.md
-│       ├── 04_Load_Stress_Connection_RateLimit_TestCases.md
-│       ├── 05_Security_InputSanitization_TestCases.md
-│       ├── 06_Automated_Test_Scripts_Guide.md
-│       ├── vcc-e2e.spec.ts        # Kịch bản kiểm thử tự động Playwright E2E
-│       ├── k6-load-test.js        # Kịch bản kiểm thử tải k6 (1.000 VUs)
-│       └── screenshots/           # Ảnh chụp màn hình kiểm thử giao diện UI/UX
-├── prisma/
-│   ├── schema.prisma              # Định nghĩa mô hình PostgreSQL (User, Product, Order, OrderItem)
-│   └── seed.ts                    # Tự động nạp dữ liệu B2B, Shop lẻ & tài khoản Admin
-├── public/
-│   ├── favicon.ico                # Favicon trình duyệt
-│   └── assets/images/             # Tài nguyên ảnh WebP chuẩn hóa theo danh mục
-├── scripts/                       # SCRIPT TIỆN ÍCH & TỰ ĐỘNG HÓA
-│   ├── comprehensive_audit.mjs    # Script tự động audit chất lượng toàn dự án
-│   ├── download_assets.py         # Script tải tài nguyên ảnh
-│   ├── generate_certs.mjs         # Script tạo chứng chỉ SVG/WebP
-│   └── generate_logos.mjs         # Script tạo logo VCC
-├── src/
-│   ├── app/                       # ROUTING & CONTROLLERS (Next.js App Router)
-│   │   ├── (public pages)         # /, /products, /shop, /rfq, /infrastructure, /about, /contact
-│   │   ├── admin/                 # Admin Portal (/admin)
-│   │   ├── manager/               # Sales Manager Portal (/manager)
-│   │   └── api/                   # BACKEND API ROUTE HANDLERS
-│   │       ├── auth/              # /api/auth/login, /api/auth/logout, /api/auth/me
-│   │       ├── products/          # /api/products, /api/products/[id] (CRUD)
-│   │       ├── rfq/               # /api/rfq (Tiếp nhận đơn RFQ B2B)
-│   │       ├── shop/orders/       # /api/shop/orders (Đơn hàng bán lẻ)
-│   │       └── admin/             # /api/admin/orders, /api/admin/stats
-│   ├── server/                    # SERVICE & BUSINESS LOGIC LAYER
-│   │   ├── db.ts                  # Prisma Client Singleton
-│   │   ├── auth.ts                # Middleware xác thực, JWT, Bcrypt
-│   │   ├── services/              # Tách biệt nghiệp vụ Backend độc lập
-│   │   │   ├── product.service.ts
-│   │   │   ├── order.service.ts
-│   │   │   └── user.service.ts
-│   │   └── validations/           # Zod Validation Schemas
-│   │       ├── auth.schema.ts
-│   │       ├── product.schema.ts
-│   │       └── order.schema.ts
-│   ├── types/                     # Shared TypeScript Types (Product, Order, User)
-│   ├── components/                # UI Components (ui, layout, home, products, rfq, shop)
-│   └── lib/                       # Client Utilities & Stores (Zustand, i18n, apiClient)
-```
-
----
-
-## 3. CẤU TRÚC ĐƯỜNG DẪN & ROUTING
-
-| Đường dẫn (Route) | Mục đích & Phân hệ |
-| :--- | :--- |
-| `/` | **Trang chủ (Homepage):** Hero split 5s, Metrics bar (4 KPIs), Catalog 4 thẻ sấy chủ lực, Hạ tầng kho lạnh & phòng sạch, Chứng chỉ quốc tế (FDA, HACCP, ISO 22000, Halal), Quy trình 4 bước, Quick RFQ form có 7 lớp bảo vệ, Footer 4 cột. |
-| `/products` | **Sản phẩm & Mua hàng (Hợp nhất Shop & Catalog):** Trưng bày toàn bộ danh mục nông sản sấy thăng hoa, hỗ trợ mua lẻ trực tuyến (giỏ hàng, chọn quy cách 50g-200g, mã giảm giá, thanh toán COD/VietQR) **VÀ nút "Đặt số lượng lớn / Báo giá sỉ B2B"** mở form lưu trực tiếp vào cơ sở dữ liệu PostgreSQL. |
-| `/shop` | Tự động chuyển hướng (Redirect) mượt mà về `/products`. |
-| `/products/[id]` | **Trang chi tiết sản phẩm (PDP):** Gallery chuyển đổi ảnh trần và ảnh bao bì thùng, bảng thông số kỹ thuật B2B (Độ ẩm, Hạn sử dụng, Quy cách thùng, MOQ, Nhiệt độ bảo quản), nút điền form đặt sỉ B2B trực tiếp. |
-| `/manager` | **Cổng Điều Hành Bán Hàng & Đơn Hàng (Dành cho Quản lý & Sales):** Đăng nhập an toàn, Dashboard theo dõi toàn bộ đơn đặt sỉ B2B và đơn mua lẻ online thời gian thực từ Database, lọc theo trạng thái, nút gọi điện thoại/Zalo nhanh cho khách, cập nhật tiến độ xử lý & ghi chú Sales nội bộ, xuất dữ liệu Excel/CSV. |
-| `/admin` | **Cổng Quản trị Hệ thống:** Đăng nhập bảo mật quản trị viên, Dashboard thống kê, Quản lý CRUD sản phẩm song ngữ, Quản lý danh mục. |
-| `/infrastructure` | **Hạ tầng & Chuỗi lạnh:** Chi tiết kho lạnh 15.000m² (-25°C đến +15°C), phòng sạch sơ chế cấp sạch 100.000, cửa dock đệm khí container xuất khẩu. |
-| `/about` | **Giới thiệu Vietcold Chain:** Hồ sơ năng lực nhà máy, vị trí KCN Hiệp Phước liền kề cảng biển, chính sách bảo mật và tiêu chuẩn xuất khẩu. |
-| `/contact` | **Liên hệ:** Bản đồ vị trí nhà máy, hotline `0968.508.816`, email xuất khẩu, form liên hệ tiếp nhận thông tin hợp tác. |
-| `/rfq` | **Gửi yêu cầu báo giá (Checkout):** Bảng chỉnh sửa số lượng từng mặt hàng, form thông tin đối tác B2B, lưu trực tiếp Database. |
-| `/account` | **Cổng đối tác B2B:** Đăng ký, đăng nhập tài khoản doanh nghiệp, cập nhật hồ sơ pháp nhân, theo dõi lịch sử và tiến độ xử lý đơn RFQ. |
-
----
-
-## 4. HƯỚNG DẪN ĐĂNG NHẬP QUẢN LÝ, SALES & ADMIN
-
-| Vai trò | Đường dẫn truy cập | Email đăng nhập | Mật khẩu |
+| Tên Trang | URL Localhost | Đường dẫn Route | Mô tả chức năng & Bố cục |
 | :--- | :--- | :--- | :--- |
-| **Quản lý bán hàng (Manager)** | `http://localhost:3000/manager` | `manager@vietcoldchain.vn` | `manager123` |
-| **Nhân viên Sales (Sales Export)** | `http://localhost:3000/manager` | `sale@vietcoldchain.vn` | `sale123` |
-| **Quản trị viên (Admin Portal)** | `http://localhost:3000/admin` | `admin@vietcoldchain.vn` | `admin123` |
+| **Trang chủ (Homepage)** | [http://localhost:3000/](http://localhost:3000/) | `/` | Bố cục chuẩn 100% theo bản vẽ phác thảo: Banner toàn cảnh nhà máy, Carousel Nông sản cấp đông IQF, Carousel Sản phẩm sấy thăng hoa, Giới thiệu About Us 2 cột, Dải chứng nhận quốc tế (FDA, HACCP, CTGCC, ISO), Cụm nút liên hệ nổi mép phải (Facebook, WhatsApp, WeChat, Hotline). |
+| **Danh mục Sản phẩm (Shop & Catalog)** | [http://localhost:3000/products](http://localhost:3000/products) | `/products` | Trưng bày toàn bộ danh mục nông sản cấp đông IQF, sấy thăng hoa và dịch vụ kho lạnh. Bộ lọc phân loại danh mục, tìm kiếm, nút điền form **"Đặt số lượng lớn (B2B Bulk)"** và mua lẻ online. |
+| **Về chúng tôi (About Us)** | [http://localhost:3000/about](http://localhost:3000/about) | `/about` | Hồ sơ năng lực doanh nghiệp, hệ thống sơ chế phòng sạch Class 100.000, dây chuyền cấp đông IQF và kho lạnh công nghiệp 15.000m² tại Tây Ninh kết nối cảng quốc tế Cát Lái & Hiệp Phước. |
+| **Liên hệ & Giao thương (Contact)** | [http://localhost:3000/contact](http://localhost:3000/contact) | `/contact` | Thông tin liên hệ trực tiếp, hotline `0963543039`, địa chỉ nhà máy tại Tây Ninh, form tiếp nhận thông tin đối tác xuất khẩu. |
+| **Yêu cầu Báo giá B2B (RFQ Checkout)** | [http://localhost:3000/rfq](http://localhost:3000/rfq) | `/rfq` | Trang tạo đơn báo giá B2B: kiểm tra giỏ hàng, chọn quy cách bao bì (Bulk / OEM / Sample), nhập thông tin doanh nghiệp, cảng đến, incoterms, hệ thống bảo mật 7 lớp chống spam. |
+| **Hạ tầng Kho Lạnh Công Nghiệp** | [http://localhost:3000/infrastructure](http://localhost:3000/infrastructure) | `/infrastructure` | Chi tiết kỹ thuật kho lạnh công nghiệp 15.000m² (-25°C đến +15°C), 12 cửa dock container đệm khí 24/7, hệ thống quản lý WMS hiện đại. |
+| **Cổng Đối Tác Doanh Nghiệp (Member)** | [http://localhost:3000/account](http://localhost:3000/account) | `/account` | Đăng ký, đăng nhập đối tác B2B, quản lý hồ sơ pháp nhân doanh nghiệp, theo dõi tiến độ xử lý đơn RFQ. |
+| **Gian Hàng Bán Lẻ (Shop)** | [http://localhost:3000/shop](http://localhost:3000/shop) | `/shop` | Tự động chuyển hướng (Redirect 307) về `/products`. |
 
 ---
 
-## 4. HƯỚNG DẪN KHỞI CHẠY HỆ THỐNG
+### 1.2. Trang Chi Tiết Sản Phẩm (Product Detail Pages - PDP)
 
-### Chế độ phát triển (Development):
+| Tên Sản Phẩm | Phân Loại | URL Truy Cập Trực Tiếp |
+| :--- | :--- | :--- |
+| **Sầu Riêng Ri6 Cấp Đông IQF Nguyên Múi** | Nông sản cấp đông | [http://localhost:3000/products/frozen-durian](http://localhost:3000/products/frozen-durian) |
+| **Xoài Cát Chu Cấp Đông Cắt Má / Hạt Lựu** | Nông sản cấp đông | [http://localhost:3000/products/frozen-mango](http://localhost:3000/products/frozen-mango) |
+| **Thanh Long Đỏ Cấp Đông Cắt Khối IQF** | Nông sản cấp đông | [http://localhost:3000/products/frozen-dragonfruit](http://localhost:3000/products/frozen-dragonfruit) |
+| **Chanh Dây Cấp Đông (Có Hạt & Không Hạt)** | Nông sản cấp đông | [http://localhost:3000/products/frozen-passion-fruit](http://localhost:3000/products/frozen-passion-fruit) |
+| **Sầu Riêng Sấy Thăng Hoa Nguyên Múi** | Sấy thăng hoa | [http://localhost:3000/products/durian-fd](http://localhost:3000/products/durian-fd) |
+| **Xoài Cát Chu Sấy Thăng Hoa Giòn** | Sấy thăng hoa | [http://localhost:3000/products/mango-fd](http://localhost:3000/products/mango-fd) |
+| **Thanh Long Đỏ Sấy Thăng Hoa Giòn** | Sấy thăng hoa | [http://localhost:3000/products/dragonfruit-fd](http://localhost:3000/products/dragonfruit-fd) |
+| **Chuối Nam Mỹ Sấy Thăng Hoa** | Sấy thăng hoa | [http://localhost:3000/products/banana-fd](http://localhost:3000/products/banana-fd) |
+| **Sữa Chua Sấy Thăng Hoa Viên Lập Phương** | Sấy thăng hoa | [http://localhost:3000/products/yogurt-cube-fd](http://localhost:3000/products/yogurt-cube-fd) (Hỗ trợ cả alias `/products/yogurt-fd`) |
+| **Dịch Vụ Kho Lạnh & Chuỗi Cung Ứng Lạnh** | Hạ tầng kho lạnh | [http://localhost:3000/products/cold-storage-facility](http://localhost:3000/products/cold-storage-facility) |
+
+---
+
+### 1.3. Cổng Quản Trị Hệ Thống & Điều Hành Bán Hàng
+
+> 🔐 Tài khoản Super Admin / Sale **không công khai**. Cách lấy, cấp, cấp lại và khôi phục khi mất mật khẩu: xem **[README_ACCOUNTS.md](README_ACCOUNTS.md)**.
+
+| Phân Hệ | URL Localhost | Tài Khoản Đăng Nhập | Mật Khẩu | Chức Năng Chính |
+| :--- | :--- | :--- | :--- | :--- |
+| **Super Admin CMS Portal** | [http://localhost:3000/admin](http://localhost:3000/admin) | (Cấp qua `npm run admin:create`, lưu mã hoá trong DB) | (Không công khai) | **Quản trị toàn quyền:** Chỉnh sửa trực tiếp toàn bộ văn bản website (CMS Content: tiêu đề banner, thông số kho, câu chuyện thương hiệu), Thêm/Sửa/Xóa sản phẩm song ngữ VI/EN, Quản lý đơn hàng RFQ & Đơn lẻ. |
+| **Cổng Điều Hành Bán Hàng (Sales Manager)** | [http://localhost:3000/manager](http://localhost:3000/manager) | (Tạo bằng `npm run admin:create`, role MANAGER) | (Không công khai) | Theo dõi đơn đặt sỉ B2B & đơn online, lọc theo trạng thái, gọi điện/Zalo nhanh cho khách, cập nhật tiến độ xử lý đơn và xuất dữ liệu Excel/CSV. |
+| **Tài Khoản Nhân Viên Sales Export** | [http://localhost:3000/manager](http://localhost:3000/manager) | (Tạo bằng `npm run admin:create`, role SALE) | (Không công khai) | Tiếp nhận và chăm sóc khách hàng RFQ, cập nhật ghi chú báo giá FOB/CIF. |
+
+---
+
+### 1.4. Danh Sách Backend API Route Handlers
+
+| Endpoint API | Method | Mục Đích Sử Dụng |
+| :--- | :--- | :--- |
+| `/api/rfq` | `POST` | Tiếp nhận đơn yêu cầu báo giá B2B RFQ, kiểm tra bẫy bot Honeypot, lưu vào hàng đợi ưu tiên. |
+| `/api/shop/orders` | `POST` | Tiếp nhận đơn đặt hàng bán lẻ trực tuyến (COD, VietQR, ShopeePay), tính toán phí ship và chiết khấu. |
+| `/api/admin/content` | `GET`, `POST` | Đọc và lưu trữ toàn bộ nội dung văn bản CMS của website cho Super Admin. |
+| `/api/admin/products` | `GET`, `POST`, `PUT`, `DELETE` | API CRUD sản phẩm độc lập cho Super Admin. |
+| `/api/admin/orders` | `GET`, `PATCH` | Quản lý danh sách đơn hàng và cập nhật tiến trình trạng thái. |
+| `/api/admin/stats` | `GET` | Thống kê số lượng đơn, sản lượng xuất khẩu, tỷ lệ chuyển đổi. |
+| `/api/products` | `GET` | Cung cấp danh mục sản phẩm chuẩn hóa cho Frontend. |
+| `/api/products/[id]` | `GET` | Lấy chi tiết thông số kỹ thuật thương mại của từng sản phẩm. |
+| `/api/auth/login` | `POST` | Đăng nhập tài khoản quản trị/nhân viên, cấp JWT Token an toàn HttpOnly. |
+| `/api/auth/logout` | `POST` | Đăng xuất tài khoản và xóa phiên làm việc an toàn. |
+
+---
+
+## 2. HƯỚNG DẪN KHỞI CHẠY & KIỂM THỬ HỆ THỐNG
+
+### Khởi chạy môi trường phát triển (Development):
 ```bash
 npm run dev
-# Mở trình duyệt tại: http://localhost:3000
+# Mở trình duyệt xem website tại: http://localhost:3000
 ```
 
-### Chế độ sản xuất (Production Build & Start):
+### Build & Chạy môi trường sản xuất (Production):
 ```bash
 npm run build
-npm start -- -p 3000
-# Mở trình duyệt tại: http://localhost:3000
+npm start
+# Mở trình duyệt xem website tại: http://localhost:3000
 ```
 
-### Thông tin đăng nhập Quản trị viên (Admin Portal):
-- **URL:** `http://localhost:3000/admin`
-- **Email:** `admin@vietcoldchain.vn`
-- **Mật khẩu:** `admin123`
+### Chạy Bộ Kiểm Thử Tự Động (Automated Test Suites):
+```bash
+# Chạy bộ 27 test cases chuyên sâu về Đặt hàng & Báo giá RFQ:
+npm run test:orders
+
+# Chạy audit chất lượng hệ thống toàn diện:
+npm run test:audit
+```
 
 ---
 
-## 5. BẢNG DANH MỤC TÀI NGUYÊN ẢNH (ASSET MANIFEST)
+## 3. TECH STACK & KIẾN TRÚC HỆ THỐNG
 
-Toàn bộ 26 file ảnh chuẩn định dạng `.webp` và `.ico` được bố trí chính xác tại `public/assets/images/`:
-- `branding/logo_vcc_header.webp`: Logo VCC trên nền sáng
-- `branding/logo_vcc_footer.webp`: Logo VCC trên nền tối
-- `branding/favicon.ico`: Icon trình duyệt
-- `hero/hero_home_desktop.webp`: Banner chính Desktop (1920x800)
-- `hero/hero_home_mobile.webp`: Banner chính Mobile (768x1024)
-- `hero/hero_about_banner.webp`: Banner trang Về chúng tôi
-- `hero/hero_catalog_banner.webp`: Banner trang Danh mục sản phẩm
-- `products/product_mango_pic1.webp`, `pic2`, `pack`: Xoài sấy thăng hoa
-- `products/product_durian_pic1.webp`, `pic2`, `pack`: Sầu riêng sấy thăng hoa
-- `products/product_dragonfruit_pic1.webp`, `pic2`: Thanh long đỏ sấy thăng hoa
-- `products/product_yogurt_cube_pic1.webp`, `pic2`: Sữa chua sấy thăng hoa
-- `products/product_banana_pic1.webp`: Chuối sấy thăng hoa
-- `facilities/facility_cold_storage_01.webp`, `02`: Kho lạnh công nghiệp VCC
-- `facilities/facility_cleanroom_01.webp`: Phòng sạch chế biến
-- `facilities/facility_loading_dock_01.webp`: Cửa xuất nhập container lạnh
-- `certifications/cert_fda.webp`, `cert_haccp.webp`, `cert_iso_22000.webp`, `cert_halal.webp`: Chứng chỉ quốc tế
+- **Frontend & Fullstack Framework:** Next.js 14 (App Router) + React 18 + TypeScript.
+- **State Management:** Zustand 5.0 (Client Persist & Optimistic Updates).
+- **Styling & UI:** Tailwind CSS 3.4 + PostCSS + Lucide Icons + Giao diện chống tràn khung (Zero Horizontal Overflow).
+- **Backend API & ORM:** Route Handlers + PostgreSQL + Prisma ORM 5.22.
+- **Security & Validation:** Zod Schema Validation, Honeypot Bot Detection, Debounce nút bấm, JWT Token Authentication.
+- **Tiêu chuẩn kiểm thử:** Playwright E2E + Custom Automation Runner (TypeScript).

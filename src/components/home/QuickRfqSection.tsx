@@ -96,8 +96,8 @@ export function QuickRfqSection() {
                 </p>
                 <p className="text-amber-800 leading-relaxed">
                   {language === 'vi'
-                    ? 'Bạn đã gửi 3 yêu cầu trong 10 phút vừa qua. Vui lòng liên hệ trực tiếp Hotline/WhatsApp: 0968.508.816.'
-                    : 'You have submitted 3 RFQs recently. Please contact our export hotline: +84 968.508.816.'}
+                    ? 'Bạn đã gửi 3 yêu cầu trong 10 phút vừa qua. Vui lòng liên hệ trực tiếp Hotline/WhatsApp: 0963.543.039.'
+                    : 'You have submitted 3 RFQs recently. Please contact our export hotline: +84 963.543.039.'}
                 </p>
                 <button
                   type="button"

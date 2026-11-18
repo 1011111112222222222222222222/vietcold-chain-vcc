@@ -37,7 +37,7 @@ Thiết lập tối thiểu **30+ Test Cases** kiểm tra từng nút bấm (But
 3. **Nút Hành động Chuyển đổi (CTA & Functional Buttons):**
    - Nút `Thêm vào báo giá (+ RFQ)` trên từng Card sản phẩm: Bấm vào có mở Drawer / tăng số đếm trên Badge giỏ hàng không?
    - Nút `Yêu cầu báo giá ngay` ở Hero Banner có cuộn mượt (smooth scroll) xuống đúng Form RFQ hoặc dẫn sang trang `/rfq-checkout` không?
-   - Nút Hotline (`tel:0968508816`), Email (`mailto:...`), WhatsApp/WeChat có mở đúng giao thức ứng dụng liên lạc trên cả Desktop và Mobile không?
+   - Nút Hotline (`tel:0963543039`), Email (`mailto:...`), WhatsApp/WeChat có mở đúng giao thức ứng dụng liên lạc trên cả Desktop và Mobile không?
    - Kiểm tra **Quy tắc Đơn nhiệm**: Có nút nào bấm vào không có phản hồi, hoặc 1 nút làm 2 việc chồng chéo, hoặc 2 nút Primary màu cam đặt sát nhau gây nhầm lẫn không?
 
 ---

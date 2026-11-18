@@ -362,23 +362,6 @@ export default function ManagerPortalPage() {
             </Button>
           </form>
 
-          {/* Quick Credential Hints for Convenience */}
-          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1.5">
-            <span className="font-bold text-slate-800 block">Tài khoản được cấp quyền:</span>
-            <div className="flex justify-between items-center text-slate-600">
-              <span>👤 <strong>Quản lý:</strong> manager@vietcoldchain.vn</span>
-              <code className="text-orange-700 bg-orange-50 px-1.5 py-0.5 rounded">manager123</code>
-            </div>
-            <div className="flex justify-between items-center text-slate-600">
-              <span>👤 <strong>Sales:</strong> sale@vietcoldchain.vn</span>
-              <code className="text-orange-700 bg-orange-50 px-1.5 py-0.5 rounded">sale123</code>
-            </div>
-            <div className="flex justify-between items-center text-slate-600">
-              <span>👤 <strong>Admin:</strong> admin@vietcoldchain.vn</span>
-              <code className="text-orange-700 bg-orange-50 px-1.5 py-0.5 rounded">admin123</code>
-            </div>
-          </div>
-
           <div className="text-center pt-2">
             <Link href="/" className="text-xs text-slate-500 hover:text-slate-800 font-medium">
               ← Quay lại trang chủ Vietcold Chain

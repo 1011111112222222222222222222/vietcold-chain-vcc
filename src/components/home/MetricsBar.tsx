@@ -7,39 +7,39 @@ import { DICTIONARY } from '@/lib/i18n';
 import { Warehouse, Gauge, Droplets, ClockCheck } from 'lucide-react';
 
 export function MetricsBar() {
-  const { language } = useAppStore();
+  const { language, cmsContent } = useAppStore();
   const t = DICTIONARY[language].metrics;
 
   const metricsData = [
     {
-      num: '15.000',
-      unit: 'm²',
+      num: cmsContent?.metric1Val || '15.000 m²',
+      unit: '',
       prefix: '',
-      label: t.metric1_label,
+      label: language === 'vi' ? (cmsContent?.metric1LabelVi || t.metric1_label) : (cmsContent?.metric1LabelEn || t.metric1_label),
       tag: language === 'vi' ? 'Quy mô kho lạnh' : 'Cold Storage Scale',
       icon: Warehouse,
     },
     {
-      num: '120',
-      unit: language === 'vi' ? 'Tấn / tháng' : 'Tons / month',
+      num: cmsContent?.metric2Val || '120 Tấn / tháng',
+      unit: '',
       prefix: '',
-      label: t.metric2_label,
+      label: language === 'vi' ? (cmsContent?.metric2LabelVi || t.metric2_label) : (cmsContent?.metric2LabelEn || t.metric2_label),
       tag: language === 'vi' ? 'Công suất sấy' : 'Freeze-Dry Output',
       icon: Gauge,
     },
     {
-      num: '5.0%',
+      num: cmsContent?.metric3Val || '< 5.0%',
       unit: '',
-      prefix: '<',
-      label: t.metric3_label,
+      prefix: '',
+      label: language === 'vi' ? (cmsContent?.metric3LabelVi || t.metric3_label) : (cmsContent?.metric3LabelEn || t.metric3_label),
       tag: language === 'vi' ? 'Độ ẩm kiểm chuẩn' : 'Target Moisture',
       icon: Droplets,
     },
     {
-      num: '24 - 48',
-      unit: language === 'vi' ? 'Giờ' : 'Hours',
+      num: cmsContent?.metric4Val || '24 - 48 Giờ',
+      unit: '',
       prefix: '',
-      label: t.metric4_label,
+      label: language === 'vi' ? (cmsContent?.metric4LabelVi || t.metric4_label) : (cmsContent?.metric4LabelEn || t.metric4_label),
       tag: language === 'vi' ? 'Phản hồi báo giá' : 'RFQ Turnaround',
       icon: ClockCheck,
     },
