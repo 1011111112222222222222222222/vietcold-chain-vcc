@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server';
 import { ProductService } from '@/server/services/product.service';
 import { productSchema } from '@/server/validations/product.schema';
 import { requireAdmin } from '@/server/auth';
-import { INITIAL_PRODUCTS } from '@/lib/products-data';
 import { serverCache } from '@/server/cache';
 import {
   withDbTimeout,
@@ -56,29 +55,15 @@ export async function GET(req: Request) {
           }
         );
       }
-    } catch {
-      console.warn('DB query in /api/products failed or timed out, falling back to static data');
+    } catch (err) {
+      console.warn('PostgreSQL query in /api/products failed:', err);
     }
 
-    let fallback = [...INITIAL_PRODUCTS];
-    if (category && category !== 'all') {
-      fallback = fallback.filter((p) => p.category === category);
-    }
-    if (search) {
-      const s = search.toLowerCase();
-      fallback = fallback.filter(
-        (p) =>
-          p.title.vi.toLowerCase().includes(s) ||
-          p.title.en.toLowerCase().includes(s) ||
-          p.subtitle.vi.toLowerCase().includes(s) ||
-          p.subtitle.en.toLowerCase().includes(s)
-      );
-    }
-    serverCache.set(cacheKey, fallback, 60_000);
-    return NextResponse.json({ success: true, data: fallback });
+    serverCache.set(cacheKey, [], 10_000);
+    return NextResponse.json({ success: true, data: [] });
   } catch (error) {
     console.error('Error fetching products:', error);
-    return NextResponse.json({ success: true, data: INITIAL_PRODUCTS });
+    return NextResponse.json({ success: false, data: [] });
   }
 }
 

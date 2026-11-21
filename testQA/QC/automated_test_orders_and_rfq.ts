@@ -4,12 +4,12 @@
  */
 
 import {
-  INITIAL_PRODUCTS,
   Product,
   normalizeProductForSave,
   resolveProductByParam,
 } from '../../src/lib/products-data';
-import { RETAIL_PRODUCTS, RetailProduct, findRetailProductForCatalog } from '../../src/lib/retail-products';
+import { SEED_B2B_PRODUCTS as INITIAL_PRODUCTS, SEED_CMS_CONTENT } from '../../prisma/seed-data';
+import { RetailProduct, findRetailProductForCatalog } from '../../src/lib/retail-products';
 import { DEFAULT_CMS_CONTENT, DEFAULT_PRODUCT_CATEGORIES, ProductCategoryConfig } from '../../src/lib/cms-content';
 import {
   emailBlindIndex,
@@ -192,8 +192,22 @@ assert(invalidStatusCheck.success === false, 'TC-RFQ-12: Reject invalid/unauthor
 // -----------------------------------------------------------------------------
 console.log('\n\x1b[36m▶ TEST SUITE 4: Retail E-Commerce Cart & Pricing Engine\x1b[0m');
 
-const durianRetailProduct = RETAIL_PRODUCTS.find(p => p.id === 'retail-durian-fd');
-const mangoRetailProduct = RETAIL_PRODUCTS.find(p => p.id === 'retail-mango-fd');
+const durianProduct = INITIAL_PRODUCTS.find(p => p.id === 'durian-fd')!;
+const mangoProduct = INITIAL_PRODUCTS.find(p => p.id === 'mango-fd')!;
+const durianRetailProduct = findRetailProductForCatalog({
+  ...durianProduct,
+  retailOptions: [
+    { label: 'Gói 50g', weight: '50g', price: 79000, originalPrice: 95000 },
+    { label: 'Gói 100g', weight: '100g', price: 145000, originalPrice: 175000 },
+  ],
+});
+const mangoRetailProduct = findRetailProductForCatalog({
+  ...mangoProduct,
+  retailOptions: [
+    { label: 'Gói 60g', weight: '60g', price: 49000, originalPrice: 60000 },
+    { label: 'Gói 120g', weight: '120g', price: 85000, originalPrice: 105000 },
+  ],
+});
 
 assert(!!durianRetailProduct && !!mangoRetailProduct, 'TC-RET-01: Retail products (Durian & Mango) exist in catalog');
 
@@ -611,14 +625,8 @@ process.env.ADMIN_ENC_KEY = process.env.ADMIN_ENC_KEY || 'b'.repeat(64);
   // -----------------------------------------------------------------------------
   console.log('\n\x1b[36m▶ TEST SUITE 11: End-to-End Product Detail Page & Persisted Data Integrity\x1b[0m');
 
-  const fs = await import('fs');
-  const path = await import('path');
-  const persistedContent = JSON.parse(
-    fs.readFileSync(path.join(process.cwd(), 'src/data/site-content.json'), 'utf8')
-  );
-  const persistedProducts: Product[] = JSON.parse(
-    fs.readFileSync(path.join(process.cwd(), 'src/data/site-products.json'), 'utf8')
-  );
+  const persistedContent = SEED_CMS_CONTENT;
+  const persistedProducts: Product[] = INITIAL_PRODUCTS;
 
   assert(
     persistedContent.facebookUrl === 'https://www.facebook.com/vietcoldchain.vn' &&
@@ -627,7 +635,7 @@ process.env.ADMIN_ENC_KEY = process.env.ADMIN_ENC_KEY || 'b'.repeat(64);
       persistedContent.freeShippingThreshold === 200000 &&
       persistedContent.frozenSectionTitle === 'Frozen Product' &&
       persistedContent.freezeDriedSectionTitle === 'Freeze - Dried Product',
-    'TC-E2E-01: Persisted site-content.json has official FB/TikTok links, shipping fees & centered section titles'
+    'TC-E2E-01: Seeded database content has official FB/TikTok links, shipping fees & centered section titles'
   );
 
   let allUrlsResolve = true;

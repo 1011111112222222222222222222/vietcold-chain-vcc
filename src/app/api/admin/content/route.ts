@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
-import fs from 'fs/promises';
-import path from 'path';
+import prisma from '@/server/db';
 import { DEFAULT_CMS_CONTENT, SiteCmsContent } from '@/lib/cms-content';
 import { requireAdmin } from '@/server/auth';
 import { serverCache } from '@/server/cache';
@@ -9,48 +8,46 @@ import {
   MAX_ADMIN_PAYLOAD_BYTES,
 } from '@/server/security-pipeline';
 
-const DATA_DIR = path.join(process.cwd(), 'src', 'data');
-const FILE_PATH = path.join(DATA_DIR, 'site-content.json');
 const CACHE_KEY = 'cms:site_content';
 const CACHE_TTL_MS = 60_000; // 60 seconds RAM cache
 
-async function ensureDataFile(): Promise<SiteCmsContent> {
+async function getSiteContent(): Promise<SiteCmsContent> {
   const cached = serverCache.get<SiteCmsContent>(CACHE_KEY);
   if (cached) {
     return cached;
   }
 
   try {
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    const content = await fs.readFile(FILE_PATH, 'utf-8');
-    const parsed = JSON.parse(content) as SiteCmsContent;
-    serverCache.set(CACHE_KEY, parsed, CACHE_TTL_MS);
-    return parsed;
-  } catch {
-    try {
-      await fs.writeFile(FILE_PATH, JSON.stringify(DEFAULT_CMS_CONTENT, null, 2), 'utf-8');
-    } catch (e) {
-      console.error('Could not write initial site-content.json:', e);
+    const setting = await prisma.siteSetting.findUnique({
+      where: { id: 'global_cms' },
+    });
+    if (setting?.content && typeof setting.content === 'object') {
+      const content = setting.content as unknown as SiteCmsContent;
+      serverCache.set(CACHE_KEY, content, CACHE_TTL_MS);
+      return content;
     }
-    serverCache.set(CACHE_KEY, DEFAULT_CMS_CONTENT, CACHE_TTL_MS);
-    return DEFAULT_CMS_CONTENT;
+  } catch (dbErr) {
+    console.warn('PostgreSQL query in /api/admin/content failed:', dbErr);
   }
+
+  serverCache.set(CACHE_KEY, DEFAULT_CMS_CONTENT, CACHE_TTL_MS);
+  return DEFAULT_CMS_CONTENT;
 }
 
 export async function GET() {
   try {
-    const content = await ensureDataFile();
+    const content = await getSiteContent();
     return NextResponse.json(
       { success: true, data: content },
       {
         headers: {
           'Cache-Control': 'no-store, must-revalidate',
-          'X-Cache-Store': 'VCC-RAM',
+          'X-Cache-Store': 'VCC-POSTGRES-RAM',
         },
       }
     );
   } catch (error) {
-    console.error('Failed to get CMS content:', error);
+    console.error('Failed to get CMS content from PostgreSQL:', error);
     return NextResponse.json({ success: false, data: DEFAULT_CMS_CONTENT });
   }
 }
@@ -70,14 +67,19 @@ export async function POST(req: Request) {
       );
     }
 
-    const current = await ensureDataFile();
+    const current = await getSiteContent();
     const merged: SiteCmsContent = { ...current, ...parsedBody.data };
 
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    await fs.writeFile(FILE_PATH, JSON.stringify(merged, null, 2), 'utf-8');
+    // Persist directly to PostgreSQL SiteSetting table
+    await prisma.siteSetting.upsert({
+      where: { id: 'global_cms' },
+      update: { content: merged as any },
+      create: { id: 'global_cms', content: merged as any },
+    });
 
-    // Immediately update RAM cache so all visitors see new content right away
+    // Invalidate public & admin RAM cache so changes reflect instantly
     serverCache.set(CACHE_KEY, merged, CACHE_TTL_MS);
+    serverCache.set('cms:public_content', merged, CACHE_TTL_MS);
 
     return NextResponse.json({ success: true, data: merged });
   } catch (error: any) {
@@ -87,7 +89,7 @@ export async function POST(req: Request) {
         { status: 403 }
       );
     }
-    console.error('Failed to save CMS content:', error);
+    console.error('Failed to save CMS content to PostgreSQL:', error);
     return NextResponse.json(
       { success: false, message: error?.message || 'Lỗi khi lưu dữ liệu' },
       { status: 500 }

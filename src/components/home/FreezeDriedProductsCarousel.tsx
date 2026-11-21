@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { useAppStore } from '@/lib/store';
 import { useRetailStore } from '@/lib/retail-store';
 import { findRetailProductForCatalog } from '@/lib/retail-products';
-import { INITIAL_PRODUCTS } from '@/lib/products-data';
 import { ChevronLeft, ChevronRight, ShoppingBag, Eye, Sparkles, CheckCircle2 } from 'lucide-react';
 
 export function FreezeDriedProductsCarousel() {
@@ -15,9 +14,8 @@ export function FreezeDriedProductsCarousel() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [addedId, setAddedId] = useState<string | null>(null);
 
-  // Guarantee freeze-dried products always load safely even with legacy localStorage
-  const list = products && products.some((p) => p.category === 'freeze_dried') ? products : INITIAL_PRODUCTS;
-  const freezeDriedProducts = list.filter((p) => p.category === 'freeze_dried');
+  // Filter freeze-dried products directly from store (hydrated from PostgreSQL)
+  const freezeDriedProducts = (products || []).filter((p) => p.category === 'freeze_dried');
 
   const formatVND = (amount: number) =>
     new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);

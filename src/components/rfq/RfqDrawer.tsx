@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { useRouter, usePathname } from 'next/navigation';
 import { useAppStore } from '@/lib/store';
 import { useRetailStore } from '@/lib/retail-store';
-import { RETAIL_PRODUCTS, findRetailProductForCatalog } from '@/lib/retail-products';
+import { findRetailProductForCatalog } from '@/lib/retail-products';
 import {
   X,
   Trash2,
@@ -58,10 +58,7 @@ export function RfqDrawer() {
           (p.slug && `retail-${p.slug}` === cartItem.productId) ||
           (p.slug && p.slug === cartItem.productId)
       );
-      let prod = catalogProd ? findRetailProductForCatalog(catalogProd) : undefined;
-      if (!prod) {
-        prod = RETAIL_PRODUCTS.find((p) => p.id === cartItem.productId);
-      }
+      const prod = catalogProd ? findRetailProductForCatalog(catalogProd) : undefined;
       const option = prod?.options[cartItem.optionIndex] ||
         prod?.options[0] || { label: 'Gói tiêu chuẩn', price: 79000, weight: '50g', originalPrice: 0 };
       return {

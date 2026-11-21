@@ -9,7 +9,6 @@ import { useRetailStore } from '@/lib/retail-store';
 import { findRetailProductForCatalog } from '@/lib/retail-products';
 import { DEFAULT_PRODUCT_CATEGORIES } from '@/lib/cms-content';
 import {
-  INITIAL_PRODUCTS,
   Product,
   resolveProductByParam,
 } from '@/lib/products-data';
@@ -73,9 +72,26 @@ export default function ProductDetailPage() {
     }
   }, [rawId, matchedProduct, setProducts]);
 
-  const product: Product = matchedProduct || products[0] || INITIAL_PRODUCTS[0];
+  const matched = matchedProduct || (products || []).find((p) => p.id === rawId || p.slug === rawId);
+  const product: Product = matched || {
+    id: '',
+    slug: '',
+    category: 'frozen',
+    title: { vi: 'Đang tải...', en: 'Loading...' },
+    subtitle: { vi: '', en: '' },
+    moisture: '',
+    shelfLife: { vi: '', en: '' },
+    packaging: { vi: '', en: '' },
+    moq: '',
+    storageTemp: { vi: '', en: '' },
+    ingredients: { vi: '', en: '' },
+    techProcess: { vi: '', en: '' },
+    certifications: [],
+    images: { main: '/assets/images/products/product_durian_pic1.webp' },
+    featured: false,
+  };
   const isColdChain = product?.category === 'cold_chain';
-  const retailInfo = !isColdChain ? findRetailProductForCatalog(product) : null;
+  const retailInfo = product && !isColdChain ? findRetailProductForCatalog(product) : null;
 
   const [selectedOptIdx, setSelectedOptIdx] = useState(0);
   const [quantity, setQuantity] = useState(1);
@@ -185,7 +201,8 @@ export default function ProductDetailPage() {
 
   // Related products in the same category
   const relatedProducts = useMemo(() => {
-    const pool = products && products.length > 0 ? products : INITIAL_PRODUCTS;
+    const pool = products && products.length > 0 ? products : [];
+    if (!product) return [];
     const sameCat = pool.filter((p) => p.id !== product.id && p.category === product.category);
     const others = pool.filter((p) => p.id !== product.id && p.category !== product.category && p.category !== 'cold_chain');
     return [...sameCat, ...others].slice(0, 4);
@@ -259,7 +276,20 @@ export default function ProductDetailPage() {
   const productSku =
     product.sku || `VCC-${(product.id || 'ITEM').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10)}`;
 
-  if (isLoadingProduct && !matchedProduct) {
+  if (isLoadingProduct || !matched) {
+    if (!matched && !isLoadingProduct) {
+      return (
+        <div className="min-h-[60vh] flex items-center justify-center bg-slate-50">
+          <div className="text-center space-y-4 max-w-md mx-auto p-6">
+            <h2 className="text-lg font-bold text-slate-800">Sản phẩm không tồn tại hoặc đã ngừng kinh doanh</h2>
+            <p className="text-xs text-slate-500">Mã sản phẩm hoặc liên kết truy cập không tìm thấy trên hệ thống Vietcold Chain.</p>
+            <Link href="/products" className="inline-flex items-center gap-2 px-4 py-2 bg-orange-600 text-white rounded-xl text-xs font-semibold">
+              Quay lại danh mục sản phẩm
+            </Link>
+          </div>
+        </div>
+      );
+    }
     return (
       <div className="min-h-[60vh] flex items-center justify-center bg-slate-50">
         <div className="text-center space-y-2">

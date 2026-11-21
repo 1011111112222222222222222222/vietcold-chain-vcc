@@ -5,7 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useAppStore, RfqOrder } from '@/lib/store';
-import { INITIAL_PRODUCTS } from '@/lib/products-data';
 import { DICTIONARY } from '@/lib/i18n';
 import { Button } from '@/components/ui/Button';
 import { 
@@ -310,8 +309,7 @@ export default function RfqCheckoutPage() {
 
               <div className="space-y-3">
                 {cart.map((item) => {
-                  const product = products.find(p => p.id === item.productId)
-                    || INITIAL_PRODUCTS.find(p => p.id === item.productId);
+                  const product = products.find(p => p.id === item.productId);
                   if (!product) return null;
 
                   return (

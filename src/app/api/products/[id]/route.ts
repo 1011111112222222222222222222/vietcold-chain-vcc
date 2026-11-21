@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server';
 import { ProductService } from '@/server/services/product.service';
 import { productSchema } from '@/server/validations/product.schema';
 import { requireAdmin } from '@/server/auth';
-import { INITIAL_PRODUCTS } from '@/lib/products-data';
 
 export async function GET(req: Request, { params }: { params: { id: string } }) {
   try {
@@ -15,16 +14,7 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
         return NextResponse.json({ success: true, data: product });
       }
     } catch (dbErr) {
-      console.warn('DB query in /api/products/[id] failed, falling back to static data');
-    }
-
-    // Fallback to static catalog
-    const fallback = INITIAL_PRODUCTS.find(
-      (p) => p.id === lookupId || p.slug === lookupId || p.id === rawId || p.slug === rawId
-    );
-
-    if (fallback) {
-      return NextResponse.json({ success: true, data: fallback });
+      console.warn('PostgreSQL query in /api/products/[id] failed:', dbErr);
     }
 
     return NextResponse.json({ success: false, message: 'Không tìm thấy sản phẩm' }, { status: 404 });

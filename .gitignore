@@ -37,4 +37,5 @@ yarn-error.log*
 *.tsbuildinfo
 .vercel
 .env*
-README_ACCOUNTS.md
+# Python virtual environment
+.venv/

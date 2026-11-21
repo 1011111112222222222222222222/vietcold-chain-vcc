@@ -130,8 +130,8 @@ export const useAppStore = create<AppState>()(
       })),
       clearCart: () => set({ cart: [] }),
 
-      // Products
-      products: INITIAL_PRODUCTS,
+      // Products (dynamically loaded from PostgreSQL)
+      products: [],
       setProducts: (products) => set({ products }),
       addProduct: (product) => set((state) => ({
         products: [product, ...state.products],
@@ -143,76 +143,15 @@ export const useAppStore = create<AppState>()(
         products: state.products.filter((p) => p.id !== id),
       })),
 
-      // CMS Content
+      // CMS Content (dynamically loaded from PostgreSQL)
       cmsContent: DEFAULT_CMS_CONTENT,
       updateCmsContent: (updates) => set((state) => ({
         cmsContent: { ...state.cmsContent, ...updates }
       })),
       resetCmsContent: () => set({ cmsContent: DEFAULT_CMS_CONTENT }),
 
-      // Orders
-      orders: [
-        {
-          id: 'RFQ-2026-8891',
-          createdAt: new Date(Date.now() - 3600 * 1000 * 18).toISOString(),
-          customer: {
-            name: 'David Reynolds',
-            company: 'Nordic Organic Imports Oy',
-            email: 'procurement@nordicorganic.fi',
-            phone: '+358 40 1234567',
-            country: 'Phần Lan (Finland)',
-            portOrAddress: 'Helsinki Seaport (CIF Helsinki)',
-            incoterm: 'CIF',
-            notes: 'Cần chứng nhận hữu cơ và phân tích độ ẩm từng lô hàng xuất khẩu.',
-          },
-          items: [
-            {
-              productId: 'durian-fd',
-              productTitle: { vi: 'Sầu Riêng Sấy Thăng Hoa Nguyên Múi', en: 'Freeze-Dried Whole Durian Bites' },
-              quantity: 500,
-              unit: 'kg',
-              packaging: 'bulk',
-              customNotes: 'Đóng thùng carton 10kg, túi nhôm hút chân không',
-            },
-            {
-              productId: 'yogurt-cube-fd',
-              productTitle: { vi: 'Sữa Chua Sấy Thăng Hoa Viên Lập Phương', en: 'Freeze-Dried Probiotic Yogurt Cubes' },
-              quantity: 200,
-              unit: 'kg',
-              packaging: 'oem',
-              customNotes: 'Đóng gói hũ nhựa 80g nhãn riêng OEM',
-            }
-          ],
-          status: 'contacting',
-          salesNotes: 'Đã gửi COA và bảng giá FOB Cát Lái ngày 21/10. Đang chờ khách phản hồi về mẫu thử.',
-        },
-        {
-          id: 'RFQ-2026-7240',
-          createdAt: new Date(Date.now() - 3600 * 1000 * 48).toISOString(),
-          customer: {
-            name: 'Nguyễn Minh Hoàng',
-            company: 'Công ty CP Phân phối Thực phẩm An Bình',
-            email: 'hoangnm@anbinhfood.vn',
-            phone: '0918 345 678',
-            country: 'Việt Nam',
-            portOrAddress: 'Kho Bình Dương, KCN VSIP 1',
-            incoterm: 'EXW',
-            notes: 'Hỏi thuê kho lạnh dải nhiệt -20°C cho 50 pallet hàng thuỷ sản.',
-          },
-          items: [
-            {
-              productId: 'cold-storage-facility',
-              productTitle: { vi: 'Dịch Vụ Kho Lạnh & Chuỗi Cung Ứng Lạnh', en: 'Industrial Cold Storage & Cold Chain Services' },
-              quantity: 50,
-              unit: 'pallet',
-              packaging: 'bulk',
-              customNotes: 'Hợp đồng 6 tháng, cần theo dõi nhiệt độ realtime',
-            }
-          ],
-          status: 'quoted',
-          salesNotes: 'Đã báo đơn giá 18.000đ/pallet/ngày. Khách hẹn khảo sát kho ngày 24/10.',
-        }
-      ],
+      // Orders (managed directly in PostgreSQL)
+      orders: [],
       submitRfq: (customer, customItems) => {
         const state = get();
         const year = new Date().getFullYear();

@@ -17,7 +17,6 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { INITIAL_PRODUCTS } from '@/lib/products-data';
 import { useAppStore } from '@/lib/store';
 
 const SPECIAL_BULK_OPTIONS: Record<string, string> = {
@@ -41,7 +40,7 @@ export function BulkOrderModal({
   initialProductId,
 }: BulkOrderModalProps) {
   const { products, submitRfq } = useAppStore();
-  const catalogProducts = products && products.length > 0 ? products : INITIAL_PRODUCTS;
+  const catalogProducts = products || [];
 
   const [formData, setFormData] = useState({
     name: '',

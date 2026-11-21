@@ -73,6 +73,7 @@ model Product {
   isActive            Boolean     @default(true)
   isFeatured          Boolean     @default(false)
   sortOrder           Int         @default(0)
+  data                Json?
   createdAt           DateTime    @default(now())
   updatedAt           DateTime    @updatedAt
 
@@ -150,3 +151,12 @@ model ContactMessage {
 
   @@map("contact_messages")
 }
+
+model SiteSetting {
+  id        String   @id @default("global_cms")
+  content   Json
+  updatedAt DateTime @updatedAt
+
+  @@map("site_settings")
+}
+

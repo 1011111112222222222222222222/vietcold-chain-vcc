@@ -10,15 +10,15 @@
     "start": "next start -H 0.0.0.0",
     "lint": "next lint",
     "test": "playwright test",
-    "test:orders": "ts-node --compiler-options '{\"module\":\"CommonJS\"}' testQA/QC/automated_test_orders_and_rfq.ts",
+    "test:orders": "ts-node testQA/QC/automated_test_orders_and_rfq.ts",
     "test:audit": "node scripts/comprehensive_audit.mjs",
     "db:push": "prisma db push",
-    "db:seed": "ts-node --compiler-options '{\"module\":\"CommonJS\"}' prisma/seed.ts",
-    "admin:create": "ts-node --compiler-options '{\"module\":\"CommonJS\"}' scripts/create-admin.ts",
+    "db:seed": "ts-node prisma/seed.ts",
+    "admin:create": "ts-node scripts/create-admin.ts",
     "db:studio": "prisma studio"
   },
   "prisma": {
-    "seed": "ts-node --compiler-options '{\"module\":\"CommonJS\"}' prisma/seed.ts"
+    "seed": "ts-node prisma/seed.ts"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",

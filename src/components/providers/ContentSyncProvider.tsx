@@ -8,11 +8,12 @@ export function ContentSyncProvider({ children }: { children: React.ReactNode })
   const pathname = usePathname();
   const { updateCmsContent, setProducts } = useAppStore();
 
-  const syncFromHostServer = useCallback(() => {
+  const syncFromPostgres = useCallback(() => {
     // Do not overwrite form state while SuperAdmin is actively editing inside /admin
     if (pathname === '/admin') return;
 
-    fetch('/api/admin/content', { cache: 'no-store' })
+    // Fetch dynamic CMS content from PostgreSQL
+    fetch('/api/content', { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
         if (data && data.success && data.data) {
@@ -21,7 +22,8 @@ export function ContentSyncProvider({ children }: { children: React.ReactNode })
       })
       .catch(() => {});
 
-    fetch('/api/admin/products', { cache: 'no-store' })
+    // Fetch dynamic Products from PostgreSQL
+    fetch('/api/products', { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
         if (data && data.success && Array.isArray(data.data) && data.data.length > 0) {
@@ -33,24 +35,24 @@ export function ContentSyncProvider({ children }: { children: React.ReactNode })
 
   useEffect(() => {
     // 1. Sync immediately on mount & route change
-    syncFromHostServer();
+    syncFromPostgres();
 
     // 2. Sync when window regains focus
-    const onFocus = () => syncFromHostServer();
+    const onFocus = () => syncFromPostgres();
     window.addEventListener('focus', onFocus);
 
-    // 3. Real-time LAN polling every 5 seconds for live multi-device demos
+    // 3. Periodic background sync every 15 seconds to keep all users updated with database changes
     const interval = setInterval(() => {
       if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
-        syncFromHostServer();
+        syncFromPostgres();
       }
-    }, 5000);
+    }, 15000);
 
     return () => {
       window.removeEventListener('focus', onFocus);
       clearInterval(interval);
     };
-  }, [syncFromHostServer]);
+  }, [syncFromPostgres]);
 
   return <>{children}</>;
 }
