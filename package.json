@@ -15,7 +15,9 @@
     "db:push": "prisma db push",
     "db:seed": "ts-node prisma/seed.ts",
     "admin:create": "ts-node scripts/create-admin.ts",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "db:dump": "pg_dump -U postgres -d vcc_db -F p -f vcc_db_backup.sql",
+    "db:restore": "psql -U postgres -d vcc_db -f vcc_db_backup.sql"
   },
   "prisma": {
     "seed": "ts-node prisma/seed.ts"
