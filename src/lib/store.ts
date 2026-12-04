@@ -14,6 +14,10 @@ export interface RfqCartItem {
 
 export type RfqStatus = 
   | 'pending'      // Chờ Sales liên hệ
+  | 'confirmed'    // Đã xác nhận
+  | 'preparing'    // Đang chuẩn bị hàng
+  | 'shipping'     // Đang giao hàng
+  | 'delivered'    // Đã giao hàng
   | 'contacting'   // Sales đang liên hệ
   | 'quoted'       // Đã gửi báo giá
   | 'closed'       // Đã chốt đơn & hẹn giao

@@ -18,6 +18,14 @@ model User {
   country      String?   @default("Vietnam")
   address      String?
   role         String    @default("CUSTOMER") // "ADMIN" or "CUSTOMER"
+  emailVerifiedAt   DateTime?
+  emailVerifyToken  String?
+  emailVerifyExpiry DateTime?
+  passwordResetToken String?
+  passwordResetExpiry DateTime?
+  marketingOptIn    Boolean   @default(true)
+  lastLoginAt       DateTime?
+  lastLoginIp       String?
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 
@@ -158,5 +166,23 @@ model SiteSetting {
   updatedAt DateTime @updatedAt
 
   @@map("site_settings")
+}
+
+model EmailLog {
+  id         String   @id @default(cuid())
+  to         String
+  subject    String
+  template   String
+  eventType  String
+  status     String   @default("queued") // queued | sent | failed
+  providerId String?
+  error      String?  @db.Text
+  payload    Json?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([eventType])
+  @@index([status])
+  @@map("email_logs")
 }
 

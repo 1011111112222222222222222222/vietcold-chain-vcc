@@ -3,6 +3,7 @@ import { OrderService } from '@/server/services/order.service';
 import { retailOrderSchema } from '@/server/validations/order.schema';
 import { getSession } from '@/server/auth';
 import { verifyFormAntiSpam } from '@/lib/anti-spam';
+import { sendOrderEmails } from '@/lib/mailer';
 import {
   getClientIp,
   rateLimiter,
@@ -14,6 +15,8 @@ import {
   buildRateLimitResponse,
 } from '@/server/security-pipeline';
 import { backgroundQueue } from '@/server/queue';
+
+export const runtime = 'nodejs'; // Nodemailer không chạy trên Edge
 
 export async function POST(req: Request) {
   try {
@@ -78,13 +81,18 @@ export async function POST(req: Request) {
     // 6. Database persistence with strict 4s query timeout
     const session = await getSession();
     let order: any;
+    let savedToDb = true;
     try {
       order = await withDbTimeout(
         OrderService.createRetailOrder(validated.data, session?.userId),
         4000
       );
     } catch (dbErr) {
-      console.warn('DB unreachable or timed out in /api/shop/orders, returning local fallback order:', dbErr);
+      savedToDb = false;
+      console.warn(
+        'DB unreachable or timed out in /api/shop/orders, returning local fallback order:',
+        dbErr
+      );
       const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
       const rand = Math.floor(1000 + Math.random() * 9000);
       order = {
@@ -105,11 +113,24 @@ export async function POST(req: Request) {
       total: validated.data.total,
     });
 
+    // 8. Gửi email xác nhận (không làm hỏng việc đặt hàng nếu mail lỗi)
+    try {
+      // Nếu order từ DB chưa có items thì dùng items từ dữ liệu đã validate
+      const orderForMail = {
+        ...order,
+        items: order?.items ?? (validated.data as any).items ?? [],
+      };
+      await sendOrderEmails(orderForMail);
+    } catch (mailErr) {
+      console.error('Gửi mail đơn hàng thất bại:', mailErr);
+    }
+
     return NextResponse.json(
       {
         success: true,
         message: 'Đơn hàng đã được khởi tạo thành công.',
         data: order,
+        savedToDb,
       },
       {
         status: 201,

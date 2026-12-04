@@ -2001,7 +2001,10 @@ export default function SuperAdminPortalPage() {
                   { key: 'pending', label: 'Chờ xử lý' },
                   { key: 'contacting', label: 'Đang liên hệ' },
                   { key: 'quoted', label: 'Đã báo giá' },
-                  { key: 'closed', label: 'Đã chốt' },
+                  { key: 'closed', label: 'Đã xác nhận' },
+                  { key: 'preparing', label: 'Đang chuẩn bị hàng' },
+                  { key: 'shipping', label: 'Đang giao hàng' },
+                  { key: 'delivered', label: 'Giao thành công' },
                 ].map((st) => (
                   <button
                     key={st.key}
@@ -2070,7 +2073,7 @@ export default function SuperAdminPortalPage() {
                                 ? 'bg-emerald-100 text-emerald-800'
                                 : 'bg-slate-100 text-slate-700'
                             }`}>
-                              {order.status === 'pending' ? 'Chờ liên hệ' : order.status === 'contacting' ? 'Đang xử lý' : order.status === 'quoted' ? 'Đã báo giá' : order.status === 'closed' ? 'Đã chốt' : order.status}
+                              {order.status === 'pending' ? 'Chờ liên hệ' : order.status === 'contacting' ? 'Đang xử lý' : order.status === 'quoted' ? 'Đã báo giá' : order.status === 'closed' ? 'Đã xác nhận' : order.status}
                             </span>
                           </td>
                           <td className="px-4 py-3 text-slate-500 text-[11px]">
@@ -2255,7 +2258,7 @@ export default function SuperAdminPortalPage() {
                             next[idx] = { ...next[idx], label: e.target.value, weight: e.target.value };
                             setProductForm({ ...productForm, retailOptions: next });
                           }}
-                          className="w-full h-9 px-2.5 rounded border border-slate-200 font-semibold text-slate-900"
+                          className="w-full h-9 px-2.5 rounded border border-slate-200 bg-white font-bold text-slate-900"
                         />
                       </div>
                       <div className="sm:col-span-3">
@@ -2272,7 +2275,7 @@ export default function SuperAdminPortalPage() {
                             next[idx] = { ...next[idx], price: parseInt(e.target.value, 10) || 0 };
                             setProductForm({ ...productForm, retailOptions: next });
                           }}
-                          className="w-full h-9 px-2.5 rounded border border-orange-300 font-bold text-orange-600"
+                          className="w-full h-9 px-2.5 rounded border border-orange-300 bg-white font-bold text-orange-600"
                         />
                       </div>
                       <div className="sm:col-span-4">
@@ -2563,7 +2566,7 @@ export default function SuperAdminPortalPage() {
                       }
                       className="flex-1 h-9 px-3 rounded-lg border border-slate-200 bg-white font-mono text-[11px]"
                     />
-                    <label className="inline-flex items-center justify-center px-3 h-9 rounded-lg bg-slate-900 hover:bg-orange-600 text-white text-xs font-bold cursor-pointer shrink-0 transition-colors">
+                    <label className="inline-flex items-center justify-center px-3.5 h-9 rounded-lg bg-slate-900 hover:bg-orange-600 text-white text-xs font-bold cursor-pointer shrink-0 transition-colors">
                       <span>Tải ảnh từ máy</span>
                       <input
                         type="file"
@@ -2571,10 +2574,7 @@ export default function SuperAdminPortalPage() {
                         className="hidden"
                         onChange={(e) => {
                           const f = e.target.files?.[0];
-                          if (f)
-                            handleFileToDataUrl(f, (url) =>
-                              setProductForm({ ...productForm, images: { ...productForm.images, main: url } })
-                            );
+                          if (f) handleFileToDataUrl(f, (url) => setProductForm({ ...productForm, images: { ...productForm.images, main: url } }));
                         }}
                       />
                     </label>
@@ -2781,11 +2781,10 @@ export default function SuperAdminPortalPage() {
                   className="w-full h-10 px-3 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-900"
                 >
                   <option value="pending">Chờ tiếp nhận</option>
-                  <option value="contacting">Đang xử lý</option>
-                  <option value="quoted">Đã gửi báo giá</option>
-                  <option value="closed">Đã xác nhận đơn</option>
-                  <option value="completed">Hoàn tất</option>
-                  <option value="cancelled">Đã hủy</option>
+                  <option value="confirmed">Đã xác nhận</option>
+                  <option value="preparing">Đang chuẩn bị hàng</option>
+                  <option value="shipping">Đang giao hàng</option>
+                  <option value="delivered">Giao thành công</option>
                 </select>
               </div>
 

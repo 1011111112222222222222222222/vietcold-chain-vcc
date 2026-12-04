@@ -14,6 +14,7 @@ import {
   buildRateLimitResponse,
 } from '@/server/security-pipeline';
 import { backgroundQueue } from '@/server/queue';
+import { sendOrderEmails } from '@/lib/mailer';
 
 export async function POST(req: Request) {
   try {
@@ -104,6 +105,15 @@ export async function POST(req: Request) {
       customerEmail: validated.data.customerEmail,
       customerPhone: validated.data.customerPhone,
     });
+
+    try {
+      await sendOrderEmails({
+        ...order,
+        items: order?.items ?? validated.data.items,
+      });
+    } catch (mailErr) {
+      console.error('Gửi mail yêu cầu báo giá thất bại:', mailErr);
+    }
 
     return NextResponse.json(
       {

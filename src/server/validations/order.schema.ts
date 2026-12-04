@@ -157,10 +157,34 @@ export const retailOrderSchema = z.object({
   items: z.array(retailOrderItemSchema).min(1, 'Giỏ hàng không được rỗng').max(100),
 });
 
+// ---- Trạng thái đơn hàng ----
+
+// Dùng chung cho cả hai luồng
+export const COMMON_STATUSES = ['pending', 'completed', 'cancelled'] as const;
+
+// Luồng bán lẻ
+export const RETAIL_STATUSES = ['confirmed', 'preparing', 'shipping', 'delivered'] as const;
+
+// Luồng B2B
+export const B2B_STATUSES = ['contacting', 'quoted', 'closed'] as const;
+
+export const ORDER_STATUSES = [
+  'pending',
+  ...RETAIL_STATUSES,
+  ...B2B_STATUSES,
+  'completed',
+  'cancelled',
+] as const;
+
+export const PAYMENT_STATUSES = ['unpaid', 'paid', 'refunded'] as const;
+
+export type OrderStatus = (typeof ORDER_STATUSES)[number];
+export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
+
 export const updateOrderStatusSchema = z.object({
-  status: z.enum(['pending', 'contacting', 'quoted', 'closed', 'completed', 'cancelled']),
+  status: z.enum(ORDER_STATUSES),
   salesNotes: z.string().max(2000).optional(),
-  paymentStatus: z.enum(['unpaid', 'paid', 'refunded']).optional(),
+  paymentStatus: z.enum(PAYMENT_STATUSES).optional(),
 });
 
 export type RfqOrderInput = z.infer<typeof rfqOrderSchema>;

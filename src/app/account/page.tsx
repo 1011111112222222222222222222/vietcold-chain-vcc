@@ -35,6 +35,9 @@ export default function AccountPage() {
   const [isRegisterMode, setIsRegisterMode] = useState(false);
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPass, setLoginPass] = useState('');
+  const [registerPassword, setRegisterPassword] = useState('');
+  const [accountError, setAccountError] = useState('');
+  const [isSubmittingAccount, setIsSubmittingAccount] = useState(false);
   const [activeTab, setActiveTab] = useState<'orders' | 'profile'>('orders');
 
   const [registerData, setRegisterData] = useState({
@@ -52,9 +55,25 @@ export default function AccountPage() {
     loginUser(loginEmail, loginPass);
   };
 
-  const handleRegister = (e: React.FormEvent) => {
+  const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
-    registerUser(registerData);
+    setAccountError('');
+    setIsSubmittingAccount(true);
+    try {
+      const response = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...registerData, password: registerPassword }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'Không thể tạo tài khoản');
+      registerUser(registerData);
+      setRegisterPassword('');
+    } catch (error: any) {
+      setAccountError(error.message);
+    } finally {
+      setIsSubmittingAccount(false);
+    }
   };
 
   const userOrders = currentUser 
@@ -161,8 +180,24 @@ export default function AccountPage() {
                     className="w-full h-10 px-3 rounded-lg border border-vcc-slate-200 bg-white text-xs focus:outline-none focus:border-vcc-orange-500"
                   />
                 </div>
-                <Button type="submit" variant="primary" size="md" className="w-full mt-2">
-                  {t.registerBtn}
+                <div>
+                  <label className="block text-xs font-semibold text-vcc-slate-700 mb-1">
+                    {language === 'vi' ? 'Mật khẩu' : 'Password'} *
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    minLength={6}
+                    value={registerPassword}
+                    onChange={(e) => setRegisterPassword(e.target.value)}
+                    className="w-full h-10 px-3 rounded-lg border border-vcc-slate-200 bg-white text-xs focus:outline-none focus:border-vcc-orange-500"
+                  />
+                </div>
+                {accountError && (
+                  <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">{accountError}</div>
+                )}
+                <Button type="submit" variant="primary" size="md" className="w-full mt-2" disabled={isSubmittingAccount}>
+                  {isSubmittingAccount ? (language === 'vi' ? 'Đang tạo tài khoản...' : 'Creating account...') : t.registerBtn}
                 </Button>
                 <div className="text-center pt-2">
                   <button

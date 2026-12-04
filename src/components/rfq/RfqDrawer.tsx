@@ -20,6 +20,8 @@ import {
 import { Button } from '../ui/Button';
 import { verifyFormAntiSpam, sanitizeTextInput } from '@/lib/anti-spam';
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function RfqDrawer() {
   const router = useRouter();
   const pathname = usePathname();
@@ -38,6 +40,7 @@ export function RfqDrawer() {
   const [selectedPayment, setSelectedPayment] = useState<'cod' | 'vietqr'>('cod');
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
+  const [customerEmail, setCustomerEmail] = useState('');
   const [customerAddress, setCustomerAddress] = useState('');
   const [customerCity, setCustomerCity] = useState('TP. Hồ Chí Minh');
   const [customerNote, setCustomerNote] = useState('');
@@ -45,6 +48,7 @@ export function RfqDrawer() {
   const [formLoadedAt, setFormLoadedAt] = useState<number>(() => Date.now());
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const [orderSuccess, setOrderSuccess] = useState<any>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const formatVND = (amount: number) =>
     new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
@@ -91,12 +95,12 @@ export function RfqDrawer() {
     toggleDrawer(false);
   };
 
-  // Avoid duplicate drawer when on /products if /products renders its own, or let this global drawer handle all pages
   if (!isOpen && !checkoutModalOpen) return null;
   if (pathname === '/admin' || pathname === '/manager') return null;
 
   const handleCheckoutSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setCheckoutError(null);
 
     if (!customerName.trim() || !customerPhone.trim() || !customerAddress.trim()) {
@@ -104,9 +108,21 @@ export function RfqDrawer() {
       return;
     }
 
+    const emailTrimmed = customerEmail.trim();
+    if (emailTrimmed && !EMAIL_REGEX.test(emailTrimmed)) {
+      setCheckoutError('Email không hợp lệ, vui lòng kiểm tra lại!');
+      return;
+    }
+
+    if (cartItemsWithDetails.length === 0) {
+      setCheckoutError('Giỏ hàng đang trống!');
+      return;
+    }
+
     const spamCheck = verifyFormAntiSpam({
       honeypot,
       formLoadedAt,
+      email: emailTrimmed,
       texts: [customerName, customerAddress, customerNote],
     });
     if (!spamCheck.allowed) {
@@ -116,6 +132,7 @@ export function RfqDrawer() {
 
     const cleanName = sanitizeTextInput(customerName, 150);
     const cleanPhone = sanitizeTextInput(customerPhone, 25);
+    const cleanEmail = sanitizeTextInput(emailTrimmed, 150);
     const cleanAddress = sanitizeTextInput(customerAddress, 400);
     const cleanNote = sanitizeTextInput(customerNote, 1500);
 
@@ -127,6 +144,62 @@ export function RfqDrawer() {
       quantity: item.quantity,
     }));
 
+    // Payload dựng từ giá trị đã tính sẵn trong component (không phụ thuộc kết quả placeOrder)
+    const payload = {
+      customerName: cleanName,
+      customerPhone: cleanPhone,
+      customerEmail: cleanEmail,
+      address: `${cleanAddress}, ${customerCity}`,
+      notes: cleanNote || undefined,
+      subtotal: subtotalCart,
+      shippingFee,
+      discount: 0,
+      total: totalCart,
+      paymentMethod: selectedPayment,
+      honeypot: honeypot || undefined,
+      formLoadedAt,
+      items: resolvedItemsForOrder.map((i) => ({
+        productId: String(i.productId),
+        productTitleVi: String(i.title),
+        productTitleEn: '',
+        optionLabel: i.optionLabel ? String(i.optionLabel).slice(0, 100) : undefined,
+        quantity: Number(i.quantity),
+        price: Number(i.price),
+      })),
+    };
+
+    setIsSubmitting(true);
+    let orderNumber: string | null = null;
+
+    try {
+      const res = await fetch('/api/shop/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      console.log('>>> API /api/shop/orders trả về:', res.status, data);
+
+      if (!res.ok || !data.success) {
+        let msg: string = data?.message || '';
+        if (!msg && data?.errors) {
+          const first = Object.entries(data.errors)[0] as [string, string[]] | undefined;
+          if (first) msg = `${first[0]}: ${first[1]?.[0] ?? 'không hợp lệ'}`;
+        }
+        setCheckoutError(msg || 'Không thể tạo đơn hàng, vui lòng thử lại.');
+        setIsSubmitting(false);
+        return; // dừng lại: không xóa giỏ, không báo thành công
+      }
+
+      orderNumber = data.data?.orderNumber ?? null;
+    } catch (err) {
+      console.error('Không gọi được /api/shop/orders:', err);
+      setCheckoutError('Không kết nối được máy chủ, vui lòng kiểm tra mạng và thử lại.');
+      setIsSubmitting(false);
+      return;
+    }
+
+    // API đã thành công -> mới tạo đơn local và xóa giỏ
     const order = placeOrder(
       {
         fullName: cleanName,
@@ -139,13 +212,13 @@ export function RfqDrawer() {
       shippingFee,
       resolvedItemsForOrder
     );
+    if (orderNumber) order.orderId = orderNumber;
 
-    // Sync to local admin order list as well
     submitRfq(
       {
         name: cleanName,
         company: 'Khách mua lẻ Online',
-        email: 'retail@vietcoldchain.vn',
+        email: cleanEmail || 'retail@vietcoldchain.vn',
         phone: cleanPhone,
         country: 'Việt Nam',
         portOrAddress: `${cleanAddress}, ${customerCity}`,
@@ -161,43 +234,7 @@ export function RfqDrawer() {
       }))
     );
 
-    try {
-      const payload = {
-        customerName: cleanName,
-        customerPhone: cleanPhone,
-        customerEmail: '',
-        address: `${cleanAddress}, ${customerCity}`,
-        notes: cleanNote || undefined,
-        subtotal: order.subtotal,
-        shippingFee: order.shippingFee,
-        discount: order.discount,
-        total: order.total,
-        paymentMethod: selectedPayment,
-        honeypot: honeypot || undefined,
-        formLoadedAt,
-        items: order.items.map((i) => ({
-          productId: i.productId,
-          productTitleVi: i.title,
-          productTitleEn: '',
-          optionLabel: i.optionLabel,
-          quantity: i.quantity,
-          price: i.price,
-        })),
-      };
-
-      const res = await fetch('/api/shop/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      if (data.success && data.data?.orderNumber) {
-        order.orderId = data.data.orderNumber;
-      }
-    } catch (err) {
-      console.warn('Could not sync retail order with PostgreSQL:', err);
-    }
-
+    setIsSubmitting(false);
     setOrderSuccess(order);
   };
 
@@ -433,8 +470,13 @@ export function RfqDrawer() {
                   <h4 className="text-lg font-bold text-slate-900">Đặt Hàng Thành Công!</h4>
                   <p className="text-xs text-slate-600 leading-relaxed max-w-sm mx-auto">
                     Cảm ơn bạn đã đặt mua sản phẩm Vietcold Chain. Đơn hàng sẽ được giao đến{' '}
-                    <strong>{orderSuccess.customer.address}</strong> trong 24h - 48h.
+                    <strong>{orderSuccess.customer?.address}</strong> trong 24h - 48h.
                   </p>
+                  {customerEmail.trim() && (
+                    <p className="text-xs text-slate-500">
+                      Thông tin đơn hàng đã được gửi tới <strong>{customerEmail.trim()}</strong>.
+                    </p>
+                  )}
                 </div>
                 <Button
                   variant="primary"
@@ -453,7 +495,7 @@ export function RfqDrawer() {
                 {/* Honeypot field: hidden from real users */}
                 <input
                   type="text"
-                  name="website_url"
+                  name="contact_hp"
                   value={honeypot}
                   onChange={(e) => setHoneypot(e.target.value)}
                   className="hidden"
@@ -513,6 +555,23 @@ export function RfqDrawer() {
                       <option value="Tỉnh thành khác">Tỉnh thành khác</option>
                     </select>
                   </div>
+                </div>
+
+                {/* Email / Gmail */}
+                <div>
+                  <label className="block font-bold text-slate-700 mb-1">
+                    Email (Gmail){' '}
+                    <span className="text-slate-400 font-normal">(Nhập để nhận thông tin đơn hàng)</span>
+                  </label>
+                  <input
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    placeholder="example@gmail.com"
+                    value={customerEmail}
+                    onChange={(e) => setCustomerEmail(e.target.value)}
+                    className="w-full h-10 px-3 rounded-lg border border-slate-200 focus:outline-none focus:border-orange-500"
+                  />
                 </div>
 
                 <div>
@@ -592,8 +651,14 @@ export function RfqDrawer() {
                   >
                     Hủy
                   </button>
-                  <Button type="submit" variant="primary" size="md" className="flex-1">
-                    Xác Nhận Đặt Hàng Ngay
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="md"
+                    className="flex-1"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? 'Đang gửi đơn...' : 'Xác Nhận Đặt Hàng Ngay'}
                   </Button>
                 </div>
               </form>

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { OrderService } from '@/server/services/order.service';
 import { updateOrderStatusSchema } from '@/server/validations/order.schema';
 import { requireStaff } from '@/server/auth';
+import { sendOrderStatusEmail, sendRfqAcceptedEmail, sendPaymentEmail, sendAdminEmail } from '@/lib/mailer';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,6 +37,27 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
     }
 
     const updated = await OrderService.updateOrderStatus(params.id, validated.data);
+    try {
+      await sendOrderStatusEmail(updated);
+      if (updated.status === 'contacting' && updated.orderType === 'B2B_RFQ') {
+        await sendRfqAcceptedEmail(updated);
+      }
+      if (validated.data.paymentStatus && updated.orderType === 'B2C_RETAIL') {
+        await sendPaymentEmail(updated);
+      }
+      await sendAdminEmail(
+        `[Cập nhật đơn] #${updated.orderNumber}`,
+        'Trạng thái đơn hàng đã được cập nhật',
+        [
+          { label: 'Mã đơn', value: updated.orderNumber },
+          { label: 'Trạng thái', value: updated.status },
+          { label: 'Khách hàng', value: updated.customerName },
+          { label: 'Thanh toán', value: updated.paymentStatus },
+        ]
+      );
+    } catch (mailError) {
+      console.error('Gửi email trạng thái đơn hàng thất bại:', mailError);
+    }
     return NextResponse.json({ success: true, data: updated });
   } catch (error: any) {
     if (error.message === 'UNAUTHORIZED') {
