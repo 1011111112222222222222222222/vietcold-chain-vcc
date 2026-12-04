@@ -63,42 +63,64 @@ export class ProductService {
   /**
    * Get list of products with optional category, retail filter, and search keyword
    */
-  static async getProducts(filters?: {
-    category?: string;
-    isRetail?: boolean;
-    search?: string;
-    isActive?: boolean;
-  }): Promise<Product[]> {
-    const where: any = {};
 
-    if (filters?.isActive !== undefined) {
-      where.isActive = filters.isActive;
-    }
+static async getProducts(filters?: {
+  category?: string;
+  isRetail?: boolean;
+  search?: string;
+  isActive?: boolean;
+}): Promise<Product[]> {
+  const where: any = {};
 
-    if (filters?.isRetail !== undefined) {
-      where.isRetail = filters.isRetail;
-    }
-
-    if (filters?.category && filters.category !== 'all') {
-      where.category = filters.category;
-    }
-
-    if (filters?.search) {
-      where.OR = [
-        { titleVi: { contains: filters.search, mode: 'insensitive' } },
-        { titleEn: { contains: filters.search, mode: 'insensitive' } },
-        { subtitleVi: { contains: filters.search, mode: 'insensitive' } },
-        { subtitleEn: { contains: filters.search, mode: 'insensitive' } },
-      ];
-    }
-
-    const dbProducts = await prisma.product.findMany({
-      where,
-      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }],
-    });
-
-    return dbProducts.map(formatDbProductToFrontend);
+  // Chỉ lọc trạng thái khi được truyền vào
+  if (filters?.isActive !== undefined) {
+    where.isActive = filters.isActive;
   }
+
+  // Lọc sản phẩm bán lẻ
+  if (filters?.isRetail !== undefined) {
+    where.isRetail = filters.isRetail;
+  }
+
+  // Lọc danh mục
+  if (filters?.category && filters.category !== 'all') {
+    where.category = filters.category;
+  }
+
+  // Tìm kiếm
+  if (filters?.search?.trim()) {
+    const keyword = filters.search.trim();
+
+    where.OR = [
+      { titleVi: { contains: keyword, mode: 'insensitive' } },
+      { titleEn: { contains: keyword, mode: 'insensitive' } },
+      { subtitleVi: { contains: keyword, mode: 'insensitive' } },
+      { subtitleEn: { contains: keyword, mode: 'insensitive' } },
+    ];
+  }
+
+  // Kiểm tra số lượng trước khi lấy dữ liệu
+  const total = await prisma.product.count({ where });
+
+  console.log('[ProductService] Query:', {
+    filters,
+    where,
+    total,
+  });
+
+  const dbProducts = await prisma.product.findMany({
+    where,
+    orderBy: [
+      { sortOrder: 'asc' },
+      { createdAt: 'desc' },
+    ],
+  });
+
+  console.log('[ProductService] Products returned:', dbProducts.length);
+
+  return dbProducts.map(formatDbProductToFrontend);
+}
+
 
   /**
    * Get single product by id or slug
