@@ -1,41 +1,47 @@
+
 # Dependencies
 node_modules/
-.pnp
+.pnp/
 .pnp.js
 
-# Testing
-coverage/
-test-results/
-testQA/results/
-playwright-report/
-blob-report/
-
-# Next.js build
+# Next.js
 .next/
 out/
 build/
+dist/
 
 # Environment variables
 .env
-.env*.local
+.env.*
 !.env.example
 
-# OS and IDE files
-.DS_Store
-Thumbs.db
-*.swp
-.idea/
-.vscode/
-
 # Logs
+logs/
 *.log
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 
-# TypeScript
-*.tsbuildinfo
-.vercel
-.env*
-# Python virtual environment
-.venv/
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+.tmp/
+.temp/
+
+# Test
+coverage/
+
+# Local database files and backups
+*.bak
+*.dump
+*.backup
+*.sqlite
+*.db
+
+# Private keys
+*.pem
+*.key
